@@ -3,10 +3,10 @@
 ## Phase 0B: Project foundation
 - [x] L5.1: Scaffold Vite + React 19 project with Vitest and oxlint
 - [x] L5.2: Project rules (docs)
-- [ ] L5.3: WBS and AI failure audit template (docs)
-- [ ] L5.4: Design tokens and reset (CSS only)
-- [ ] L5.5: Import global styles in main.jsx
-- [ ] L5.6: Create the GitHub remote and push
+- [x] L5.3: WBS and AI failure audit template (docs)
+- [x] L5.4: Design tokens and reset (CSS only)
+- [x] L5.5: Import global styles in main.jsx
+- [x] L5.6: Create the GitHub remote and push
 
 ## Exercise 0.1: Pure reducer and split context
 - [ ] L5.7: Contract for appReducer and the two contexts
@@ -27,3 +27,31 @@
 * Tasks for later blocks (Exercises 1.x, 2.x, 3.x, Sprints 2-3, Homeworks) are added at the start of each block.
 * RULE: Never prompt AI with more than 1 sub-task at a time.
 * RULE: A task is ticked in the next docs commit after it is finished.
+
+
+## Ex 0.1 contract
+```js
+/**
+ * initialState (frozen):
+ *   { theme: 'dark', activeTab: 'reels', evidenceList: [], filterTag: '', currentPage: 1, pageSize: 6 }
+ *
+ * src/context/appReducer.js
+ *   appReducer(state, action) -> state   (pure: no side effects, never mutates)
+ *     { type: 'TOGGLE_THEME' }              dark <-> light
+ *     { type: 'SET_TAB', payload: string }  sets activeTab
+ *     any other action                      returns the same state reference
+ *
+ * src/context/appContexts.js
+ *   AppStateContext, AppDispatchContext (default null)
+ *   useAppState(), useAppDispatch()         throw outside <AppProvider>
+ *
+ * src/context/AppProvider.jsx (default export)
+ *   useReducer(appReducer, initialState)
+ *   useEffect([state.theme]) sets document.documentElement.dataset.theme
+ *   state provider value = state, dispatch provider value = dispatch
+ *
+ * src/components/ThemeToggle.jsx (default export, memo)
+ *   props { theme }; reads dispatch only
+ *   <button type="button" aria-pressed={theme === 'light'}>Light theme</button>
+ */
+```
