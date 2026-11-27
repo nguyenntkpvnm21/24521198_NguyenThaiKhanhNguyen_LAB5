@@ -14,4 +14,16 @@ Only real failures that happened are logged here. Evidence is captured before th
 - **Verification:** (test, lint or manual check that proves the fix)
 
 ## Entries
-(No failures logged yet.)
+### #01: Source-text test matched the AI's own comment
+- **Phase / task:** Ex 0.2, L5.12 (fail tests) and L5.14 (EvidenceGrid)
+- **Tool and model:** Claude (chat)
+- **Prompt:** "then continue so that Exercise 0 is finished" (original in Vietnamese). One sub-task per prompt rule: the prompt asked for the whole Ex 0.2 block, and the AI produced the test file and the component in the same answer.
+- **Failure observed:** After pasting `EvidenceGrid.jsx`, `npm test` reported 1 failed test: `EvidenceGrid > derives everything during render (no useEffect or useState)`, with `AssertionError: expected '...' not to match /useEffect|useState/`. The AI also stated that the `git grep` check for `useEffect|useState` would print nothing, which was false for the same reason.
+- **Evidence:** `npm test` output showing `Failed Tests 1` (screenshot in the submission PDF), captured before the fix.
+- **Root cause:** The AI wrote a source-text assertion (`not.toMatch(/useEffect|useState/)` on the raw file via `?raw`) and, in the same answer, wrote an explanatory comment in the component that contained the word `useEffect`. It did not check its own two outputs against each other, and a regex over raw source cannot tell code from comments.
+- **Fix (diff):**
+```diff
+-  // Pure derivation in the render pass: no useEffect, no sliced-array state.
++  // Pure derivation in the render pass: no effects, no sliced-array state.
+```
+- **Verification:** `npm test` fully green, `npm run lint` and `npm run build` pass, and `git grep -n -E "useEffect|useState" -- src/components src/utils src/data` prints nothing.
