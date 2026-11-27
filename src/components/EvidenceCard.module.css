@@ -1,0 +1,31 @@
+.card {
+  display: grid;
+  gap: 0.5rem;
+  padding: var(--space);
+  background: var(--card-bg);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  border-radius: var(--radius);
+}
+
+.title {
+  font-size: 1.125rem;
+}
+
+.tag {
+  color: color-mix(in srgb, var(--text-primary) 70%, transparent);
+  font-size: 0.875rem;
+}
+
+.meta {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.25rem var(--space);
+}
+
+.meta dt {
+  color: color-mix(in srgb, var(--text-primary) 70%, transparent);
+}
+
+.meta dd {
+  text-align: end;
+}

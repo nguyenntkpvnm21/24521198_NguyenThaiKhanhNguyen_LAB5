@@ -41,3 +41,8 @@ body {
   --danger: #be123c;
   color-scheme: light;
 }
+
+#root {
+  min-block-size: 100dvh;
+  align-content: start;
+}
