@@ -30,3 +30,14 @@ body {
   margin-inline: auto;
   padding: var(--space);
 }
+
+
+:root[data-theme='light'] {
+  --bg-page: #f4f8fc;
+  --text-primary: #0b1b2e;
+  --card-bg: #ffffff;
+  --accent: #0e7490;
+  --accent-contrast: #ffffff;
+  --danger: #be123c;
+  color-scheme: light;
+}
