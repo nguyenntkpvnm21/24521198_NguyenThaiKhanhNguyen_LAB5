@@ -16,9 +16,9 @@
 - [ ] L5.11: ThemeToggle and dataset.theme effect
 
 ## Exercise 0.2: Derived pagination and responsive layout
-- [ ] L5.12: Fail tests for EvidenceGrid pagination
-- [ ] L5.13: EvidenceGrid with derived totalPages and visibleItems
-- [ ] L5.14: Responsive layout with 100dvh and @container (CSS only)
+- [ ] L5.12: Contract and fail tests for paginate and EvidenceGrid
+- [ ] L5.13: CSS Modules for grid and cards, 100dvh root (CSS only)
+- [ ] L5.14: paginate util, sample data, EvidenceCard and EvidenceGrid
 
 ## Sprint 1: Dashboard shell
 - [ ] L5.15: Wire AppProvider and EvidenceGrid into the shell
@@ -53,5 +53,34 @@
  * src/components/ThemeToggle.jsx (default export, memo)
  *   props { theme }; reads dispatch only
  *   <button type="button" aria-pressed={theme === 'light'}>Light theme</button>
+ */
+```
+
+
+## Ex 0.2 contract
+```js
+/**
+ * src/utils/paginate.js
+ *   paginate(items, page, pageSize) -> { totalPages, page, visibleItems }
+ *     totalPages   = max(1, ceil(items.length / pageSize))
+ *     page         = requested page clamped to 1..totalPages (NaN -> 1)
+ *     visibleItems = items.slice((page - 1) * pageSize, page * pageSize)
+ *     pageSize < 1 or NaN is treated as 1; the input array is never mutated
+ *
+ * src/data/evidenceClips.js
+ *   SAMPLE_DATA_NOTICE (string), EVIDENCE_CLIPS (14 fictional clips)
+ *   Clip = { _id: string, title, tag, stage, fps, verticalRecoilDeg, syncOffsetMs }
+ *
+ * src/components/EvidenceCard.jsx (default export)
+ *   <article> with <h3> title, tag/stage line, <dl> (FPS, Vertical recoil, Sync offset)
+ *
+ * src/components/EvidenceGrid.jsx (default export), zero useEffect and zero useState
+ *   props { clips, page, pageSize = 6, onPageChange = noop }
+ *   derives { totalPages, page, visibleItems } from paginate() during render
+ *   <section aria-labelledby> <h2>Evidence clips</h2>
+ *     <ul> <li key={clip._id}><EvidenceCard/></li> </ul>   (empty -> <p>No clips to show.</p>)
+ *     <nav aria-label="Evidence pages"> Previous page | "Page X of Y" | Next page </nav>
+ *   Previous disabled on page 1, Next disabled on the last page
+ *   buttons call onPageChange(page - 1) / onPageChange(page + 1)
  */
 ```
