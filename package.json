@@ -8,7 +8,9 @@
     "build": "vite build",
     "lint": "oxlint",
     "test": "vitest run",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "server": "node --env-file=.env server/index.js",
+    "seed": "node --env-file=.env server/seed.js"
   },
   "dependencies": {
     "cors": "^2.8.6",
