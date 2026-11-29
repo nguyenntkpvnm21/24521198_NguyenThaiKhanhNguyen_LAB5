@@ -27,3 +27,7 @@ Only real failures that happened are logged here. Evidence is captured before th
 +  // Pure derivation in the render pass: no effects, no sliced-array state.
 ```
 - **Verification:** `npm test` fully green, `npm run lint` and `npm run build` pass, and `git grep -n -E "useEffect|useState" -- src/components src/utils src/data` prints nothing.
+
+## Ex 1 (Sprint 1 + Ex 1.1 + Ex 1.2 + Sprint 2): no AI failure observed
+
+No AI-generated failure was observed in this block. Checks run: `npm test` (all green, including the render-count test that proves ThemeToggle does not re-render on page change), `npm run lint`, `npm run build`, a React DevTools Profiler recording of a page change, a 50-request concurrent PATCH stress run where the final counter equals the number of 200 responses, and a manual fast-scroll check that at most one video plays at a time. The missing `.env` was an environment setup step, not an AI failure.
