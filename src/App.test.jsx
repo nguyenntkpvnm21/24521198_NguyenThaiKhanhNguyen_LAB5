@@ -1,13 +1,24 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import App from './App.jsx';
+import { SAMPLE_DATA_NOTICE } from './data/evidenceClips.js';
 
 describe('App shell', () => {
   it('renders one h1 inside the main landmark', () => {
     render(<App />);
     expect(screen.getByRole('main')).toBeTruthy();
     expect(
-      screen.getByRole('heading', { level: 1, name: /lab 5/i }),
+      screen.getByRole('heading', { level: 1, name: /evidence dashboard/i }),
     ).toBeTruthy();
+  });
+
+  it('shows the sample data notice', () => {
+    render(<App />);
+    expect(screen.getByRole('note').textContent).toBe(SAMPLE_DATA_NOTICE);
+  });
+
+  it('renders the first page of sample clips', () => {
+    render(<App />);
+    expect(screen.getAllByRole('listitem')).toHaveLength(6);
   });
 });
