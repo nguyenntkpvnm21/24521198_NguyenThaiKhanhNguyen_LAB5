@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import styles from './Reels.module.css';
 
-export default function ReelCard({ reel }) {
+export default function ReelCard({ reel, onEndorse }) {
   const videoRef = useRef(null);
   const [muted, setMuted] = useState(true);
 
@@ -42,6 +42,19 @@ export default function ReelCard({ reel }) {
         <p className={styles.meta}>
           {reel.fps} FPS · {reel.verticalRecoilDeg}° recoil
         </p>
+        {onEndorse ? (
+          <>
+            <p className={styles.meta}>{`Endorsements: ${reel.endorsements}`}</p>
+            <button
+              type="button"
+              className={styles.sound}
+              aria-label={`Endorse reel ${reel.title}`}
+              onClick={() => onEndorse(reel._id)}
+            >
+              Endorse
+            </button>
+          </>
+        ) : null}
         <button
           type="button"
           className={styles.sound}

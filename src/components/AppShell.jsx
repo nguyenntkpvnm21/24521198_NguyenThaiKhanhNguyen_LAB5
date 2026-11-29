@@ -2,8 +2,7 @@ import styles from '../App.module.css';
 import { useAppState } from '../context/appContexts.js';
 import { SAMPLE_DATA_NOTICE } from '../data/evidenceClips.js';
 import EvidenceDashboard from './EvidenceDashboard.jsx';
-import { SAMPLE_REELS } from '../data/sampleReels.js';
-import ReelsFeed from './ReelsFeed.jsx';
+import ReelsSection from './ReelsSection.jsx';
 import ThemeToggle from './ThemeToggle.jsx';
 
 export default function AppShell() {
@@ -19,7 +18,7 @@ export default function AppShell() {
         {SAMPLE_DATA_NOTICE}
       </p>
       <EvidenceDashboard />
-      <ReelsFeed reels={SAMPLE_REELS} />
+      <ReelsSection />
     </main>
   );
 }
