@@ -21,25 +21,25 @@
 - [x] L5.14: paginate util, sample data, EvidenceCard and EvidenceGrid
 
 ## Sprint 1: Dashboard shell
-- [ ] L5.15: Wire AppProvider and EvidenceGrid into the shell
-- [ ] L5.16: Verification (Profiler, lint, build) and tag lab5-sprint1-done
+- [x] L5.15: Wire AppProvider and EvidenceGrid into the shell
+- [x] L5.16: Verification (Profiler, lint, build) and tag lab5-sprint1-done
 
 * Tasks for later blocks (Exercises 1.x, 2.x, 3.x, Sprints 2-3, Homeworks) are added at the start of each block.
 * RULE: Never prompt AI with more than 1 sub-task at a time.
 * RULE: A task is ticked in the next docs commit after it is finished.
 
 ## Ex 1 (merged: Sprint 1 + Ex 1.1 + Ex 1.2 + Sprint 2), submitted together
-- [ ] L5.17 Reducer actions SET_PAGE, SET_EVIDENCE, SET_FILTER_TAG (fail tests, then implement)
-- [ ] L5.18 Reels frontend contract and fail tests (ReelCard, ReelsFeed)
-- [ ] L5.19 Reels CSS Module (scroll-snap, 100dvh, marquee ticker, reduced motion)
-- [ ] L5.20 ReelCard and ReelsFeed with IntersectionObserver
-- [ ] L5.21 Demo clips (self-made, no real people)
-- [ ] L5.22 Backend contract and fail tests (EvidenceReel, endorse route)
-- [ ] L5.23 EvidenceReel model, reels routes, createApp
-- [ ] L5.24 Server entry, seed script, npm scripts
-- [ ] L5.25 Wire ReelCard to endorse endpoint (fetch, ApiError, AbortController)
-- [ ] L5.26 Concurrent stress test and fast-scroll auto-pause check
-- [ ] L5.27 Verification (lint, build, 375px/320px), push and tag lab5-ex1-done
+- [x] L5.17 Reducer actions SET_PAGE, SET_EVIDENCE, SET_FILTER_TAG (fail tests, then implement)
+- [x] L5.18 Reels frontend contract and fail tests (ReelCard, ReelsFeed)
+- [x] L5.19 Reels CSS Module (scroll-snap, 100dvh, marquee ticker, reduced motion)
+- [x] L5.20 ReelCard and ReelsFeed with IntersectionObserver
+- [x] L5.21 Demo clips (self-made, no real people)
+- [x] L5.22 Backend contract and fail tests (EvidenceReel, endorse route)
+- [x] L5.23 EvidenceReel model, reels routes, createApp
+- [x] L5.24 Server entry, seed script, npm scripts
+- [x] L5.25 Wire ReelCard to endorse endpoint (fetch, ApiError, AbortController)
+- [x] L5.26 Concurrent stress test and fast-scroll auto-pause check
+- [x] L5.27 Verification (lint, build, 375px/320px), push and tag lab5-ex1-done
 
 ## Ex 0.1 contract
 ```js
