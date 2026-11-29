@@ -9,16 +9,16 @@
 - [x] L5.6: Create the GitHub remote and push
 
 ## Exercise 0.1: Pure reducer and split context
-- [ ] L5.7: Contract for appReducer and the two contexts
-- [ ] L5.8: Fail tests for appReducer
-- [ ] L5.9: appReducer and AppProvider
-- [ ] L5.10: Fail test for the theme toggle and theme sync
-- [ ] L5.11: ThemeToggle and dataset.theme effect
+- [x] L5.7: Contract for appReducer and the two contexts
+- [x] L5.8: Fail tests for appReducer
+- [x] L5.9: appReducer and AppProvider
+- [x] L5.10: Fail test for the theme toggle and theme sync
+- [x] L5.11: ThemeToggle and dataset.theme effect
 
 ## Exercise 0.2: Derived pagination and responsive layout
-- [ ] L5.12: Contract and fail tests for paginate and EvidenceGrid
-- [ ] L5.13: CSS Modules for grid and cards, 100dvh root (CSS only)
-- [ ] L5.14: paginate util, sample data, EvidenceCard and EvidenceGrid
+- [x] L5.12: Contract and fail tests for paginate and EvidenceGrid
+- [x] L5.13: CSS Modules for grid and cards, 100dvh root (CSS only)
+- [x] L5.14: paginate util, sample data, EvidenceCard and EvidenceGrid
 
 ## Sprint 1: Dashboard shell
 - [ ] L5.15: Wire AppProvider and EvidenceGrid into the shell
@@ -28,6 +28,18 @@
 * RULE: Never prompt AI with more than 1 sub-task at a time.
 * RULE: A task is ticked in the next docs commit after it is finished.
 
+## Ex 1 (merged: Sprint 1 + Ex 1.1 + Ex 1.2 + Sprint 2), submitted together
+- [ ] L5.17 Reducer actions SET_PAGE, SET_EVIDENCE, SET_FILTER_TAG (fail tests, then implement)
+- [ ] L5.18 Reels frontend contract and fail tests (ReelCard, ReelsFeed)
+- [ ] L5.19 Reels CSS Module (scroll-snap, 100dvh, marquee ticker, reduced motion)
+- [ ] L5.20 ReelCard and ReelsFeed with IntersectionObserver
+- [ ] L5.21 Demo clips (self-made, no real people)
+- [ ] L5.22 Backend contract and fail tests (EvidenceReel, endorse route)
+- [ ] L5.23 EvidenceReel model, reels routes, createApp
+- [ ] L5.24 Server entry, seed script, npm scripts
+- [ ] L5.25 Wire ReelCard to endorse endpoint (fetch, ApiError, AbortController)
+- [ ] L5.26 Concurrent stress test and fast-scroll auto-pause check
+- [ ] L5.27 Verification (lint, build, 375px/320px), push and tag lab5-ex1-done
 
 ## Ex 0.1 contract
 ```js
