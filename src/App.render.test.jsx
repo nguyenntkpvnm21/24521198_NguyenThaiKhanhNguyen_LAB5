@@ -18,6 +18,7 @@ vi.mock('./components/ThemeToggle.jsx', async (importOriginal) => {
 describe('App render isolation', () => {
   beforeEach(() => {
     toggleRenders.mockClear();
+    vi.stubGlobal('fetch', () => new Promise(() => {}));
   });
 
   it('does not re-render ThemeToggle when the page changes', () => {

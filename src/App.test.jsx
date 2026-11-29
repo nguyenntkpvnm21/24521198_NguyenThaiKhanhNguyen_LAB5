@@ -1,9 +1,12 @@
 import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import App from './App.jsx';
 import { SAMPLE_DATA_NOTICE } from './data/evidenceClips.js';
 
 describe('App shell', () => {
+  beforeEach(() => {
+    vi.stubGlobal('fetch', () => new Promise(() => {}));
+  });
   it('renders one h1 inside the main landmark', () => {
     render(<App />);
     expect(screen.getByRole('main')).toBeTruthy();
