@@ -1,0 +1,35 @@
+.shell {
+  display: grid;
+  gap: var(--space);
+  padding: var(--space);
+  max-inline-size: 72rem;
+  margin-inline: auto;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space);
+}
+
+.title {
+  margin: 0;
+  font-size: 1.5rem;
+  overflow-wrap: anywhere;
+}
+
+.main {
+  display: grid;
+  gap: var(--space);
+}
+
+.notice {
+  margin: 0;
+  padding: var(--space);
+  border-radius: var(--radius);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  background: var(--card-bg);
+  color: var(--text-primary);
+}
