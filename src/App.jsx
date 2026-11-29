@@ -1,8 +1,13 @@
+import AppShell from './components/AppShell.jsx';
+import AppProvider from './context/AppProvider.jsx';
+import { EVIDENCE_CLIPS } from './data/evidenceClips.js';
+
+const INITIAL_OVERRIDES = { evidenceList: EVIDENCE_CLIPS };
+
 export default function App() {
   return (
-    <main>
-      <h1>Lab 5: Reels, Real-Time and Agentic Web</h1>
-      <p>Project scaffold is ready.</p>
-    </main>
+    <AppProvider initialOverrides={INITIAL_OVERRIDES}>
+      <AppShell />
+    </AppProvider>
   );
 }
