@@ -1,16 +1,22 @@
-import { render } from '@testing-library/react';
-import { fireEvent } from '@testing-library/react';
+import { act, fireEvent, render } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import AppProvider from '../context/AppProvider.jsx';
 import { useAppDispatch } from '../context/appContexts.js';
 import useAgentTools from './useAgentTools.js';
 
-const { cleanupSpy, registerSpy } = vi.hoisted(() => {
+const { authState, cleanupSpy, postSpy, registerSpy } = vi.hoisted(() => {
   const cleanupSpy = vi.fn();
-  return { cleanupSpy, registerSpy: vi.fn(() => cleanupSpy) };
+  return {
+    authState: { user: null },
+    cleanupSpy,
+    postSpy: vi.fn(async () => ({ _id: 'm1' })),
+    registerSpy: vi.fn(() => cleanupSpy),
+  };
 });
 
 vi.mock('../agent/webmcp.js', () => ({ registerWebMcpTools: registerSpy }));
+vi.mock('./useAuth.js', () => ({ default: () => authState }));
+vi.mock('../lib/chatApi.js', () => ({ postMessage: postSpy }));
 
 const clip = (id, title) => ({
   _id: id,
@@ -23,10 +29,17 @@ const clip = (id, title) => ({
 });
 
 function Harness() {
-  useAgentTools();
+  const { consentRequest, answerConsent } = useAgentTools();
   const dispatch = useAppDispatch();
   return (
     <section>
+      <p>{consentRequest ? consentRequest.text : 'no request'}</p>
+      <button type="button" onClick={() => answerConsent(true)}>
+        approve
+      </button>
+      <button type="button" onClick={() => answerConsent(false)}>
+        deny
+      </button>
       <button type="button" onClick={() => dispatch({ type: 'SET_PAGE', payload: 2 })}>
         next
       </button>
@@ -47,17 +60,21 @@ const renderHarness = () =>
     </AppProvider>,
   );
 
+const findTool = (name) => registerSpy.mock.calls[0][0].find((tool) => tool.name === name);
+
 describe('useAgentTools', () => {
   beforeEach(() => {
     registerSpy.mockClear();
     cleanupSpy.mockClear();
+    postSpy.mockClear();
+    authState.user = { getIdToken: async () => 'token-123' };
   });
 
-  it('registers the searchEvidenceClips tool once on mount', () => {
+  it('registers both tools once on mount', () => {
     renderHarness();
     expect(registerSpy).toHaveBeenCalledTimes(1);
-    const tools = registerSpy.mock.calls[0][0];
-    expect(tools.map((tool) => tool.name)).toEqual(['searchEvidenceClips']);
+    const names = registerSpy.mock.calls[0][0].map((tool) => tool.name);
+    expect(names).toEqual(['searchEvidenceClips', 'sendSupportMessage']);
   });
 
   it('runs the cleanup on unmount', () => {
@@ -72,8 +89,52 @@ describe('useAgentTools', () => {
     fireEvent.click(view.getByText('next'));
     fireEvent.click(view.getByText('replace'));
     expect(registerSpy).toHaveBeenCalledTimes(1);
-    const [tool] = registerSpy.mock.calls[0][0];
-    const { clips } = await tool.execute({});
+    const { clips } = await findTool('searchEvidenceClips').execute({});
     expect(clips.map((item) => item._id)).toEqual(['new']);
+  });
+
+  it('shows the message and posts only after the human approves', async () => {
+    const view = renderHarness();
+    let pending;
+    act(() => {
+      pending = findTool('sendSupportMessage').execute({ text: 'Please review clip 3' });
+    });
+    expect(view.getByText('Please review clip 3')).toBeTruthy();
+    expect(postSpy).not.toHaveBeenCalled();
+    fireEvent.click(view.getByText('approve'));
+    expect(await pending).toEqual({ status: 'sent' });
+    expect(postSpy).toHaveBeenCalledWith('evidence-discussion', 'Please review clip 3', 'token-123');
+    expect(view.getByText('no request')).toBeTruthy();
+  });
+
+  it('does not post when the human denies', async () => {
+    const view = renderHarness();
+    let pending;
+    act(() => {
+      pending = findTool('sendSupportMessage').execute({ text: 'hello' });
+    });
+    fireEvent.click(view.getByText('deny'));
+    expect(await pending).toEqual({ status: 'cancelled' });
+    expect(postSpy).not.toHaveBeenCalled();
+  });
+
+  it('refuses without showing a dialog when nobody is signed in', async () => {
+    authState.user = null;
+    const view = renderHarness();
+    const result = await findTool('sendSupportMessage').execute({ text: 'hello' });
+    expect(result.status).toBe('error');
+    expect(view.getByText('no request')).toBeTruthy();
+    expect(postSpy).not.toHaveBeenCalled();
+  });
+
+  it('cancels a pending request on unmount', async () => {
+    const view = renderHarness();
+    let pending;
+    act(() => {
+      pending = findTool('sendSupportMessage').execute({ text: 'hello' });
+    });
+    view.unmount();
+    expect(await pending).toEqual({ status: 'cancelled' });
+    expect(postSpy).not.toHaveBeenCalled();
   });
 });
