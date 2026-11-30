@@ -5,6 +5,8 @@ export const initialState = Object.freeze({
   filterTag: '',
   currentPage: 1,
   pageSize: 6,
+  activeRoom: 'evidence-discussion',
+  messages: [],
 });
 
 export function appReducer(state, action) {
@@ -17,11 +19,22 @@ export function appReducer(state, action) {
       return {
         ...state,
         currentPage: Math.max(1, Math.trunc(Number(action.payload)) || 1),
-      }
+      };
     case 'SET_EVIDENCE':
-      return { ...state, evidenceList: action.payload, currentPage: 1 }
+      return { ...state, evidenceList: action.payload, currentPage: 1 };
     case 'SET_FILTER_TAG':
-      return { ...state, filterTag: action.payload, currentPage: 1 }
+      return { ...state, filterTag: action.payload, currentPage: 1 };
+    case 'SET_ROOM':
+      return { ...state, activeRoom: action.payload, messages: [] };
+    case 'ADD_MESSAGE':
+      if (state.messages.some((m) => m._id === action.payload._id)) return state;
+      return { ...state, messages: [...state.messages, action.payload] };
+    case 'SET_MESSAGES': {
+      // Keep live messages that arrived before the history response
+      const loaded = new Set(action.payload.map((m) => m._id));
+      const live = state.messages.filter((m) => !loaded.has(m._id));
+      return { ...state, messages: [...action.payload, ...live] };
+    }
     default:
       return state;
   }
