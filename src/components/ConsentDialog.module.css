@@ -1,0 +1,47 @@
+.dialog {
+  inline-size: min(32rem, calc(100% - 2rem));
+  padding: var(--space);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  border-radius: var(--radius);
+  background: var(--card-bg);
+  color: var(--text-primary);
+}
+
+.dialog::backdrop {
+  background: color-mix(in srgb, var(--bg-page) 70%, transparent);
+}
+
+.text {
+  margin-inline: 0;
+  padding-inline-start: var(--space);
+  border-inline-start: 0.25rem solid var(--accent);
+  overflow-wrap: anywhere;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space);
+  justify-content: flex-end;
+}
+
+.button {
+  min-block-size: 2.75rem;
+  min-inline-size: 2.75rem;
+  padding-inline: var(--space);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.confirm {
+  background: var(--accent);
+  color: var(--accent-contrast);
+}
+
+.button:focus-visible {
+  outline: 0.1875rem solid var(--accent);
+  outline-offset: 0.125rem;
+}
