@@ -54,9 +54,9 @@
 - [x] L5.36 Verification (lint, build, secret scan), push and tag lab5-ex2-done
 
 ## Ex 3 (Ex 3.1 + Ex 3.2 + Sprint 3 merged): WebMCP tools with human consent
-- [ ] L5.37 Ex 3 contract and WBS block (docs)
-- [ ] L5.38 WebMCP adapter (fail tests, then implement)
-- [ ] L5.39 searchEvidenceClips tool and useAgentTools hook (fail tests, then implement)
+- [x] L5.37 Ex 3 contract and WBS block (docs)
+- [x] L5.38 WebMCP adapter (fail tests, then implement)
+- [x] L5.39 searchEvidenceClips tool and useAgentTools hook (fail tests, then implement)
 - [ ] L5.40 Consent dialog CSS, then sendSupportMessage tool with consent gate (fail tests, then implement)
 - [ ] L5.41 llms.txt, mount useAgentTools in AppShell (mock in both App tests)
 - [ ] L5.42 Verification (WebSocket count, 375px, lint, build, secret scan, audit), push and tag lab5-ex-done
@@ -145,3 +145,9 @@
 
 ### Verification
 - Exactly 1 WebSocket after 10 messages (production build); 375/320px no overflow; lint, build, secret scan.
+
+### Consent plumbing (added at L5.40)
+- `createSendSupportMessageTool({ getSession, requestConsent, postMessage })`; `getSession()` returns `{ user, roomId }` and is read again after consent.
+- Results: `{ status: 'sent' | 'cancelled' | 'error' }`; invalid `text` throws `Error('text must be ...')`.
+- `src/components/ConsentDialog.jsx`: props `{ request: { text } | null, onAnswer(boolean) }`; `<dialog>` opened with `showModal()`; Esc counts as Cancel; Cancel is the first button so it gets default focus.
+- `useAgentTools()` returns `{ consentRequest, answerConsent }`; a new request cancels the pending one; unmount cancels it.
