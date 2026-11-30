@@ -3,6 +3,16 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import App from './App.jsx';
 import { SAMPLE_DATA_NOTICE } from './data/evidenceClips.js';
 
+vi.mock('./hooks/useAuth.js', () => ({
+  default: () => ({
+    user: null,
+    ready: true,
+    signIn: async () => {},
+    signOut: async () => {},
+  }),
+}));
+vi.mock('./hooks/useRealtimeRoom.js', () => ({ default: () => {} }));
+
 describe('App shell', () => {
   beforeEach(() => {
     vi.stubGlobal('fetch', () => new Promise(() => {}));

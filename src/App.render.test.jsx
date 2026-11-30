@@ -2,6 +2,16 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import App from './App.jsx';
 
+vi.mock('./hooks/useAuth.js', () => ({
+  default: () => ({
+    user: null,
+    ready: true,
+    signIn: async () => {},
+    signOut: async () => {},
+  }),
+}));
+vi.mock('./hooks/useRealtimeRoom.js', () => ({ default: () => {} }));
+
 const toggleRenders = vi.hoisted(() => vi.fn());
 
 vi.mock('./components/ThemeToggle.jsx', async (importOriginal) => {

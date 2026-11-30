@@ -4,6 +4,7 @@ import { SAMPLE_DATA_NOTICE } from '../data/evidenceClips.js';
 import EvidenceDashboard from './EvidenceDashboard.jsx';
 import ReelsSection from './ReelsSection.jsx';
 import ThemeToggle from './ThemeToggle.jsx';
+import ChatRoom from './ChatRoom.jsx';
 
 export default function AppShell() {
   const { theme } = useAppState();
@@ -19,6 +20,7 @@ export default function AppShell() {
       </p>
       <EvidenceDashboard />
       <ReelsSection />
+      <ChatRoom />
     </main>
   );
 }
