@@ -1,6 +1,8 @@
 import styles from '../App.module.css';
 import { useAppState } from '../context/appContexts.js';
 import { SAMPLE_DATA_NOTICE } from '../data/evidenceClips.js';
+import useAgentTools from '../hooks/useAgentTools.js';
+import ConsentDialog from './ConsentDialog.jsx';
 import EvidenceDashboard from './EvidenceDashboard.jsx';
 import ReelsSection from './ReelsSection.jsx';
 import ThemeToggle from './ThemeToggle.jsx';
@@ -8,6 +10,7 @@ import ChatRoom from './ChatRoom.jsx';
 
 export default function AppShell() {
   const { theme } = useAppState();
+  const { consentRequest, answerConsent } = useAgentTools();
 
   return (
     <main className={styles.shell}>
@@ -21,6 +24,7 @@ export default function AppShell() {
       <EvidenceDashboard />
       <ReelsSection />
       <ChatRoom />
+      <ConsentDialog request={consentRequest} onAnswer={answerConsent} />
     </main>
   );
 }
