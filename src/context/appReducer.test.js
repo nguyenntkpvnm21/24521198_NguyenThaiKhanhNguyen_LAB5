@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { appReducer, initialState } from './appReducer.js';
 
 describe('initialState', () => {
-  it('matches the Sprint 1 state contract', () => {
+  it('matches the state contract', () => {
     expect(initialState).toEqual({
       theme: 'dark',
       activeTab: 'reels',
@@ -10,6 +10,8 @@ describe('initialState', () => {
       filterTag: '',
       currentPage: 1,
       pageSize: 6,
+      activeRoom: 'evidence-discussion',
+      messages: [],
     });
   });
 });
