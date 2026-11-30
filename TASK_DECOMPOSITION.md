@@ -46,9 +46,9 @@
 - [x] L5.28 Chat backend contract and fail tests (rooms routes, token auth, CORS)
 - [x] L5.29 ChatMessage model, Firebase token middleware, rooms routes
 - [x] L5.30 Change Stream to Pusher bridge (fail tests, then implement)
-- [ ] L5.31 Server wiring: Pusher, firebase-admin, .env.example
-- [ ] L5.32 Reducer: messages, activeRoom, SET_ROOM, ADD_MESSAGE, SET_MESSAGES (fail tests, then implement)
-- [ ] L5.33 Firebase client (modular v10+) and useAuth
+- [x] L5.31 Server wiring: Pusher, firebase-admin, .env.example
+- [x] L5.32 Reducer: messages, activeRoom, SET_ROOM, ADD_MESSAGE, SET_MESSAGES (fail tests, then implement)
+- [x] L5.33 Firebase client (modular v10+) and useAuth
 - [ ] L5.34 useRealtimeRoom hook with full cleanup (fail tests, then implement)
 - [ ] L5.35 ChatRoom component mounted in AppShell
 - [ ] L5.36 Verification (one WebSocket over 10 messages, lint, build), push and tag lab5-ex2-done
