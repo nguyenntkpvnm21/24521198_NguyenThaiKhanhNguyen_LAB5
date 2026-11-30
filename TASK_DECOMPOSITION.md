@@ -59,7 +59,7 @@
 - [x] L5.39 searchEvidenceClips tool and useAgentTools hook (fail tests, then implement)
 - [x] L5.40 Consent dialog CSS, then sendSupportMessage tool with consent gate (fail tests, then implement)
 - [x] L5.41 llms.txt, mount useAgentTools in AppShell (mock in both App tests)
-- [ ] L5.42 Verification (WebSocket count, 375px, lint, build, secret scan, audit), push and tag lab5-ex-done
+- [x] L5.42 Verification (WebSocket count, 375px, lint, build, secret scan, audit), push and tag lab5-ex-done
 
 ## Ex 0.1 contract
 ```js
