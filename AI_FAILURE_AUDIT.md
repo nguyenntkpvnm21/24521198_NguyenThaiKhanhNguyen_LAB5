@@ -31,3 +31,15 @@ Only real failures that happened are logged here. Evidence is captured before th
 ## Ex 1 (Sprint 1 + Ex 1.1 + Ex 1.2 + Sprint 2): no AI failure observed
 
 No AI-generated failure was observed in this block. Checks run: `npm test` (all green, including the render-count test that proves ThemeToggle does not re-render on page change), `npm run lint`, `npm run build`, a React DevTools Profiler recording of a page change, a 50-request concurrent PATCH stress run where the final counter equals the number of 200 responses, and a manual fast-scroll check that at most one video plays at a time. The missing `.env` was an environment setup step, not an AI failure.
+
+Update: a layout overflow caused by the marquee CSS was found later during Ex 2; see #02.
+
+## #02 Marquee track and chat grid overflow the viewport
+- **Phase/task:** L5.19 (reels CSS) and L5.35 (chat CSS)
+- **Tool and model:** Claude (claude.ai, Sonnet 5.5)
+- **Prompt:** Reels CSS Module with a CSS-only marquee ticker, then the chat CSS Module (adjust to the prompts actually used)
+- **Failure observed:** The page was about twice as wide as the viewport, both at desktop width and at 375px. A horizontal scrollbar appeared and the cards, notice and chat were clipped at the right edge. The chat buttons were unstyled and stretched to full width.
+- **Evidence:** Screenshots taken before the fix, plus the Console query listing the elements wider than the viewport (header, button, p.notice, section.evidence, h2, ul.grid, li, article.card).
+- **Root cause:** `.tickerTrack` uses `inline-size: max-content` and each `.tickerItem` has `min-inline-size: 72rem`, so the track is about 144rem wide. `#root`, `.shell` and `.main` are `display: grid` with an implicit `auto` column, so that column grew to the track's intrinsic width. `overflow: hidden` on `.ticker` only clips painting and does not reduce intrinsic size. In the chat, the grid default `stretch` made the buttons full width.
+- **Fix (diff):** `grid-template-columns: minmax(0, 1fr)` added to `#root`, `.shell`, `.main`, `.chat` and `.form`; `.chat button` gets `justify-self: start` and explicit styles.
+- **Verification:** `document.documentElement.scrollWidth === innerWidth` is `true` at desktop width and at 375px; the overflow query now returns `[]`. No unit test can catch this because jsdom has no layout engine, so it was found by manual inspection only.
