@@ -1,19 +1,53 @@
-import { useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { registerWebMcpTools } from '../agent/webmcp.js';
 import { createSearchEvidenceClipsTool } from '../agent/searchEvidenceClips.js';
+import { createSendSupportMessageTool } from '../agent/sendSupportMessage.js';
+import { postMessage } from '../lib/chatApi.js';
 import { useAppState } from '../context/appContexts.js';
+import useAuth from './useAuth.js';
 
 export default function useAgentTools() {
   const state = useAppState();
-  const stateRef = useRef(state);
+  const { user } = useAuth();
+  const [consentRequest, setConsentRequest] = useState(null);
+  const sessionRef = useRef({ evidenceList: state.evidenceList, roomId: state.activeRoom, user });
+  const resolverRef = useRef(null);
 
   // Keep the latest state readable by tools without re-registering them.
   useEffect(() => {
-    stateRef.current = state;
+    sessionRef.current = { evidenceList: state.evidenceList, roomId: state.activeRoom, user };
   });
 
   useEffect(() => {
-    const tools = [createSearchEvidenceClipsTool(() => stateRef.current.evidenceList)];
-    return registerWebMcpTools(tools);
+    const requestConsent = (text) =>
+      new Promise((resolve) => {
+        resolverRef.current?.(false);
+        resolverRef.current = resolve;
+        setConsentRequest({ text });
+      });
+
+    const tools = [
+      createSearchEvidenceClipsTool(() => sessionRef.current.evidenceList),
+      createSendSupportMessageTool({
+        getSession: () => sessionRef.current,
+        requestConsent,
+        postMessage,
+      }),
+    ];
+    const unregister = registerWebMcpTools(tools);
+
+    return () => {
+      unregister();
+      resolverRef.current?.(false);
+      resolverRef.current = null;
+    };
   }, []);
+
+  const answerConsent = useCallback((approved) => {
+    resolverRef.current?.(approved);
+    resolverRef.current = null;
+    setConsentRequest(null);
+  }, []);
+
+  return { consentRequest, answerConsent };
 }
