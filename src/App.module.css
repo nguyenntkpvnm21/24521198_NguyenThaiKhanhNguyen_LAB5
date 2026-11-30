@@ -1,5 +1,6 @@
 .shell {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space);
   padding: var(--space);
   max-inline-size: 72rem;
@@ -22,6 +23,7 @@
 
 .main {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space);
 }
 

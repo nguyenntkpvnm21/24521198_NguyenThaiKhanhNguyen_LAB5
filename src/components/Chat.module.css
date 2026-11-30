@@ -1,5 +1,6 @@
 .chat {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space);
   padding: var(--space);
 }
@@ -24,6 +25,7 @@
 
 .form {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: calc(var(--space) / 2);
 }
 
@@ -35,9 +37,31 @@
   padding: 0 var(--space);
 }
 
-.form input,
-.chat button {
+.chat,
+.form {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.form input {
   min-height: 2.75rem;
+}
+
+.chat button {
+  justify-self: start;
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  padding-inline: var(--space);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  border-radius: var(--radius);
+  background: var(--card-bg);
+  color: var(--text-primary);
+  font: inherit;
+  cursor: pointer;
+}
+
+.chat button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 .form input:focus-visible,

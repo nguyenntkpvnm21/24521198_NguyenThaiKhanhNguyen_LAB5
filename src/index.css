@@ -43,6 +43,7 @@ body {
 }
 
 #root {
+  grid-template-columns: minmax(0, 1fr);
   min-block-size: 100dvh;
   align-content: start;
 }
