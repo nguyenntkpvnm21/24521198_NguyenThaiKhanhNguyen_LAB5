@@ -52,6 +52,15 @@
 - [x] L5.34 useRealtimeRoom hook with full cleanup (fail tests, then implement)
 - [x] L5.35 ChatRoom component mounted in AppShell
 - [x] L5.36 Verification (lint, build, secret scan), push and tag lab5-ex2-done
+
+## Ex 3 (Ex 3.1 + Ex 3.2 + Sprint 3 merged): WebMCP tools with human consent
+- [ ] L5.37 Ex 3 contract and WBS block (docs)
+- [ ] L5.38 WebMCP adapter (fail tests, then implement)
+- [ ] L5.39 searchEvidenceClips tool and useAgentTools hook (fail tests, then implement)
+- [ ] L5.40 Consent dialog CSS, then sendSupportMessage tool with consent gate (fail tests, then implement)
+- [ ] L5.41 llms.txt, mount useAgentTools in AppShell (mock in both App tests)
+- [ ] L5.42 Verification (WebSocket count, 375px, lint, build, secret scan, audit), push and tag lab5-ex-done
+
 ## Ex 0.1 contract
 ```js
 /**
@@ -107,3 +116,32 @@
  *   buttons call onPageChange(page - 1) / onPageChange(page + 1)
  */
 ```
+
+## Ex 3 contract (WebMCP + consent + Sprint 3)
+
+### Adapter `src/agent/webmcp.js`
+- `registerWebMcpTools(tools)` returns a cleanup function.
+- Uses `document.modelContext` only (the spec API). Not supported -> no-op cleanup, page still works.
+- Registers each tool with `inputSchema` + `annotations`, using one shared `AbortController`; cleanup calls `abort()`.
+- The browser does not validate input: each tool validates in `execute`.
+
+### Tool `searchEvidenceClips`
+- `annotations: { readOnlyHint: true }`. Input: optional `query` (string), optional `tag` (string).
+- Reads `state.evidenceList`; case-insensitive match; returns at most 10 clips (`_id, title, tag, stage`).
+- Invalid input -> throws `Error` with a clear message.
+
+### Tool `sendSupportMessage`
+- `annotations: { readOnlyHint: false, consequentialHint: true }`. Input: `text` (string, 1-500 after trim).
+- Not signed in -> returns an error result, no API call.
+- Shows a page-owned `<dialog>` with the exact text, Confirm / Cancel.
+- Cancel or close -> returns "cancelled", no API call.
+- Confirm -> `postMessage(activeRoom, text, await user.getIdToken())`.
+
+### Hook `src/hooks/useAgentTools.js`
+- One `useEffect` registers tools and returns the cleanup; reads the latest state via ref (no re-register per message).
+
+### `public/llms.txt` (English)
+- Site purpose, tools, consent rule, sample-data notice.
+
+### Verification
+- Exactly 1 WebSocket after 10 messages (production build); 375/320px no overflow; lint, build, secret scan.
