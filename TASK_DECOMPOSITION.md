@@ -43,9 +43,9 @@
 
 
 ## Ex 2 (Ex 2.1 + Ex 2.2): real-time chat with Firebase auth, Change Stream and Pusher
-- [ ] L5.28 Chat backend contract and fail tests (rooms routes, token auth, CORS)
-- [ ] L5.29 ChatMessage model, Firebase token middleware, rooms routes
-- [ ] L5.30 Change Stream to Pusher bridge (fail tests, then implement)
+- [x] L5.28 Chat backend contract and fail tests (rooms routes, token auth, CORS)
+- [x] L5.29 ChatMessage model, Firebase token middleware, rooms routes
+- [x] L5.30 Change Stream to Pusher bridge (fail tests, then implement)
 - [ ] L5.31 Server wiring: Pusher, firebase-admin, .env.example
 - [ ] L5.32 Reducer: messages, activeRoom, SET_ROOM, ADD_MESSAGE, SET_MESSAGES (fail tests, then implement)
 - [ ] L5.33 Firebase client (modular v10+) and useAuth
