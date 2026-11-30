@@ -43,3 +43,22 @@ Update: a layout overflow caused by the marquee CSS was found later during Ex 2;
 - **Root cause:** `.tickerTrack` uses `inline-size: max-content` and each `.tickerItem` has `min-inline-size: 72rem`, so the track is about 144rem wide. `#root`, `.shell` and `.main` are `display: grid` with an implicit `auto` column, so that column grew to the track's intrinsic width. `overflow: hidden` on `.ticker` only clips painting and does not reduce intrinsic size. In the chat, the grid default `stretch` made the buttons full width.
 - **Fix (diff):** `grid-template-columns: minmax(0, 1fr)` added to `#root`, `.shell`, `.main`, `.chat` and `.form`; `.chat button` gets `justify-self: start` and explicit styles.
 - **Verification:** `document.documentElement.scrollWidth === innerWidth` is `true` at desktop width and at 375px; the overflow query now returns `[]`. No unit test can catch this because jsdom has no layout engine, so it was found by manual inspection only.
+
+
+## Ex 2 (Ex 2.1 + Ex 2.2): no AI failure observed
+
+No AI-generated failure was observed in the backend, hook and ChatRoom work of this block. Checks run: tests for rooms routes, the Change Stream bridge, the reducer chat actions, `useRealtimeRoom` and `ChatRoom` all green; a real run with two browser windows showing a message appear in both through Pusher; HTTP 401 when a request has no token; a secret scan with no findings. The layout overflow found while building the chat is logged in #02.
+
+WebSocket check (measured on a production build served with `npm run preview`): DevTools Network filtered to Socket shows exactly one connection, `wss://ws-ap1.pusher.com/app/...`, status `101 Switching Protocols`, and at least 10 `chat-message` frames arrived over it after 10 messages were sent. The page was loaded with "Keep log" enabled, so the connection was recorded from the start.
+
+## Ex 3 (Ex 3.1 + Ex 3.2 + Sprint 3): no AI failure observed
+
+No AI-generated failure was observed in the code of this block. Checks run: `npm test` all green (the new tests for the WebMCP adapter, `searchEvidenceClips`, `sendSupportMessage`, `ConsentDialog`, `useAgentTools` and the AppShell mount were red first and green after the implementation), `npm run lint`, `npm run build`, and a secret scan with no findings.
+
+Limits of the verification:
+- The Chrome used here has no WebMCP (`['http:', false, false]` for `[location.protocol, 'modelContext' in document, 'modelContext' in navigator]` on `http://localhost:5173`). The tools were therefore exercised through a temporary test double of `document.modelContext` placed in `index.html` and removed before committing, not through a real browser agent.
+- With the test double on a production build: `searchEvidenceClips` returned 10 clips; `sendSupportMessage` showed the confirmation dialog with the exact text and returned `sent` after Confirm (the message appeared in the chat); after Cancel it returned `cancelled` and nothing was posted.
+- At 375px the page does not scroll horizontally (`scrollWidth === innerWidth`). Three elements of the marquee ticker extend beyond the viewport; their parent has `overflow-x: hidden`. This was not investigated further.
+- The four `Cross-Origin-Opener-Policy ... window.closed` errors in the Console come from the Firebase popup sign-in library, not from this code.
+
+Process note (not classified as an AI failure): at the end of Ex 3, `git status` showed `src/components/ThemeToggle.jsx` and `src/context/appContexts.js` as untracked. Both are imported by committed code and had been missing from every earlier commit since Ex 0.1, so a fresh clone of the earlier tags would not have built. They worked locally because the files existed on disk. The cause was not established, so no AI is blamed. Fixed by a new commit; the earlier tags were left unchanged (no tag moves or rewrites).
