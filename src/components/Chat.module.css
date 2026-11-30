@@ -1,0 +1,51 @@
+.chat {
+  display: grid;
+  gap: var(--space);
+  padding: var(--space);
+}
+
+.messages {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: calc(var(--space) / 2);
+  max-height: 20rem;
+  overflow-y: auto;
+}
+
+.message {
+  padding: calc(var(--space) / 2);
+  border-radius: var(--radius);
+  background: var(--card-bg);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  overflow-wrap: anywhere;
+}
+
+.form {
+  display: grid;
+  gap: calc(var(--space) / 2);
+}
+
+.form input {
+  background: var(--card-bg);
+  color: var(--text-primary);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  border-radius: var(--radius);
+  padding: 0 var(--space);
+}
+
+.form input,
+.chat button {
+  min-height: 2.75rem;
+}
+
+.form input:focus-visible,
+.chat button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.error {
+  color: var(--danger);
+}
