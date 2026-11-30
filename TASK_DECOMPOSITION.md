@@ -41,6 +41,18 @@
 - [x] L5.26 Concurrent stress test and fast-scroll auto-pause check
 - [x] L5.27 Verification (lint, build, 375px/320px), push and tag lab5-ex1-done
 
+
+## Ex 2 (Ex 2.1 + Ex 2.2): real-time chat with Firebase auth, Change Stream and Pusher
+- [ ] L5.28 Chat backend contract and fail tests (rooms routes, token auth, CORS)
+- [ ] L5.29 ChatMessage model, Firebase token middleware, rooms routes
+- [ ] L5.30 Change Stream to Pusher bridge (fail tests, then implement)
+- [ ] L5.31 Server wiring: Pusher, firebase-admin, .env.example
+- [ ] L5.32 Reducer: messages, activeRoom, SET_ROOM, ADD_MESSAGE, SET_MESSAGES (fail tests, then implement)
+- [ ] L5.33 Firebase client (modular v10+) and useAuth
+- [ ] L5.34 useRealtimeRoom hook with full cleanup (fail tests, then implement)
+- [ ] L5.35 ChatRoom component mounted in AppShell
+- [ ] L5.36 Verification (one WebSocket over 10 messages, lint, build), push and tag lab5-ex2-done
+
 ## Ex 0.1 contract
 ```js
 /**
