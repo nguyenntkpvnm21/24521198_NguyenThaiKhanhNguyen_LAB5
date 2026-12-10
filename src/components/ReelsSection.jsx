@@ -1,10 +1,25 @@
 import { useEffect, useState } from 'react';
+import useAuth from '../hooks/useAuth.js';
 import { endorseReel, fetchReels } from '../lib/reelsApi.js';
 import ReelsFeed from './ReelsFeed.jsx';
 
+function noticeFor(error) {
+  if (error.status === 409) {
+    return { role: 'status', text: 'You already endorsed this reel.' };
+  }
+  if (error.status === 401) {
+    return {
+      role: 'alert',
+      text: 'Your session expired. Sign in again to endorse.',
+    };
+  }
+  return { role: 'alert', text: 'Could not save the endorsement.' };
+}
+
 export default function ReelsSection() {
+  const { user } = useAuth();
   const [state, setState] = useState({ reels: [], status: 'loading' });
-  const [endorseFailed, setEndorseFailed] = useState(false);
+  const [notice, setNotice] = useState(null);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -19,9 +34,14 @@ export default function ReelsSection() {
   }, []);
 
   async function handleEndorse(id) {
+    if (!user) {
+      setNotice({ role: 'status', text: 'Sign in to endorse a reel.' });
+      return;
+    }
     try {
-      const updated = await endorseReel(id);
-      setEndorseFailed(false);
+      const token = await user.getIdToken();
+      const updated = await endorseReel(id, token);
+      setNotice(null);
       setState((current) => ({
         ...current,
         reels: current.reels.map((reel) =>
@@ -33,8 +53,8 @@ export default function ReelsSection() {
             : reel,
         ),
       }));
-    } catch {
-      setEndorseFailed(true);
+    } catch (error) {
+      setNotice(noticeFor(error));
     }
   }
 
@@ -46,7 +66,7 @@ export default function ReelsSection() {
   }
   return (
     <>
-      {endorseFailed ? <p role="alert">Could not save the endorsement.</p> : null}
+      {notice ? <p role={notice.role}>{notice.text}</p> : null}
       <ReelsFeed reels={state.reels} onEndorse={handleEndorse} />
     </>
   );

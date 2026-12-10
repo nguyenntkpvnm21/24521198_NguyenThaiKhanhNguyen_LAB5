@@ -24,9 +24,10 @@ export function fetchReels(signal) {
   return request('/api/v2/reels', { signal });
 }
 
-export function endorseReel(id, signal) {
+export function endorseReel(id, token, signal) {
   return request(`/api/v2/reels/${encodeURIComponent(id)}/endorse`, {
     method: 'PATCH',
+    headers: { Authorization: `Bearer ${token}` },
     signal,
   });
 }

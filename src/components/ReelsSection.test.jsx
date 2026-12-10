@@ -2,6 +2,10 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import ReelsSection from './ReelsSection.jsx';
 
+vi.mock('../hooks/useAuth.js', () => ({
+  default: () => ({ user: { getIdToken: async () => 'tok-1' } }),
+}));
+
 const listed = {
   _id: 'reel-1',
   title: 'Sample reel 1',
@@ -33,6 +37,13 @@ describe('ReelsSection', () => {
       expect(await screen.findByText('Endorsements: 4')).toBeTruthy();
       fireEvent.click(screen.getByRole('button', { name: /endorse reel/i }));
       expect(await screen.findByText('Endorsements: 5')).toBeTruthy();
+      expect(fetch).toHaveBeenCalledWith(
+        expect.stringMatching(/\/api\/v2\/reels\/reel-1\/endorse$/),
+        expect.objectContaining({
+          method: 'PATCH',
+          headers: { Authorization: 'Bearer tok-1' },
+        }),
+      );
     });
   });
 
