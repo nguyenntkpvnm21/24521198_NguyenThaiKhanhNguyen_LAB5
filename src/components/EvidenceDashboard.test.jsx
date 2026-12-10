@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import AppProvider from '../context/AppProvider.jsx';
 import EvidenceDashboard from './EvidenceDashboard.jsx';
@@ -26,7 +26,8 @@ function renderDashboard(overrides) {
 describe('EvidenceDashboard', () => {
   it('shows only the first page of clips', () => {
     renderDashboard({ evidenceList: makeClips(5), pageSize: 2 });
-    expect(screen.getAllByRole('listitem')).toHaveLength(2);
+    const clips = screen.getByRole('region', { name: 'Evidence clips' });
+    expect(within(clips).getAllByRole('listitem')).toHaveLength(2);
     expect(screen.getByText(/page 1 of 3/i)).toBeTruthy();
   });
 
@@ -44,7 +45,8 @@ describe('EvidenceDashboard', () => {
       evidenceList: [...makeClips(3, 'player-a'), ...makeClips(2, 'player-b')],
       filterTag: 'player-b',
     });
-    expect(screen.getAllByRole('listitem')).toHaveLength(2);
+    const clips = screen.getByRole('region', { name: 'Evidence clips' });
+    expect(within(clips).getAllByRole('listitem')).toHaveLength(2);
     expect(screen.queryByRole('heading', { name: 'player-a clip 1' })).toBeNull();
   });
 

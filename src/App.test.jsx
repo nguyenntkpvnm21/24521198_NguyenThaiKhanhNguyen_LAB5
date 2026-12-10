@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import App from './App.jsx';
 import { SAMPLE_DATA_NOTICE } from './data/evidenceClips.js';
@@ -32,6 +32,7 @@ describe('App shell', () => {
 
   it('renders the first page of sample clips', () => {
     render(<App />);
-    expect(screen.getAllByRole('listitem')).toHaveLength(6);
+    const clips = screen.getByRole('region', { name: 'Evidence clips' });
+    expect(within(clips).getAllByRole('listitem')).toHaveLength(6);
   });
 });
