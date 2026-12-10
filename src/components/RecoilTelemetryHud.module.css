@@ -1,0 +1,37 @@
+.hud {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: calc(var(--space) / 2);
+  margin: 0;
+  padding: calc(var(--space) / 2) var(--space);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--bg-page) 80%, transparent);
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.readout {
+  overflow-wrap: anywhere;
+}
+
+.badge {
+  padding: 0 calc(var(--space) / 2);
+  border: 1px solid currentColor;
+  border-radius: var(--radius);
+  font-weight: 700;
+}
+
+.nominal {
+  color: var(--accent);
+}
+
+.marginal {
+  color: var(--text-primary);
+  border-style: dashed;
+}
+
+.desync {
+  color: var(--danger);
+}
