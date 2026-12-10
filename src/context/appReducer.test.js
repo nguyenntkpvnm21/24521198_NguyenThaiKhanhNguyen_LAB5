@@ -8,6 +8,7 @@ describe('initialState', () => {
       activeTab: 'reels',
       evidenceList: [],
       filterTag: '',
+      filterStage: '',
       currentPage: 1,
       pageSize: 6,
       activeRoom: 'evidence-discussion',
