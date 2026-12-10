@@ -61,6 +61,15 @@
 - [x] L5.41 llms.txt, mount useAgentTools in AppShell (mock in both App tests)
 - [x] L5.42 Verification (WebSocket count, 375px, lint, build, secret scan, audit), push and tag lab5-ex-done
 
+## Homework 1: Telemetry reels, idempotent endorsement, derived filters
+- [x] L5.43 Homework 1 scope and contract (single route PATCH /api/v2/reels/:id/endorse, auth required, sample data kept; contract written after implementation because of the deadline)
+- [x] L5.44 AppealSignature model with unique compound index and sha256 voterHash (fail tests, then implement)
+- [x] L5.45 Idempotent endorse route: insert signature, 409 on E11000 without incrementing, $inc on success, compensating delete on failure (fail tests, then implement)
+- [x] L5.46 Frontend: reelsApi sends the ID token, ReelsSection handles sign-in, 401 and 409 (fail tests, then implement)
+- [x] L5.47 RecoilTelemetryHud with NOMINAL/MARGINAL/DESYNC badges and fpsStatus (fail tests, CSS, then implement)
+- [x] L5.48 Derived tag and stage filters with aria-pressed buttons (fail tests, CSS, then implement)
+- [ ] L5.49 Verification (lint, build, secret scan, 375/320px, real 409 run, audit), push and tag lab5-hw1-done
+
 ## Ex 0.1 contract
 ```js
 /**
@@ -151,3 +160,12 @@
 - Results: `{ status: 'sent' | 'cancelled' | 'error' }`; invalid `text` throws `Error('text must be ...')`.
 - `src/components/ConsentDialog.jsx`: props `{ request: { text } | null, onAnswer(boolean) }`; `<dialog>` opened with `showModal()`; Esc counts as Cancel; Cancel is the first button so it gets default focus.
 - `useAgentTools()` returns `{ consentRequest, answerConsent }`; a new request cancels the pending one; unmount cancels it.
+
+## Homework 1 contract
+- Route: one entry point `PATCH /api/v2/reels/:id/endorse` (slides 19 and 30 disagree: PATCH /endorse vs POST /signatures; the existing route was kept). Requires a Firebase ID token (401 otherwise).
+- ``voterHash = sha256(`${req.ip}|${req.user.uid}`)``; `AppealSignature { reelId, voterHash }` with unique index `{ reelId: 1, voterHash: 1 }`.
+- Flow: insert signature; E11000 -> 409 `{ error: 'Already endorsed' }` and no increment; success -> `$inc endorsements` -> 200 with the reel; reel missing -> signature removed, 404; `$inc` failure -> signature removed, error propagates (500); malformed id -> 400.
+- Known limit: no transaction; if the compensating delete fails, one signature may exist without being counted. `req.ip` is `::1` on localhost and needs `trust proxy` behind a proxy.
+- HUD: badge NOMINAL (fps >= 59.4), MARGINAL (>= 55), DESYNC (< 55 or not a number); readout `fps: 60.0 | verticalRecoilDeg: 14.2° | syncOffset: 0ms`; `syncOffsetMs` defaults to 0. `calcZoneDelta` is not defined in the slide and is not implemented.
+- Filters: `filterClips(clips, { tag, stage })` is pure; options come from `getFilterOptions`; reducer `filterStage` and `SET_FILTER_STAGE` reset the page to 1; buttons use `aria-pressed`; keys use `_id`.
+- Not done: `aria-pressed` on the Endorse button; filters apply to the sample data list, not to API reels (EvidenceReel has no tag or stage).
