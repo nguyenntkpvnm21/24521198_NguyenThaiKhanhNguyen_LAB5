@@ -70,6 +70,44 @@
 - [x] L5.48 Derived tag and stage filters with aria-pressed buttons (fail tests, CSS, then implement)
 - [x] L5.49 Verification (lint, build, secret scan, 375/320px, real 409 run, audit), push and tag lab5-hw1-done
 
+## Homework 2: Agentic evidence and local appeal copilot
+
+Contract: [HW2_CONTRACT.md](HW2_CONTRACT.md). Only L5.50 is complete in this documentation task; the items below describe future work, not implemented behavior.
+
+Execution rule: one numbered item per subsequent prompt. Complete a red-test item and capture the expected failure before its separate implementation item. Keep atomic commits, build every commit, and commit CSS before JSX imports it. Recheck current WebMCP documentation and target-browser capabilities before the lifecycle implementation/native demo. Do not push or tag without a later explicit request.
+
+- [x] L5.50 Write the two-column HW2 contract and WBS after inspecting project rules, audit, existing code, slide examples, and current primary WebMCP documentation (contract and WBS in separate docs commits; both builds pass)
+- [ ] L5.51 Add failing tests for the simulated reel data boundary (MongoDB IDs, scalar telemetry DTO, optional timeline schema, interval comparisons, explicit simulation labels, unavailable FPS stability)
+- [ ] L5.52 Implement the simulated reel data boundary from L5.51 without changing Homework 1 interfaces
+- [ ] L5.53 Add failing tests for an opt-in, repeatable timeline-fixture updater that targets existing MongoDB reels and preserves endorsements/signatures
+- [ ] L5.54 Implement the additive fixture updater from L5.53; do not reset/reseed live collections as part of implementation
+- [ ] L5.55 Add failing tests for the shared server-side rolling read quota (100 combined reads/IP/60 seconds, concurrency, boundary expiry, Retry-After, bucket cleanup)
+- [ ] L5.56 Implement the single-process shared limiter from L5.55 with an injected test clock
+- [ ] L5.57 Add failing route tests for GET /api/v2/reels/:id/telemetry and GET /api/v2/reels/:id/timeline (DTOs, shared quota, CORS Retry-After exposure, 400/404/429/500, legacy regressions)
+- [ ] L5.58 Implement the two simulated read routes from L5.57 through the existing reels router and shared limiter
+- [ ] L5.59 Add failing tests for the shared HW2 client boundary (R/D schemas and runtime guards, response validation, safe error mapping, cancellation)
+- [ ] L5.60 Implement the shared client boundary from L5.59 without adding a validation package
+- [ ] L5.61 Add failing tests for queryEvidenceTelemetry (read-only metadata, MongoDB reelId, correct endpoint, snapshot/stability limits, errors, abort)
+- [ ] L5.62 Implement queryEvidenceTelemetry from L5.61
+- [ ] L5.63 Add failing tests for compareBanTimeline (read-only metadata, persisted simulated interval, inclusive boundaries, missing fixture, errors, abort)
+- [ ] L5.64 Implement compareBanTimeline from L5.63
+- [ ] L5.65 Add failing reducer tests for appealDraft, STAGE_APPEAL_DRAFT and CLEAR_APPEAL_DRAFT (state contract, allowlisted payload, immutability, unrelated fields)
+- [ ] L5.66 Implement the pure draft reducer state/actions from L5.65
+- [ ] L5.67 Add failing tests for a shared consent coordinator (exact snapshot, Cancel/Escape/close, session generation, superseding requests, signal abort, unmount, ignored-abort fetch, existing message regression)
+- [ ] L5.68 Implement the consent coordinator from L5.67 with explicit per-invocation cancellation and no assumed native requestUserInteraction method
+- [ ] L5.69 Add failing tests for draftCommunityAppeal (no pre-consent network/write, signed-in session binding, one approved validation read, exact staged result, safe failures and cancellation)
+- [ ] L5.70 Implement draftCommunityAppeal from L5.69 using the shared coordinator and pure reducer action
+- [ ] L5.71 Add failing human-UI tests for the exact draft preview and staged-draft region (MongoDB reel selection, simulation labels, owner visibility, keyboard access, status/errors, inert injection text)
+- [ ] L5.72 Add consent/draft CSS Module styles in a CSS-only commit (44px targets, focus, 375px/320px wrapping)
+- [ ] L5.73 Implement the preview and staged-draft view components from L5.71 using the styles from L5.72
+- [ ] L5.74 Add failing hook/AppShell integration tests for all five tools, latest state, one registration per mount, unsupported/rejected registration, lifetime abort, and clearing/hiding drafts on identity change
+- [ ] L5.75 Integrate HW2 tools and draft UI through useAgentTools/AppShell and the existing single adapter; keep registration cleanup separate from active-execution cancellation
+- [ ] L5.76 Update llms.txt and robots.txt to describe implemented tool schemas, simulated-only outputs, covered server quota, consent/local draft behavior, and crawler policy without claiming access control
+- [ ] L5.77 Run automated acceptance checks (new tests plus existing baseline, lint, build, secret scan, project-rule scan); retain evidenced results and fix failures before moving on
+- [ ] L5.78 Capture browser/demo evidence (actual native support or explicit limitation, simulated reads and shared 429, preview/Confirm/Cancel/session/abort flows, API-loaded 375px/320px layout)
+- [ ] L5.79 Record evidence-based HW2 verification and remaining limitations; update AI_FAILURE_AUDIT.md only for actual observed failures or a separately requested factual verification entry
+- [ ] L5.80 Review HW2 delivery against the contract; push/tag only if explicitly requested later, and never report a test double as a native-agent demo
+
 ## Ex 0.1 contract
 ```js
 /**
