@@ -77,17 +77,17 @@ Contract: [HW2_CONTRACT.md](HW2_CONTRACT.md). Only L5.50 is complete in this doc
 Execution rule: one numbered item per subsequent prompt. Complete a red-test item and capture the expected failure before its separate implementation item. Keep atomic commits, build every commit, and commit CSS before JSX imports it. Recheck current WebMCP documentation and target-browser capabilities before the lifecycle implementation/native demo. Do not push or tag without a later explicit request.
 
 - [x] L5.50 Write the two-column HW2 contract and WBS after inspecting project rules, audit, existing code, slide examples, and current primary WebMCP documentation (contract and WBS in separate docs commits; both builds pass)
-- [ ] L5.51 Add failing tests for the simulated reel data boundary (MongoDB IDs, scalar telemetry DTO, optional timeline schema, interval comparisons, explicit simulation labels, unavailable FPS stability)
-- [ ] L5.52 Implement the simulated reel data boundary from L5.51 without changing Homework 1 interfaces
-- [ ] L5.53 Add failing tests for an opt-in, repeatable timeline-fixture updater that targets existing MongoDB reels and preserves endorsements/signatures
+- [ ] L5.51 Add failing tests for the simulated reel data boundary (MongoDB IDs, preserved scalar telemetry, optional fpsSamples schema with finite non-negative values and unique timestamps, >=2-sample min/max/mean/range, 0/1-sample insufficient-data output, whole-series rejection on corruption, fixed repeatable samples, timeline schema/comparisons, simulation labels)
+- [ ] L5.52 Implement the simulated reel data boundary from L5.51 with optional persisted fpsSamples and descriptive FPS statistics; preserve Homework 1 scalar interfaces and never claim frame-interval jitter or authenticated video quality
+- [ ] L5.53 Add failing tests for an opt-in, repeatable simulated FPS-sample/timeline fixture updater that targets existing MongoDB reels, stores fixed data without random or scalar-generated series, and preserves scalar telemetry/endorsements/signatures
 - [ ] L5.54 Implement the additive fixture updater from L5.53; do not reset/reseed live collections as part of implementation
 - [ ] L5.55 Add failing tests for the shared server-side rolling read quota (100 combined reads/IP/60 seconds, concurrency, boundary expiry, Retry-After, bucket cleanup)
 - [ ] L5.56 Implement the single-process shared limiter from L5.55 with an injected test clock
-- [ ] L5.57 Add failing route tests for GET /api/v2/reels/:id/telemetry and GET /api/v2/reels/:id/timeline (DTOs, shared quota, CORS Retry-After exposure, 400/404/429/500, legacy regressions)
+- [ ] L5.57 Add failing route tests for GET /api/v2/reels/:id/telemetry and GET /api/v2/reels/:id/timeline (available/insufficient-sample DTO branches, corrupt-series 500 without partial fallback, shared quota, CORS Retry-After exposure, 400/404/429/500, legacy regressions)
 - [ ] L5.58 Implement the two simulated read routes from L5.57 through the existing reels router and shared limiter
-- [ ] L5.59 Add failing tests for the shared HW2 client boundary (R/D schemas and runtime guards, response validation, safe error mapping, cancellation)
+- [ ] L5.59 Add failing tests for the shared HW2 client boundary (R/D schemas and runtime guards, sampleCount/stability branch consistency, finite statistics and range invariants, response validation, safe error mapping, cancellation)
 - [ ] L5.60 Implement the shared client boundary from L5.59 without adding a validation package
-- [ ] L5.61 Add failing tests for queryEvidenceTelemetry (read-only metadata, MongoDB reelId, correct endpoint, snapshot/stability limits, errors, abort)
+- [ ] L5.61 Add failing tests for queryEvidenceTelemetry (read-only metadata, MongoDB reelId, correct endpoint, preserved scalar fields, fixed-sample descriptive statistics, insufficient-sample branch, corrupt-data errors without fabrication, abort)
 - [ ] L5.62 Implement queryEvidenceTelemetry from L5.61
 - [ ] L5.63 Add failing tests for compareBanTimeline (read-only metadata, persisted simulated interval, inclusive boundaries, missing fixture, errors, abort)
 - [ ] L5.64 Implement compareBanTimeline from L5.63
@@ -102,9 +102,9 @@ Execution rule: one numbered item per subsequent prompt. Complete a red-test ite
 - [ ] L5.73 Implement the preview and staged-draft view components from L5.71 using the styles from L5.72
 - [ ] L5.74 Add failing hook/AppShell integration tests for all five tools, latest state, one registration per mount, unsupported/rejected registration, lifetime abort, and clearing/hiding drafts on identity change
 - [ ] L5.75 Integrate HW2 tools and draft UI through useAgentTools/AppShell and the existing single adapter; keep registration cleanup separate from active-execution cancellation
-- [ ] L5.76 Update llms.txt and robots.txt to describe implemented tool schemas, simulated-only outputs, covered server quota, consent/local draft behavior, and crawler policy without claiming access control
+- [ ] L5.76 Update llms.txt and robots.txt to describe implemented tool schemas, simulated-only outputs, optional fixed fpsSamples and available/insufficient statistics with their interpretation limits, covered server quota, consent/local draft behavior, and crawler policy without claiming access control
 - [ ] L5.77 Run automated acceptance checks (new tests plus existing baseline, lint, build, secret scan, project-rule scan); retain evidenced results and fix failures before moving on
-- [ ] L5.78 Capture browser/demo evidence (actual native support or explicit limitation, simulated reads and shared 429, preview/Confirm/Cancel/session/abort flows, API-loaded 375px/320px layout)
+- [ ] L5.78 Capture browser/demo evidence (actual native support or explicit limitation, simulated reads with fixed multi-sample FPS statistics and insufficient-data output while retaining scalar fields/labels, shared 429, preview/Confirm/Cancel/session/abort flows, API-loaded 375px/320px layout)
 - [ ] L5.79 Record evidence-based HW2 verification and remaining limitations; update AI_FAILURE_AUDIT.md only for actual observed failures or a separately requested factual verification entry
 - [ ] L5.80 Review HW2 delivery against the contract; push/tag only if explicitly requested later, and never report a test double as a native-agent demo
 
