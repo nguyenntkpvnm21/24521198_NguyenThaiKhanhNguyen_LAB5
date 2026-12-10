@@ -62,3 +62,19 @@ Limits of the verification:
 - The four `Cross-Origin-Opener-Policy ... window.closed` errors in the Console come from the Firebase popup sign-in library, not from this code.
 
 Process note (not classified as an AI failure): at the end of Ex 3, `git status` showed `src/components/ThemeToggle.jsx` and `src/context/appContexts.js` as untracked. Both are imported by committed code and had been missing from every earlier commit since Ex 0.1, so a fresh clone of the earlier tags would not have built. They worked locally because the files existed on disk. The cause was not established, so no AI is blamed. Fixed by a new commit; the earlier tags were left unchanged (no tag moves or rewrites).
+
+## Homework 1: no AI failure observed
+
+No AI-generated failure was observed in this block. Checks run: `npm test` all green (178 tests; the tests for AppealSignature, voterHash, the endorse route, the endorse flow in ReelsSection, fpsStatus, the HUD, filterClips, the stage reducer action and the filter buttons were red first and green after the implementation), `npm run lint`, `npm run build`, and a secret scan with no findings. The user confirmed that a duplicate endorse request from a signed-in user against the real API returned `409 Conflict`; this manual result was reported by the user and was not repeated in the automated browser session.
+
+Layout check: at 375px and 320px `document.documentElement.scrollWidth === innerWidth` is `true` and the overflow query (elements past the viewport with no clipping ancestor) returns `[]`.
+
+Limits of the verification:
+- The slides disagree on the endorse route (slide 19 `PATCH /endorse`, slide 30 `POST /signatures`); this is a slide inconsistency, not an AI failure, and one route was kept.
+- No transaction: the signature is inserted first and removed again if the counter update fails or the reel is missing. If that removal itself fails, a signature can exist without being counted.
+- `req.ip` is `::1` on localhost; behind a proxy `trust proxy` would be needed for per-IP hashing to be meaningful.
+- The MARGINAL and DESYNC badges are verified by unit tests only; the sample reels are all at 60 fps.
+- The tag and stage filters apply to the sample evidence list; reels from the API have no tag or stage.
+- `aria-pressed` was not added to the Endorse button; the current UI does not track whether the signed-in user has already endorsed each reel.
+
+Process note (not classified as an AI failure): because of the deadline the Homework 1 contract was written after the implementation, so the "contract first" order was not followed even though every part kept the red-tests-first order.
