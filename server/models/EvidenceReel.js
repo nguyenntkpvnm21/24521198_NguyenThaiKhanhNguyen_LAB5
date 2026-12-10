@@ -6,6 +6,7 @@ const evidenceReelSchema = new mongoose.Schema(
     videoUrl: { type: String, required: true },
     fps: { type: Number, required: true, default: 60 },
     verticalRecoilDeg: { type: Number, required: true },
+    syncOffsetMs: { type: Number, default: 0 },
     endorsements: { type: Number, default: 0, min: 0 },
   },
   { timestamps: true },

@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import styles from './Reels.module.css';
+import RecoilTelemetryHud from './RecoilTelemetryHud.jsx';
 
 export default function ReelCard({ reel, onEndorse }) {
   const videoRef = useRef(null);
@@ -39,9 +40,13 @@ export default function ReelCard({ reel, onEndorse }) {
       />
       <footer className={styles.caption}>
         <h3 className={styles.title}>{reel.title}</h3>
-        <p className={styles.meta}>
-          {reel.fps} FPS · {reel.verticalRecoilDeg}° recoil
-        </p>
+        <RecoilTelemetryHud
+          telemetry={{
+            fps: reel.fps,
+            verticalRecoilDeg: reel.verticalRecoilDeg,
+            syncOffsetMs: reel.syncOffsetMs,
+          }}
+        />
         {onEndorse ? (
           <>
             <p className={styles.meta}>{`Endorsements: ${reel.endorsements}`}</p>
