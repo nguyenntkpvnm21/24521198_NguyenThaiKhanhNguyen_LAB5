@@ -5,6 +5,7 @@ import mongoose from 'mongoose';
 import Pusher from 'pusher';
 import { createApp } from './app.js';
 import { startMessageStream } from './changeStream.js';
+import AppealSignature from './models/AppealSignature.js';
 import ChatMessage from './models/ChatMessage.js';
 import EvidenceReel from './models/EvidenceReel.js';
 
@@ -29,7 +30,7 @@ const pusher = new Pusher({
 startMessageStream({ ChatMessage, pusher });
 
 const app = createApp({
-  models: { EvidenceReel, ChatMessage },
+  models: { EvidenceReel, ChatMessage, AppealSignature },
   clientOrigin: process.env.CLIENT_ORIGIN,
   verifyIdToken,
 });

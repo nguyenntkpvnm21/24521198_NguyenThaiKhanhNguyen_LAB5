@@ -15,7 +15,7 @@ export function createApp({ models, clientOrigin, verifyIdToken }) {
   });
 
   app.use(express.json());
-  app.use('/api/v2/reels', createReelsRouter(models));
+  app.use('/api/v2/reels', createReelsRouter(models, verifyIdToken));
   app.use('/api/v2/rooms', createRoomsRouter(models, verifyIdToken));
 
   app.use((req, res) => {
