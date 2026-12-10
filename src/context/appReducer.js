@@ -3,6 +3,7 @@ export const initialState = Object.freeze({
   activeTab: 'reels',
   evidenceList: [],
   filterTag: '',
+  filterStage: '',
   currentPage: 1,
   pageSize: 6,
   activeRoom: 'evidence-discussion',
@@ -24,6 +25,8 @@ export function appReducer(state, action) {
       return { ...state, evidenceList: action.payload, currentPage: 1 };
     case 'SET_FILTER_TAG':
       return { ...state, filterTag: action.payload, currentPage: 1 };
+    case 'SET_FILTER_STAGE':
+      return { ...state, filterStage: action.payload, currentPage: 1 };
     case 'SET_ROOM':
       return { ...state, activeRoom: action.payload, messages: [] };
     case 'ADD_MESSAGE':
