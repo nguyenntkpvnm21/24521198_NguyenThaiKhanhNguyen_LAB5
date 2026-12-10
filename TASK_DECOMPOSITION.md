@@ -68,7 +68,7 @@
 - [x] L5.46 Frontend: reelsApi sends the ID token, ReelsSection handles sign-in, 401 and 409 (fail tests, then implement)
 - [x] L5.47 RecoilTelemetryHud with NOMINAL/MARGINAL/DESYNC badges and fpsStatus (fail tests, CSS, then implement)
 - [x] L5.48 Derived tag and stage filters with aria-pressed buttons (fail tests, CSS, then implement)
-- [ ] L5.49 Verification (lint, build, secret scan, 375/320px, real 409 run, audit), push and tag lab5-hw1-done
+- [x] L5.49 Verification (lint, build, secret scan, 375/320px, real 409 run, audit), push and tag lab5-hw1-done
 
 ## Ex 0.1 contract
 ```js
