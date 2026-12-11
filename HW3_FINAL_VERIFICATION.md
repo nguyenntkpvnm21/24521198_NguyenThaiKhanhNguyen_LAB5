@@ -36,6 +36,8 @@ Khoảng socket ổn định **22:03:22–22:09:24**; 20 frame nhận **22:05:33
 
 [Ảnh WS ban đầu](evidence/HW3-deploy-WS-A.png) và [frames chi tiết](evidence/HW3-deploy-WS-A-20-messages.png) là Native Network thật. Ảnh chi tiết chụp sau đổi phòng, có thể còn dòng socket đã đóng và có frame probe 201 ngoài lượt đo. Native states/timestamp quyết định số OPEN; không đếm dòng Network thành số connection active. Socket của Chrome người gửi không được instrument; chỉ hai tab quan sát có bằng chứng native.
 
+Ảnh [cuối lịch sử 1280px](evidence/HW3-deploy-latest-1280.png), [375px](evidence/HW3-deploy-latest-375.png), [320px](evidence/HW3-deploy-latest-320.png) cho thấy các nhãn sample mới A-16..A-20. [Metadata](evidence/HW3-deploy-latest-photos.json) ghi thao tác scrollTo để chọn khung chụp; đây không phải test keyboard bổ sung hoặc thay đổi nội dung.
+
 ## Quota và giới hạn giữ nguyên
 
 Kiểm tra thêm API đọc HW2 trên Render: chờ 60.050ms không gọi protected API từ tiến trình kiểm chứng, nhận **50 telemetry + 50 timeline = 100 HTTP 200**; lượt 101 **429**, retryAfterMs **53105**, Retry-After **54**, expose Retry-After. [Log gốc](evidence/HW3-deploy-quota.json) giữ cả lỗi transport `fetch failed` ở probe sau cooldown; không ghi lần đó là HTTP PASS. [GET follow-up riêng](evidence/HW3-deploy-quota-recovery.json) trả 200, xác nhận phục hồi; không thêm retry vào API client. Không suy follow-up thành đo đúng mili giây; biên 60.000ms có unit tests.

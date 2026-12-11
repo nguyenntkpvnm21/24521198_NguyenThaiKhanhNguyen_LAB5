@@ -1,8 +1,8 @@
 {
   "applicationCommit": "3f51e2a (USER CONFIRMED)",
   "url": "https://lab5-24521198.onrender.com/",
-  "artifactCount": 36,
-  "imageCount": 17,
+  "artifactCount": 40,
+  "imageCount": 20,
   "items": [
     {
       "file": "evidence/HW3-deploy-A-switched-B.png",
@@ -76,6 +76,36 @@
       "file": "evidence/HW3-deploy-http-photo.json",
       "bytes": 329,
       "sha256": "aef08420a4dfbc71a5e4b975024f7fa996c8b0b6d9a65ff97dd25638108dc432",
+      "classification": "final evidence"
+    },
+    {
+      "file": "evidence/HW3-deploy-latest-1280.png",
+      "bytes": 44328,
+      "sha256": "0b8b532f21560a3c6d137b038b655bf3c294d9fc979e904a67a9e519821867ff",
+      "classification": "final evidence",
+      "width": 1280,
+      "height": 737
+    },
+    {
+      "file": "evidence/HW3-deploy-latest-320.png",
+      "bytes": 34725,
+      "sha256": "35116a2400eb52f257cc851ee99c4fe5312654ad11fa4508c3dff165dd01bec3",
+      "classification": "final evidence",
+      "width": 320,
+      "height": 986
+    },
+    {
+      "file": "evidence/HW3-deploy-latest-375.png",
+      "bytes": 38809,
+      "sha256": "9abc1f5a177be5b63a57f2779ab7b136d5f4966f0e461fe862de40d1adad7381",
+      "classification": "final evidence",
+      "width": 375,
+      "height": 934
+    },
+    {
+      "file": "evidence/HW3-deploy-latest-photos.json",
+      "bytes": 1567,
+      "sha256": "36b3a3cd98950d8dad99dcff6faad7480c03e75de79cc284b3383f2cbc5deb3f",
       "classification": "final evidence"
     },
     {
@@ -239,7 +269,7 @@
     {
       "file": "evidence/HW3-final-secret-rule-scan.json",
       "bytes": 1615,
-      "sha256": "16e04f1194b8450f101049049886686692a90b18c2e151fb4f1f04755ef3f0e2",
+      "sha256": "a611eb2ce86881fcf745dfb3c9a7123dac0503dc6ffa2f4e9e8a0c44357da88b",
       "classification": "final evidence"
     },
     {

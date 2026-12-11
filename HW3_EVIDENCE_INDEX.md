@@ -19,8 +19,13 @@ URL **https://lab5-24521198.onrender.com/**. [Báo cáo kiểm chứng](HW3_FINA
 | 11 | [WS B](evidence/HW3-deploy-WS-B.png) | Subscription/transport của B, không phải tin A lọt sang B |
 | 12 | [HTTP 401](evidence/HW3-deploy-HTTP-401.png) | 4 POST 401 ở hai phòng; JSON/no-write primary check trong log |
 | 13 | [Lighthouse 100](evidence/HW3-deploy-lighthouse-accessibility.png) | URL Render trong report, Mobile Navigation, Lighthouse 13.5.0, 22:19:04 UTC+7 |
+| 14 | [Tin mới, rộng](evidence/HW3-deploy-latest-1280.png) | Cuộn cuối history thật để thấy các body A-16..A-20 và tin probe sau lượt đo |
+| 15 | [Tin mới, 375px](evidence/HW3-deploy-latest-375.png) | Viewport 375/container 311.333px, ảnh các sample mới ở cuối lịch sử |
+| 16 | [Tin mới, 320px](evidence/HW3-deploy-latest-320.png) | Viewport 320/container 256px; A-19/A-20 hiển thị trong history đang cuộn |
 
 Before-run bổ sung: [A](evidence/HW3-deploy-room-A-before.png), [B](evidence/HW3-deploy-room-B-before.png). Chat có public sender display name từ Firebase; không coi chúng là cáo buộc/sự kiện thật về người dùng.
+
+[Metadata ảnh cuối lịch sử](evidence/HW3-deploy-latest-photos.json) ghi URL Render, timestamp và kích thước thực. Các ảnh này dùng DOM scrollTo trên container thật để chọn khung chụp, không thay HTML/data/state; kiểm tra keyboard riêng nằm trong browser log. Ảnh layout ban đầu có thể hiển thị lịch sử cũ vì cùng database, không dùng chúng để suy có 20 tin mới.
 
 ## Log để trích
 

@@ -1,0 +1,44 @@
+[
+  {
+    "file": "evidence/HW3-deploy-latest-1280.png",
+    "at": "2026-12-11T15:37:26.826Z",
+    "method": "Scroll the real history container to its end using DOM scrollTo solely for screenshot framing; no HTML/data/state injection. Keyboard behavior is verified separately.",
+    "url": "https://lab5-24521198.onrender.com/",
+    "viewport": 1280,
+    "scrollWidth": 1265,
+    "containerWidth": 1088,
+    "history": {
+      "scrollTop": 1454.6666259765625,
+      "scrollHeight": 1774,
+      "clientHeight": 320
+    }
+  },
+  {
+    "file": "evidence/HW3-deploy-latest-375.png",
+    "at": "2026-12-11T15:37:29.166Z",
+    "method": "Scroll the real history container to its end using DOM scrollTo solely for screenshot framing; no HTML/data/state injection. Keyboard behavior is verified separately.",
+    "url": "https://lab5-24521198.onrender.com/",
+    "viewport": 375,
+    "scrollWidth": 375,
+    "containerWidth": 311.333,
+    "history": {
+      "scrollTop": 1710.6666259765625,
+      "scrollHeight": 2030,
+      "clientHeight": 320
+    }
+  },
+  {
+    "file": "evidence/HW3-deploy-latest-320.png",
+    "at": "2026-12-11T15:37:30.486Z",
+    "method": "Scroll the real history container to its end using DOM scrollTo solely for screenshot framing; no HTML/data/state injection. Keyboard behavior is verified separately.",
+    "url": "https://lab5-24521198.onrender.com/",
+    "viewport": 320,
+    "scrollWidth": 320,
+    "containerWidth": 256,
+    "history": {
+      "scrollTop": 2580.666748046875,
+      "scrollHeight": 2901,
+      "clientHeight": 320
+    }
+  }
+]
