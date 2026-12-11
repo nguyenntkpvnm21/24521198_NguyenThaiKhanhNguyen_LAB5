@@ -1,0 +1,23 @@
+{
+  "pdf": "HW3_Report_24521198.pdf",
+  "bytes": 375552,
+  "sha256": "36720cbdb0e2053174c8e07db15c3aa0f06b086b7b41ab2432c7a171b953b557",
+  "pages": 4,
+  "screenshots": [
+    "../evidence/HW3-deploy-latest-1280.png",
+    "../evidence/HW3-deploy-WS-A-20-messages.png",
+    "../evidence/HW3-deploy-HTTP-401.png",
+    "../evidence/HW3-deploy-latest-375.png",
+    "../evidence/HW3-deploy-latest-320.png",
+    "../evidence/HW3-deploy-lighthouse-accessibility.png"
+  ],
+  "clickableLinks": [
+    "https://github.com/nguyenntkpvnm21/24521198_NguyenThaiKhanhNguyen_LAB5",
+    "https://claude.ai/share/ff544f45-1def-458e-89ae-d3e93428c346",
+    "https://lab5-24521198.onrender.com/",
+    "https://github.com/nguyenntkpvnm21/24521198_NguyenThaiKhanhNguyen_LAB5/tree/lab5-hw3-done"
+  ],
+  "tag": "lab5-hw3-done",
+  "tagCommit": "00bcb9a820c288a5d0238efdca68b61f4df859a9",
+  "visualReview": "Four initial pages rendered with native Windows.Data.Pdf and reviewed; final page 2 re-rendered after caption/spacing adjustment. Source screenshots unchanged."
+}

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <title>Báo cáo HW3 - Lab 5 - 24521198</title>
+  <style>
+    @page { size: A4; margin: 14mm; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body { color: #111; background: white; font: 11pt/1.35 Arial, sans-serif; }
+    .page { position: relative; width: 182mm; height: 265mm; margin: 0 auto; break-after: page; }
+    .page:last-child { break-after: auto; }
+    h1 { font-size: 19pt; line-height: 1.2; margin: 0 0 3mm; }
+    h2 { font-size: 15pt; margin: 0 0 4mm; }
+    p { margin: 0 0 3mm; }
+    ul { padding-left: 6mm; margin: 3mm 0 4mm; }
+    li { margin: 0 0 1.5mm; }
+    a { color: #0645ad; overflow-wrap: anywhere; }
+    .meta, .links { font-size: 9.5pt; }
+    .links { margin: 4mm 0; }
+    .links p { margin-bottom: 2mm; }
+    .note, figcaption { font-size: 9pt; line-height: 1.35; }
+    figure { margin: 4mm 0; break-inside: avoid; }
+    img { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+    figcaption { margin-top: 2mm; }
+    .overview img { width: 182mm; }
+    .socket img { width: 182mm; max-height: 126mm; object-fit: contain; }
+    .auth img { max-height: 76mm; width: auto; }
+    .phones { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; }
+    .phones img { width: 100%; height: 188mm; object-fit: contain; object-position: top; }
+    .lighthouse img { width: 182mm; max-height: 135mm; object-fit: contain; }
+    footer { position: absolute; bottom: 0; left: 0; right: 0; display: flex; justify-content: space-between; font-size: 9pt; color: #555; }
+  </style>
+</head>
+<body>
+  <section class="page">
+    <h1>BÁO CÁO HOMEWORK 3 – LAB 5</h1>
+    <p>Multi-Room Real-Time Chat &amp; Production Deploy</p>
+    <p class="meta">MSSV: 24521198 · Ngày kiểm chứng: 11/12/2026</p>
+    <section class="links" aria-label="Các liên kết nộp bài">
+      <p><strong>Repo Lab 5:</strong><br><a href="https://github.com/nguyenntkpvnm21/24521198_NguyenThaiKhanhNguyen_LAB5">https://github.com/nguyenntkpvnm21/24521198_NguyenThaiKhanhNguyen_LAB5</a></p>
+      <p><strong>Link prompt:</strong><br><a href="https://claude.ai/share/ff544f45-1def-458e-89ae-d3e93428c346">https://claude.ai/share/ff544f45-1def-458e-89ae-d3e93428c346</a></p>
+      <p><strong>Web đã deploy:</strong> <a href="https://lab5-24521198.onrender.com/">https://lab5-24521198.onrender.com/</a></p>
+      <p><strong>Mốc Git:</strong> <a href="https://github.com/nguyenntkpvnm21/24521198_NguyenThaiKhanhNguyen_LAB5/tree/lab5-hw3-done">lab5-hw3-done</a> · commit 00bcb9a</p>
+    </section>
+    <ul>
+      <li>Hai phòng chat, lịch sử và realtime tách biệt khi chuyển phòng.</li>
+      <li>Tái sử dụng Firebase, MongoDB Change Stream và Pusher; frontend/API cùng origin trên Render.</li>
+      <li>Dữ liệu demo có nhãn mô phỏng; không seed hoặc reset dữ liệu khi khởi động.</li>
+    </ul>
+    <figure class="overview">
+      <img src="../evidence/HW3-deploy-latest-1280.png" alt="Giao diện chat trên Render với hai lựa chọn phòng và các tin mẫu mới">
+      <figcaption>Ảnh 1. Giao diện rộng trên Render. Đây là tab quan sát công khai; người dùng gửi tin từ Chrome đã đăng nhập riêng.</figcaption>
+    </figure>
+    <p class="note">Google login và HTTP 201 Created: người dùng xác nhận (USER CONFIRMED).</p>
+    <footer><span>HW3 · 24521198</span><span>1 / 4</span></footer>
+  </section>
+
+  <section class="page">
+    <h2>Realtime và xác thực API</h2>
+    <p>Nhận <strong>20 tin mới, 20 ID khác nhau</strong> qua cùng connection <strong>44105.13313118</strong>; tab phòng B không nhận tin của A.</p>
+    <p class="note">Hai tab quan sát: 142 mẫu đo, mỗi tab đúng một WebSocket Pusher OPEN.</p>
+    <figure class="socket">
+      <img src="../evidence/HW3-deploy-WS-A-20-messages.png" alt="Các frame chat-message thực tế trong Chrome DevTools Network">
+      <figcaption>Ảnh 2. Frame chat-message thực tế. Log xác nhận 20 tin cùng connection; ảnh sau đổi phòng còn socket cũ và một frame probe ngoài lượt đo.</figcaption>
+    </figure>
+    <figure class="auth">
+      <img src="../evidence/HW3-deploy-HTTP-401.png" alt="Bốn request POST trả HTTP 401 trong Network">
+      <figcaption>Ảnh 3. Bốn POST thiếu/sai Bearer trả 401; MongoDB primary xác nhận count 0 → 0.</figcaption>
+    </figure>
+    <footer><span>HW3 · 24521198</span><span>2 / 4</span></footer>
+  </section>
+
+  <section class="page">
+    <h2>Responsive và drawer</h2>
+    <p>Container query tại 600px. Kiểm tra thực tế 599/600/601px, keyboard/ARIA, Escape và focus đều đạt.</p>
+    <section class="phones" aria-label="Giao diện ở hai chiều rộng di động">
+      <figure>
+        <img src="../evidence/HW3-deploy-latest-375.png" alt="Drawer mở trên viewport 375px, lịch sử cuộn tới các tin mẫu mới">
+        <figcaption>Ảnh 4. Viewport 375px; container 311.333px; scrollWidth = 375px.</figcaption>
+      </figure>
+      <figure>
+        <img src="../evidence/HW3-deploy-latest-320.png" alt="Chat trên viewport 320px với các tin mẫu A-19 và A-20">
+        <figcaption>Ảnh 5. Viewport 320px; container 256px; scrollWidth = 320px.</figcaption>
+      </figure>
+    </section>
+    <p class="note">Không tràn ngang hoặc cắt nút; touch targets ≥44×44px. Contrast bubble dark/light: 15.14:1 / 17.35:1. Lịch sử trong ảnh đang cuộn dọc.</p>
+    <footer><span>HW3 · 24521198</span><span>3 / 4</span></footer>
+  </section>
+
+  <section class="page">
+    <h2>Accessibility và kết quả kiểm chứng</h2>
+    <figure class="lighthouse">
+      <img src="../evidence/HW3-deploy-lighthouse-accessibility.png" alt="Lighthouse Accessibility 100 trên URL Render thật">
+      <figcaption>Ảnh 6. Lighthouse Accessibility 100/100 trên Render; Chrome 158, Lighthouse 13.5.0, Mobile Navigation. Không có runtime error hoặc failed audit ở lượt cuối.</figcaption>
+    </figure>
+    <ul>
+      <li><strong>483 tests / 54 files đạt</strong>; lint và build đạt.</li>
+      <li>Kiểm tra secret/rule không có finding trong phạm vi scan đã ghi.</li>
+      <li>A → B → A khớp lịch sử API; 20 ID realtime được tìm thấy trên MongoDB primary, đúng phòng.</li>
+    </ul>
+    <p class="note"><strong>Nguồn bằng chứng:</strong> các screenshot và log nằm trong thư mục evidence của repo; chi tiết ở HW3_FINAL_VERIFICATION.md và HW3_EVIDENCE_INDEX.md.</p>
+    <p class="note"><strong>Phạm vi bằng chứng:</strong> socket được đo trên hai tab quan sát. Google login, HTTP 201 và commit Live 3f51e2a do người dùng xác nhận; chưa có ảnh phiên đăng nhập đó.</p>
+    <footer><span>HW3 · 24521198</span><span>4 / 4</span></footer>
+  </section>
+</body>
+</html>

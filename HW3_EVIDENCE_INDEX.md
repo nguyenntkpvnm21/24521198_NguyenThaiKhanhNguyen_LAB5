@@ -52,4 +52,4 @@ Before-run bổ sung: [A](evidence/HW3-deploy-room-A-before.png), [B](evidence/H
 - Render Events commit `3f51e2a`: mã đã USER CONFIRMED, chưa có ảnh dashboard đăng nhập.
 - Ảnh riêng 599/600/601px, bảng contrast/targets có thể bổ sung; số đo Chrome thật đã có trong JSON.
 
-Chưa tạo PDF. Khi ghép báo cáo giữ đúng PASS / USER CONFIRMED, các giới hạn proxy-IP/hosting plan/native HW2; không biến diagnostic hoặc ảnh còn thiếu thành ảnh đã có.
+Đã xuất [PDF nộp bài](reports/HW3_Report_24521198.pdf): 4 trang, 6 screenshot quan trọng, link repo/prompt/deploy bấm được. [Nguồn HTML](reports/HW3_Report_24521198.html), [kiểm tra PDF](reports/HW3_Report_24521198.checks.json). Bố cục đơn giản, giữ mức USER CONFIRMED của login/201; không dùng diagnostic hoặc ảnh còn thiếu làm bằng chứng. Tag `lab5-hw3-done` đã push tại `00bcb9a` trước khi đóng gói PDF; tag không di chuyển.
