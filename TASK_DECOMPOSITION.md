@@ -72,7 +72,7 @@
 
 ## Homework 2: Agentic evidence and local appeal copilot
 
-Contract: [HW2_CONTRACT.md](HW2_CONTRACT.md). L5.50-L5.52 and L5.55-L5.58 are complete: the simulated model/DTO boundary and the two read APIs with a shared server quota are verified below. Fixture work L5.53/L5.54 and all tasks from L5.59 onward remain open; no seed, tool, UI, or discovery-file work is completed by the read API task.
+Contract: [HW2_CONTRACT.md](HW2_CONTRACT.md). L5.50-L5.52, L5.55-L5.58 and L5.61-L5.64 are complete: the simulated model/DTO boundary, read APIs with a shared server quota, and both read tools are verified below. The read-only slices of L5.59/L5.60 and L5.74/L5.75 are complete; their draft-related criteria remain open. Fixture work L5.53/L5.54, draft/consent/UI, discovery files, and final browser/demo acceptance remain open.
 
 Execution rule: one numbered item per subsequent prompt. Complete a red-test item and capture the expected failure before its separate implementation item. Keep atomic commits, build every commit, and commit CSS before JSX imports it. Recheck current WebMCP documentation and target-browser capabilities before the lifecycle implementation/native demo. Do not push or tag without a later explicit request.
 
@@ -97,11 +97,22 @@ Read API evidence for L5.55-L5.58: [captured pre-implementation output](evidence
 Implementation: one `createReadQuota({ now })` instance per `createApp`, shared only by the two new read routes; synchronous reservation before `findById(...).lean()`, lazy expiry cleanup without a timer, DTO reuse, safe error envelopes, and Retry-After exposed via CORS. Default trust proxy is unchanged. Verification: all 375 tests across 42 files pass, lint/build pass with only the existing render-counter warning. Contract, models, DTO services, seed, packages, audit, tool/UI, and discovery files were unchanged; no push was performed.
 
 - [ ] L5.59 Add failing tests for the shared HW2 client boundary (R/D schemas and runtime guards, sampleCount/stability branch consistency, finite statistics and range invariants, response validation, safe error mapping, cancellation)
+  - [x] Read-only slice: test exact schema R/runtime input checks, MongoDB ID normalization, scalar and simulation labels, available/insufficient-sample response branches, finite/statistics invariants, timeline DTO validation, safe HTTP/transport errors and 429 backoff without retry, and cancellation before/during fetch/body consumption. Save the red output before implementation; no backend statistics matrix is duplicated.
+  - [ ] Draft slice: schema D/runtime guards and immutable trimmed draft snapshots; remains for the separately requested draft work.
 - [ ] L5.60 Implement the shared client boundary from L5.59 without adding a validation package
-- [ ] L5.61 Add failing tests for queryEvidenceTelemetry (read-only metadata, MongoDB reelId, correct endpoint, preserved scalar fields, fixed-sample descriptive statistics, insufficient-sample branch, corrupt-data errors without fabrication, abort)
-- [ ] L5.62 Implement queryEvidenceTelemetry from L5.61
-- [ ] L5.63 Add failing tests for compareBanTimeline (read-only metadata, persisted simulated interval, inclusive boundaries, missing fixture, errors, abort)
-- [ ] L5.64 Implement compareBanTimeline from L5.63
+  - [x] Read-only slice: implement `src/lib/hw2ReadContract.js` guards and `src/lib/hw2ReadApi.js` GET clients for both endpoints, forwarding AbortSignal, rejecting malformed responses/extra fields, preserving documented envelopes and retryAfterMs with safe fixed error text, and ignoring late responses. Use only the existing server quota; no client limiter, retry, package, authentication or consent requirement.
+  - [ ] Draft slice: implement schema D and its snapshot guard; this parent is not complete yet.
+- [x] L5.61 Add failing tests for queryEvidenceTelemetry (read-only metadata, MongoDB reelId, correct endpoint, preserved scalar fields, fixed-sample descriptive statistics, insufficient-sample branch, corrupt-data errors without fabrication, abort)
+- [x] L5.62 Implement queryEvidenceTelemetry from L5.61
+- [x] L5.63 Add failing tests for compareBanTimeline (read-only metadata, persisted simulated interval, inclusive boundaries, missing fixture, errors, abort)
+- [x] L5.64 Implement compareBanTimeline from L5.63
+
+Read-tool evidence for L5.59-L5.64 and the read-only L5.74/L5.75 slices: [pre-implementation red output](evidence/L5.59-L5.64-read-tools-red.txt) records 31 failed and 9 passed tests across five files against importable no-op exports and the unchanged two-tool hook; failures are missing behavior, not import/setup errors. After implementation and focused response/listener checks, those five files pass all 45 tests. [Final verification](evidence/L5.59-L5.75-read-tools-green.txt) records all 410 tests across 45 files passing, lint passing with only the existing render-counter warning, and build passing. Both the red-test commit and implementation commit build.
+
+Implementation: `queryEvidenceTelemetry.js` and `compareBanTimeline.js` share `readReelTool.js`, use schema R and `annotations.readOnlyHint: true`, and call only their respective API endpoints with normalized MongoDB IDs. `useAgentTools` registers the two old tools plus these two once per effect mount through the unchanged single adapter; messages/filter/page updates do not register again. Native execution and hook lifetime abort signals explicitly cancel active reads separately from registration cleanup. Ignored-abort fetches settle as cancelled, late responses are discarded, and detached tools cannot start another request after unmount. Signed-out read tests prove no consent, reducer write, chat send or endorse; old search/message tests remain green.
+
+API references rechecked on 2026-12-11: [Chrome API updates](https://developer.chrome.com/docs/ai/webmcp/updates) and the current draft's [execution signal](https://webmachinelearning.github.io/webmcp/#dictdef-toolexecutecallbackoptions) and [registration signal](https://webmachinelearning.github.io/webmcp/#dictdef-modelcontextregistertooloptions). Keep the existing document-based adapter and explicit application cancellation. Supported/unsupported/rejected registration is tested with isolated jsdom test doubles, not a native browser agent; actual browser/version/secure-context evidence remains in L5.78. This slice changes no contract, backend/model/seed, reducer/draft/consent UI, package, audit or discovery files, and performs no push.
+
 - [ ] L5.65 Add failing reducer tests for appealDraft, STAGE_APPEAL_DRAFT and CLEAR_APPEAL_DRAFT (state contract, allowlisted payload, immutability, unrelated fields)
 - [ ] L5.66 Implement the pure draft reducer state/actions from L5.65
 - [ ] L5.67 Add failing tests for a shared consent coordinator (exact snapshot, Cancel/Escape/close, session generation, superseding requests, signal abort, unmount, ignored-abort fetch, existing message regression)
@@ -112,7 +123,11 @@ Implementation: one `createReadQuota({ now })` instance per `createApp`, shared 
 - [ ] L5.72 Add consent/draft CSS Module styles in a CSS-only commit (44px targets, focus, 375px/320px wrapping)
 - [ ] L5.73 Implement the preview and staged-draft view components from L5.71 using the styles from L5.72
 - [ ] L5.74 Add failing hook/AppShell integration tests for all five tools, latest state, one registration per mount, unsupported/rejected registration, lifetime abort, and clearing/hiding drafts on identity change
+  - [x] Read-only slice: update hook/App registration expectations to four tools, retain old-tool regressions, and add real-adapter hook tests for stable registration, signed-out API reads without state/consent effects, unsupported/rejected registration, explicit invocation abort on unmount, late responses, and calls through detached tools. See the red/green read-tool evidence above.
+  - [ ] Draft slice: fifth-tool registration plus draft consent/session-generation and clearing/hiding on identity change.
 - [ ] L5.75 Integrate HW2 tools and draft UI through useAgentTools/AppShell and the existing single adapter; keep registration cleanup separate from active-execution cancellation
+  - [x] Read-only slice: integrate queryEvidenceTelemetry and compareBanTimeline via the existing hook/adapter with separate execution/lifetime cancellation; four tools total at this stage.
+  - [ ] Draft slice: integrate the fifth tool, shared consent coordinator and draft UI; do not mark the parent complete before these criteria pass.
 - [ ] L5.76 Update llms.txt and robots.txt to describe implemented tool schemas, simulated-only outputs, optional fixed fpsSamples and available/insufficient statistics with their interpretation limits, covered server quota, consent/local draft behavior, and crawler policy without claiming access control
 - [ ] L5.77 Run automated acceptance checks (new tests plus existing baseline, lint, build, secret scan, project-rule scan); retain evidenced results and fix failures before moving on
 - [ ] L5.78 Capture browser/demo evidence (actual native support or explicit limitation, simulated reads with fixed multi-sample FPS statistics and insufficient-data output while retaining scalar fields/labels, shared 429, preview/Confirm/Cancel/session/abort flows, API-loaded 375px/320px layout)
