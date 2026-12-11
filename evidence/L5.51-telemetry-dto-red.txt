@@ -1,0 +1,903 @@
+L5.51 telemetry DTO/service red-test evidence; baseline: 162cbbb
+Command: npm.cmd test -- server/services/telemetryDto.test.js
+Only an exported contract skeleton exists; no DTO/statistics implementation yet.
+No database connection, network request, clock, or generated sample data.
+
+
+> lab5@0.0.0 test
+> vitest run server/services/telemetryDto.test.js
+
+
+ RUN  v5.1.1 D:/web-lab-5/lab5
+
+ ❯ server/services/telemetryDto.test.js (91 tests | 91 failed) 119ms
+   ❯ toTelemetryDto projection and identity (17)
+     × returns exactly the contract envelope, scalar fields, simulation label, and statistics 15ms
+     × normalizes an actual MongoDB ObjectId 5ms
+     × accepts a valid Mongoose reel document without connecting or serializing unrelated fields 11ms
+     × does not enumerate unrelated properties or invoke document serialization hooks 2ms
+     × rejects a missing identifier with the safe stored-data error 1ms
+     × rejects a client clip ID identifier with the safe stored-data error 1ms
+     × rejects a short hex identifier with the safe stored-data error 1ms
+     × rejects a invalid hex identifier with the safe stored-data error 1ms
+     × rejects a whitespace-padded ID identifier with the safe stored-data error 1ms
+     × rejects a number identifier with the safe stored-data error 1ms
+     × rejects a null identifier with the safe stored-data error 1ms
+     × rejects a arbitrary object identifier with the safe stored-data error 1ms
+     × rejects an invalid record null 1ms
+     × rejects an invalid record undefined 1ms
+     × rejects an invalid record undefined 1ms
+     × rejects an invalid record reel 1ms
+     × rejects an invalid record 42 1ms
+   ❯ toTelemetryDto scalar telemetry (30)
+     × classifies scalar fps 60 as NOMINAL 1ms
+     × classifies scalar fps 59.4 as NOMINAL 1ms
+     × classifies scalar fps 59.39 as MARGINAL 1ms
+     × classifies scalar fps 55 as MARGINAL 1ms
+     × classifies scalar fps 54.99 as DESYNC 1ms
+     × classifies scalar fps 0 as DESYNC 1ms
+     × preserves signed finite recoil and sync offset values 1ms
+     × uses zero for a legacy missing syncOffsetMs without modifying the input 1ms
+     × also treats an undefined syncOffsetMs as missing 1ms
+     × rejects scalar fps containing NaN 1ms
+     × rejects scalar fps containing positive infinity 1ms
+     × rejects scalar fps containing negative infinity 1ms
+     × rejects scalar fps containing numeric string 1ms
+     × rejects scalar fps containing null 1ms
+     × rejects scalar fps containing boolean 1ms
+     × rejects scalar verticalRecoilDeg containing NaN 1ms
+     × rejects scalar verticalRecoilDeg containing positive infinity 1ms
+     × rejects scalar verticalRecoilDeg containing negative infinity 1ms
+     × rejects scalar verticalRecoilDeg containing numeric string 1ms
+     × rejects scalar verticalRecoilDeg containing null 1ms
+     × rejects scalar verticalRecoilDeg containing boolean 1ms
+     × rejects scalar syncOffsetMs containing NaN 1ms
+     × rejects scalar syncOffsetMs containing positive infinity 1ms
+     × rejects scalar syncOffsetMs containing negative infinity 1ms
+     × rejects scalar syncOffsetMs containing numeric string 1ms
+     × rejects scalar syncOffsetMs containing null 1ms
+     × rejects scalar syncOffsetMs containing boolean 1ms
+     × requires scalar fps 1ms
+     × requires scalar verticalRecoilDeg 1ms
+     × rejects negative scalar FPS even when samples are valid 2ms
+   ❯ toTelemetryDto FPS sample statistics (14)
+     × returns insufficient data for an omitted series 2ms
+     × returns insufficient data for an empty series 1ms
+     × returns insufficient data for an one sample series 1ms
+     × accepts a completely omitted sample property without manufacturing a scalar sample 1ms
+     × computes the two-sample branch with zero FPS and fractional timestamps 1ms
+     × uses every sample from the unsorted contract reference case without mutating frozen input 1ms
+     × is an unweighted arithmetic mean, independent of timestamp spacing 1ms
+     × keeps a constant stored series at 0 with zero range 1ms
+     × keeps a constant stored series at 60 with zero range 0ms
+     × keeps a constant stored series at 1.7976931348623157e+308 with zero range 0ms
+     × keeps a constant stored series at 5e-324 with zero range 0ms
+     × avoids overflowing the intermediate sum of large finite FPS values 1ms
+     × handles a large finite range without overflowing the mean 1ms
+     × does not round the service mean for display 1ms
+   ❯ toTelemetryDto corrupt sample data (30)
+     × rejects null instead of treating it as a missing series 1ms
+     × rejects an object instead of treating it as a missing series 1ms
+     × rejects a string instead of treating it as a missing series 0ms
+     × rejects a number instead of treating it as a missing series 0ms
+     × rejects sample timestampMs containing NaN without keeping a partial result 1ms
+     × rejects sample timestampMs containing positive infinity without keeping a partial result 1ms
+     × rejects sample timestampMs containing negative infinity without keeping a partial result 2ms
+     × rejects sample timestampMs containing negative number without keeping a partial result 1ms
+     × rejects sample timestampMs containing numeric string without keeping a partial result 0ms
+     × rejects sample timestampMs containing null without keeping a partial result 1ms
+     × rejects sample timestampMs containing missing value without keeping a partial result 1ms
+     × rejects sample timestampMs containing boolean without keeping a partial result 2ms
+     × rejects sample fps containing NaN without keeping a partial result 0ms
+     × rejects sample fps containing positive infinity without keeping a partial result 0ms
+     × rejects sample fps containing negative infinity without keeping a partial result 1ms
+     × rejects sample fps containing negative number without keeping a partial result 1ms
+     × rejects sample fps containing numeric string without keeping a partial result 1ms
+     × rejects sample fps containing null without keeping a partial result 1ms
+     × rejects sample fps containing missing value without keeping a partial result 0ms
+     × rejects sample fps containing boolean without keeping a partial result 0ms
+     × rejects malformed entry null without dropping it 1ms
+     × rejects malformed entry undefined without dropping it 2ms
+     × rejects malformed entry 60 without dropping it 1ms
+     × rejects malformed entry sample without dropping it 1ms
+     × rejects malformed entry undefined without dropping it 1ms
+     × rejects malformed entry {} without dropping it 1ms
+     × rejects a frozen sparse array containing two otherwise valid samples 2ms
+     × rejects duplicate timestamp 0 without deduplicating 1ms
+     × rejects duplicate timestamp 0.5 without deduplicating 1ms
+     × does not expose corrupt raw data in an error result 0ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 91 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto projection and identity > returns exactly the contract envelope, scalar fields, simulation label, and statistics
+AssertionError: expected undefined to deeply equal { status: 'ok', data: { …(9) } }
+
+- Expected:
+{
+  "data": {
+    "fps": 60,
+    "fpsStatus": "NOMINAL",
+    "reelId": "507f1f77bcf86cd799439011",
+    "sampleCount": 3,
+    "simulated": true,
+    "simulationLabel": "SIMULATED DATA - coursework only",
+    "stability": {
+      "available": true,
+      "maxFps": 60,
+      "meanFps": 59,
+      "minFps": 58,
+      "rangeFps": 2,
+    },
+    "syncOffsetMs": -4,
+    "verticalRecoilDeg": 12.4,
+  },
+  "status": "ok",
+}
+
++ Received:
+undefined
+
+ ❯ server/services/telemetryDto.test.js:55:34
+     53|       simulated: false,
+     54|     }));
+     55|     expect(toTelemetryDto(reel)).toEqual({
+       |                                  ^
+     56|       status: 'ok',
+     57|       data: {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/28]⎯
+
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto projection and identity > normalizes an actual MongoDB ObjectId
+AssertionError: expected undefined to match object { status: 'ok', …(1) }
+
+- Expected:
+{
+  "data": {
+    "reelId": "507f1f77bcf86cd799439011",
+  },
+  "status": "ok",
+}
+
++ Received:
+undefined
+
+ ❯ expectOk server/services/telemetryDto.test.js:38:18
+     36| function expectOk(reel) {
+     37|   const result = toTelemetryDto(reel);
+     38|   expect(result).toMatchObject({ status: 'ok', data: { reelId } });
+       |                  ^
+     39|   return result.data;
+     40| }
+ ❯ server/services/telemetryDto.test.js:78:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/28]⎯
+
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto projection and identity > accepts a valid Mongoose reel document without connecting or serializing unrelated fields
+AssertionError: expected undefined to match object { status: 'ok', …(1) }
+
+- Expected:
+{
+  "data": {
+    "reelId": "507f1f77bcf86cd799439011",
+  },
+  "status": "ok",
+}
+
++ Received:
+undefined
+
+ ❯ expectOk server/services/telemetryDto.test.js:38:18
+     36| function expectOk(reel) {
+     37|   const result = toTelemetryDto(reel);
+     38|   expect(result).toMatchObject({ status: 'ok', data: { reelId } });
+       |                  ^
+     39|   return result.data;
+     40| }
+ ❯ server/services/telemetryDto.test.js:90:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/28]⎯
+
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto projection and identity > does not enumerate unrelated properties or invoke document serialization hooks
+AssertionError: expected undefined to match object { status: 'ok', …(1) }
+
+- Expected:
+{
+  "data": {
+    "reelId": "507f1f77bcf86cd799439011",
+  },
+  "status": "ok",
+}
+
++ Received:
+undefined
+
+ ❯ expectOk server/services/telemetryDto.test.js:38:18
+     36| function expectOk(reel) {
+     37|   const result = toTelemetryDto(reel);
+     38|   expect(result).toMatchObject({ status: 'ok', data: { reelId } });
+       |                  ^
+     39|   return result.data;
+     40| }
+ ❯ server/services/telemetryDto.test.js:105:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/28]⎯
+
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto projection and identity > rejects a missing identifier with the safe stored-data error
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto projection and identity > rejects a client clip ID identifier with the safe stored-data error
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto projection and identity > rejects a short hex identifier with the safe stored-data error
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto projection and identity > rejects a invalid hex identifier with the safe stored-data error
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto projection and identity > rejects a whitespace-padded ID identifier with the safe stored-data error
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto projection and identity > rejects a number identifier with the safe stored-data error
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto projection and identity > rejects a null identifier with the safe stored-data error
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto projection and identity > rejects a arbitrary object identifier with the safe stored-data error
+AssertionError: expected undefined to deeply equal { status: 'error', error: { …(2) } }
+
+- Expected:
+{
+  "error": {
+    "code": "INTERNAL_ERROR",
+    "message": "Invalid stored telemetry data",
+  },
+  "status": "error",
+}
+
++ Received:
+undefined
+
+ ❯ server/services/telemetryDto.test.js:118:47
+    116|     ['arbitrary object', { toString: () => reelId }],
+    117|   ])('rejects a %s identifier with the safe stored-data error', (_labe…
+    118|     expect(toTelemetryDto(makeReel({ _id }))).toEqual(invalidData);
+       |                                               ^
+    119|   });
+    120|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/28]⎯
+
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto projection and identity > rejects an invalid record null
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto projection and identity > rejects an invalid record undefined
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto projection and identity > rejects an invalid record undefined
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto projection and identity > rejects an invalid record reel
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto projection and identity > rejects an invalid record 42
+AssertionError: expected undefined to deeply equal { status: 'error', error: { …(2) } }
+
+- Expected:
+{
+  "error": {
+    "code": "INTERNAL_ERROR",
+    "message": "Invalid stored telemetry data",
+  },
+  "status": "error",
+}
+
++ Received:
+undefined
+
+ ❯ server/services/telemetryDto.test.js:122:34
+    120|
+    121|   it.each([null, undefined, [], 'reel', 42])('rejects an invalid recor…
+    122|     expect(toTelemetryDto(reel)).toEqual(invalidData);
+       |                                  ^
+    123|   });
+    124| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/28]⎯
+
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto scalar telemetry > classifies scalar fps 60 as NOMINAL
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto scalar telemetry > classifies scalar fps 59.4 as NOMINAL
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto scalar telemetry > classifies scalar fps 59.39 as MARGINAL
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto scalar telemetry > classifies scalar fps 55 as MARGINAL
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto scalar telemetry > classifies scalar fps 54.99 as DESYNC
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto scalar telemetry > classifies scalar fps 0 as DESYNC
+AssertionError: expected undefined to match object { status: 'ok', …(1) }
+
+- Expected:
+{
+  "data": {
+    "reelId": "507f1f77bcf86cd799439011",
+  },
+  "status": "ok",
+}
+
++ Received:
+undefined
+
+ ❯ expectOk server/services/telemetryDto.test.js:38:18
+     36| function expectOk(reel) {
+     37|   const result = toTelemetryDto(reel);
+     38|   expect(result).toMatchObject({ status: 'ok', data: { reelId } });
+       |                  ^
+     39|   return result.data;
+     40| }
+ ❯ server/services/telemetryDto.test.js:135:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/28]⎯
+
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto scalar telemetry > preserves signed finite recoil and sync offset values
+AssertionError: expected undefined to match object { status: 'ok', …(1) }
+
+- Expected:
+{
+  "data": {
+    "reelId": "507f1f77bcf86cd799439011",
+  },
+  "status": "ok",
+}
+
++ Received:
+undefined
+
+ ❯ expectOk server/services/telemetryDto.test.js:38:18
+     36| function expectOk(reel) {
+     37|   const result = toTelemetryDto(reel);
+     38|   expect(result).toMatchObject({ status: 'ok', data: { reelId } });
+       |                  ^
+     39|   return result.data;
+     40| }
+ ❯ server/services/telemetryDto.test.js:142:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/28]⎯
+
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto scalar telemetry > uses zero for a legacy missing syncOffsetMs without modifying the input
+AssertionError: expected undefined to match object { status: 'ok', …(1) }
+
+- Expected:
+{
+  "data": {
+    "reelId": "507f1f77bcf86cd799439011",
+  },
+  "status": "ok",
+}
+
++ Received:
+undefined
+
+ ❯ expectOk server/services/telemetryDto.test.js:38:18
+     36| function expectOk(reel) {
+     37|   const result = toTelemetryDto(reel);
+     38|   expect(result).toMatchObject({ status: 'ok', data: { reelId } });
+       |                  ^
+     39|   return result.data;
+     40| }
+ ❯ server/services/telemetryDto.test.js:151:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/28]⎯
+
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto scalar telemetry > also treats an undefined syncOffsetMs as missing
+AssertionError: expected undefined to match object { status: 'ok', …(1) }
+
+- Expected:
+{
+  "data": {
+    "reelId": "507f1f77bcf86cd799439011",
+  },
+  "status": "ok",
+}
+
++ Received:
+undefined
+
+ ❯ expectOk server/services/telemetryDto.test.js:38:18
+     36| function expectOk(reel) {
+     37|   const result = toTelemetryDto(reel);
+     38|   expect(result).toMatchObject({ status: 'ok', data: { reelId } });
+       |                  ^
+     39|   return result.data;
+     40| }
+ ❯ server/services/telemetryDto.test.js:156:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/28]⎯
+
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto scalar telemetry > rejects scalar fps containing NaN
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto scalar telemetry > rejects scalar fps containing positive infinity
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto scalar telemetry > rejects scalar fps containing negative infinity
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto scalar telemetry > rejects scalar fps containing numeric string
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto scalar telemetry > rejects scalar fps containing null
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto scalar telemetry > rejects scalar fps containing boolean
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto scalar telemetry > rejects scalar verticalRecoilDeg containing NaN
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto scalar telemetry > rejects scalar verticalRecoilDeg containing positive infinity
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto scalar telemetry > rejects scalar verticalRecoilDeg containing negative infinity
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto scalar telemetry > rejects scalar verticalRecoilDeg containing numeric string
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto scalar telemetry > rejects scalar verticalRecoilDeg containing null
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto scalar telemetry > rejects scalar verticalRecoilDeg containing boolean
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto scalar telemetry > rejects scalar syncOffsetMs containing NaN
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto scalar telemetry > rejects scalar syncOffsetMs containing positive infinity
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto scalar telemetry > rejects scalar syncOffsetMs containing negative infinity
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto scalar telemetry > rejects scalar syncOffsetMs containing numeric string
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto scalar telemetry > rejects scalar syncOffsetMs containing null
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto scalar telemetry > rejects scalar syncOffsetMs containing boolean
+AssertionError: expected undefined to deeply equal { status: 'error', error: { …(2) } }
+
+- Expected:
+{
+  "error": {
+    "code": "INTERNAL_ERROR",
+    "message": "Invalid stored telemetry data",
+  },
+  "status": "error",
+}
+
++ Received:
+undefined
+
+ ❯ server/services/telemetryDto.test.js:168:60
+    166|       ['boolean', false],
+    167|     ])(`rejects scalar ${field} containing %s`, (_label, value) => {
+    168|       expect(toTelemetryDto(makeReel({ [field]: value }))).toEqual(inv…
+       |                                                            ^
+    169|     });
+    170|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/28]⎯
+
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto scalar telemetry > requires scalar fps
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto scalar telemetry > requires scalar verticalRecoilDeg
+AssertionError: expected undefined to deeply equal { status: 'error', error: { …(2) } }
+
+- Expected:
+{
+  "error": {
+    "code": "INTERNAL_ERROR",
+    "message": "Invalid stored telemetry data",
+  },
+  "status": "error",
+}
+
++ Received:
+undefined
+
+ ❯ server/services/telemetryDto.test.js:175:34
+    173|     const reel = makeReel();
+    174|     delete reel[field];
+    175|     expect(toTelemetryDto(reel)).toEqual(invalidData);
+       |                                  ^
+    176|   });
+    177|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/28]⎯
+
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto scalar telemetry > rejects negative scalar FPS even when samples are valid
+AssertionError: expected undefined to deeply equal { status: 'error', error: { …(2) } }
+
+- Expected:
+{
+  "error": {
+    "code": "INTERNAL_ERROR",
+    "message": "Invalid stored telemetry data",
+  },
+  "status": "error",
+}
+
++ Received:
+undefined
+
+ ❯ server/services/telemetryDto.test.js:180:8
+    178|   it('rejects negative scalar FPS even when samples are valid', () => {
+    179|     expect(toTelemetryDto(makeReel({ fps: -1, fpsSamples: samplesFor([…
+    180|       .toEqual(invalidData);
+       |        ^
+    181|   });
+    182| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/28]⎯
+
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto FPS sample statistics > returns insufficient data for an omitted series
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto FPS sample statistics > returns insufficient data for an empty series
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto FPS sample statistics > returns insufficient data for an one sample series
+AssertionError: expected undefined to match object { status: 'ok', …(1) }
+
+- Expected:
+{
+  "data": {
+    "reelId": "507f1f77bcf86cd799439011",
+  },
+  "status": "ok",
+}
+
++ Received:
+undefined
+
+ ❯ expectOk server/services/telemetryDto.test.js:38:18
+     36| function expectOk(reel) {
+     37|   const result = toTelemetryDto(reel);
+     38|   expect(result).toMatchObject({ status: 'ok', data: { reelId } });
+       |                  ^
+     39|   return result.data;
+     40| }
+ ❯ server/services/telemetryDto.test.js:190:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/28]⎯
+
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto FPS sample statistics > accepts a completely omitted sample property without manufacturing a scalar sample
+AssertionError: expected undefined to match object { status: 'ok', …(1) }
+
+- Expected:
+{
+  "data": {
+    "reelId": "507f1f77bcf86cd799439011",
+  },
+  "status": "ok",
+}
+
++ Received:
+undefined
+
+ ❯ expectOk server/services/telemetryDto.test.js:38:18
+     36| function expectOk(reel) {
+     37|   const result = toTelemetryDto(reel);
+     38|   expect(result).toMatchObject({ status: 'ok', data: { reelId } });
+       |                  ^
+     39|   return result.data;
+     40| }
+ ❯ server/services/telemetryDto.test.js:197:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/28]⎯
+
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto FPS sample statistics > computes the two-sample branch with zero FPS and fractional timestamps
+AssertionError: expected undefined to match object { status: 'ok', …(1) }
+
+- Expected:
+{
+  "data": {
+    "reelId": "507f1f77bcf86cd799439011",
+  },
+  "status": "ok",
+}
+
++ Received:
+undefined
+
+ ❯ expectOk server/services/telemetryDto.test.js:38:18
+     36| function expectOk(reel) {
+     37|   const result = toTelemetryDto(reel);
+     38|   expect(result).toMatchObject({ status: 'ok', data: { reelId } });
+       |                  ^
+     39|   return result.data;
+     40| }
+ ❯ server/services/telemetryDto.test.js:203:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/28]⎯
+
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto FPS sample statistics > uses every sample from the unsorted contract reference case without mutating frozen input
+AssertionError: expected undefined to match object { status: 'ok', …(1) }
+
+- Expected:
+{
+  "data": {
+    "fps": 59.8,
+    "sampleCount": 3,
+    "stability": {
+      "available": true,
+      "maxFps": 60,
+      "meanFps": 57,
+      "minFps": 54,
+      "rangeFps": 6,
+    },
+  },
+  "status": "ok",
+}
+
++ Received:
+undefined
+
+ ❯ server/services/telemetryDto.test.js:223:19
+    221|     const before = structuredClone(reel);
+    222|     const first = toTelemetryDto(reel);
+    223|     expect(first).toMatchObject({
+       |                   ^
+    224|       status: 'ok',
+    225|       data: {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/28]⎯
+
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto FPS sample statistics > is an unweighted arithmetic mean, independent of timestamp spacing
+AssertionError: expected undefined to match object { status: 'ok', …(1) }
+
+- Expected:
+{
+  "data": {
+    "reelId": "507f1f77bcf86cd799439011",
+  },
+  "status": "ok",
+}
+
++ Received:
+undefined
+
+ ❯ expectOk server/services/telemetryDto.test.js:38:18
+     36| function expectOk(reel) {
+     37|   const result = toTelemetryDto(reel);
+     38|   expect(result).toMatchObject({ status: 'ok', data: { reelId } });
+       |                  ^
+     39|   return result.data;
+     40| }
+ ❯ server/services/telemetryDto.test.js:237:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/28]⎯
+
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto FPS sample statistics > keeps a constant stored series at 0 with zero range
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto FPS sample statistics > keeps a constant stored series at 60 with zero range
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto FPS sample statistics > keeps a constant stored series at 1.7976931348623157e+308 with zero range
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto FPS sample statistics > keeps a constant stored series at 5e-324 with zero range
+AssertionError: expected undefined to match object { status: 'ok', …(1) }
+
+- Expected:
+{
+  "data": {
+    "reelId": "507f1f77bcf86cd799439011",
+  },
+  "status": "ok",
+}
+
++ Received:
+undefined
+
+ ❯ expectOk server/services/telemetryDto.test.js:38:18
+     36| function expectOk(reel) {
+     37|   const result = toTelemetryDto(reel);
+     38|   expect(result).toMatchObject({ status: 'ok', data: { reelId } });
+       |                  ^
+     39|   return result.data;
+     40| }
+ ❯ server/services/telemetryDto.test.js:248:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/28]⎯
+
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto FPS sample statistics > avoids overflowing the intermediate sum of large finite FPS values
+AssertionError: expected undefined to match object { status: 'ok', …(1) }
+
+- Expected:
+{
+  "data": {
+    "reelId": "507f1f77bcf86cd799439011",
+  },
+  "status": "ok",
+}
+
++ Received:
+undefined
+
+ ❯ expectOk server/services/telemetryDto.test.js:38:18
+     36| function expectOk(reel) {
+     37|   const result = toTelemetryDto(reel);
+     38|   expect(result).toMatchObject({ status: 'ok', data: { reelId } });
+       |                  ^
+     39|   return result.data;
+     40| }
+ ❯ server/services/telemetryDto.test.js:256:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/28]⎯
+
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto FPS sample statistics > handles a large finite range without overflowing the mean
+AssertionError: expected undefined to match object { status: 'ok', …(1) }
+
+- Expected:
+{
+  "data": {
+    "reelId": "507f1f77bcf86cd799439011",
+  },
+  "status": "ok",
+}
+
++ Received:
+undefined
+
+ ❯ expectOk server/services/telemetryDto.test.js:38:18
+     36| function expectOk(reel) {
+     37|   const result = toTelemetryDto(reel);
+     38|   expect(result).toMatchObject({ status: 'ok', data: { reelId } });
+       |                  ^
+     39|   return result.data;
+     40| }
+ ❯ server/services/telemetryDto.test.js:262:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/28]⎯
+
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto FPS sample statistics > does not round the service mean for display
+AssertionError: expected undefined to match object { status: 'ok', …(1) }
+
+- Expected:
+{
+  "data": {
+    "reelId": "507f1f77bcf86cd799439011",
+  },
+  "status": "ok",
+}
+
++ Received:
+undefined
+
+ ❯ expectOk server/services/telemetryDto.test.js:38:18
+     36| function expectOk(reel) {
+     37|   const result = toTelemetryDto(reel);
+     38|   expect(result).toMatchObject({ status: 'ok', data: { reelId } });
+       |                  ^
+     39|   return result.data;
+     40| }
+ ❯ server/services/telemetryDto.test.js:273:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/28]⎯
+
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto corrupt sample data > rejects null instead of treating it as a missing series
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto corrupt sample data > rejects an object instead of treating it as a missing series
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto corrupt sample data > rejects a string instead of treating it as a missing series
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto corrupt sample data > rejects a number instead of treating it as a missing series
+AssertionError: expected undefined to deeply equal { status: 'error', error: { …(2) } }
+
+- Expected:
+{
+  "error": {
+    "code": "INTERNAL_ERROR",
+    "message": "Invalid stored telemetry data",
+  },
+  "status": "error",
+}
+
++ Received:
+undefined
+
+ ❯ server/services/telemetryDto.test.js:286:54
+    284|     ['a number', 60],
+    285|   ])('rejects %s instead of treating it as a missing series', (_label,…
+    286|     expect(toTelemetryDto(makeReel({ fpsSamples }))).toEqual(invalidDa…
+       |                                                      ^
+    287|   });
+    288|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/28]⎯
+
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto corrupt sample data > rejects sample timestampMs containing NaN without keeping a partial result
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto corrupt sample data > rejects sample timestampMs containing positive infinity without keeping a partial result
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto corrupt sample data > rejects sample timestampMs containing negative infinity without keeping a partial result
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto corrupt sample data > rejects sample timestampMs containing negative number without keeping a partial result
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto corrupt sample data > rejects sample timestampMs containing numeric string without keeping a partial result
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto corrupt sample data > rejects sample timestampMs containing null without keeping a partial result
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto corrupt sample data > rejects sample timestampMs containing missing value without keeping a partial result
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto corrupt sample data > rejects sample timestampMs containing boolean without keeping a partial result
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto corrupt sample data > rejects sample fps containing NaN without keeping a partial result
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto corrupt sample data > rejects sample fps containing positive infinity without keeping a partial result
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto corrupt sample data > rejects sample fps containing negative infinity without keeping a partial result
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto corrupt sample data > rejects sample fps containing negative number without keeping a partial result
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto corrupt sample data > rejects sample fps containing numeric string without keeping a partial result
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto corrupt sample data > rejects sample fps containing null without keeping a partial result
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto corrupt sample data > rejects sample fps containing missing value without keeping a partial result
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto corrupt sample data > rejects sample fps containing boolean without keeping a partial result
+AssertionError: expected undefined to deeply equal { status: 'error', error: { …(2) } }
+
+- Expected:
+{
+  "error": {
+    "code": "INTERNAL_ERROR",
+    "message": "Invalid stored telemetry data",
+  },
+  "status": "error",
+}
+
++ Received:
+undefined
+
+ ❯ server/services/telemetryDto.test.js:307:36
+    305|         ],
+    306|       }));
+    307|       expect(toTelemetryDto(reel)).toEqual(invalidData);
+       |                                    ^
+    308|     });
+    309|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/28]⎯
+
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto corrupt sample data > rejects malformed entry null without dropping it
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto corrupt sample data > rejects malformed entry undefined without dropping it
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto corrupt sample data > rejects malformed entry 60 without dropping it
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto corrupt sample data > rejects malformed entry sample without dropping it
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto corrupt sample data > rejects malformed entry undefined without dropping it
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto corrupt sample data > rejects malformed entry {} without dropping it
+AssertionError: expected undefined to deeply equal { status: 'error', error: { …(2) } }
+
+- Expected:
+{
+  "error": {
+    "code": "INTERNAL_ERROR",
+    "message": "Invalid stored telemetry data",
+  },
+  "status": "error",
+}
+
++ Received:
+undefined
+
+ ❯ server/services/telemetryDto.test.js:316:13
+    314|       expect(toTelemetryDto(deepFreeze(makeReel({
+    315|         fpsSamples: [{ timestampMs: 0, fps: 60 }, sample, { timestampM…
+    316|       })))).toEqual(invalidData);
+       |             ^
+    317|     },
+    318|   );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/28]⎯
+
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto corrupt sample data > rejects a frozen sparse array containing two otherwise valid samples
+AssertionError: expected undefined to deeply equal { status: 'error', error: { …(2) } }
+
+- Expected:
+{
+  "error": {
+    "code": "INTERNAL_ERROR",
+    "message": "Invalid stored telemetry data",
+  },
+  "status": "error",
+}
+
++ Received:
+undefined
+
+ ❯ server/services/telemetryDto.test.js:324:66
+    322|     fpsSamples[0] = { timestampMs: 0, fps: 60 };
+    323|     fpsSamples[2] = { timestampMs: 2, fps: 58 };
+    324|     expect(toTelemetryDto(deepFreeze(makeReel({ fpsSamples })))).toEqu…
+       |                                                                  ^
+    325|   });
+    326|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/28]⎯
+
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto corrupt sample data > rejects duplicate timestamp 0 without deduplicating
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto corrupt sample data > rejects duplicate timestamp 0.5 without deduplicating
+AssertionError: expected undefined to deeply equal { status: 'error', error: { …(2) } }
+
+- Expected:
+{
+  "error": {
+    "code": "INTERNAL_ERROR",
+    "message": "Invalid stored telemetry data",
+  },
+  "status": "error",
+}
+
++ Received:
+undefined
+
+ ❯ server/services/telemetryDto.test.js:331:34
+    329|       fpsSamples: [{ timestampMs, fps: 60 }, { timestampMs, fps: 59 }],
+    330|     }));
+    331|     expect(toTelemetryDto(reel)).toEqual(invalidData);
+       |                                  ^
+    332|   });
+    333|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/28]⎯
+
+ FAIL  server/services/telemetryDto.test.js > toTelemetryDto corrupt sample data > does not expose corrupt raw data in an error result
+AssertionError: expected undefined to deeply equal { status: 'error', error: { …(2) } }
+
+- Expected:
+{
+  "error": {
+    "code": "INTERNAL_ERROR",
+    "message": "Invalid stored telemetry data",
+  },
+  "status": "error",
+}
+
++ Received:
+undefined
+
+ ❯ server/services/telemetryDto.test.js:339:20
+    337|       fpsSamples: [{ timestampMs: 0, fps: 'sensitive invalid value' }],
+    338|     }));
+    339|     expect(result).toEqual(invalidData);
+       |                    ^
+    340|     expect(JSON.stringify(result)).not.toContain('sensitive');
+    341|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/28]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  91 failed (91)
+   Start at  11:55:24
+   Duration  2.60s (import 49%, setup 28%, transform 12%, tests 9%, worker 1%)
+
+
+Exit code: 1
+
