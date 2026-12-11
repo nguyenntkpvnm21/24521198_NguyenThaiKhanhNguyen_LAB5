@@ -1,0 +1,183 @@
+L5.53 additive HW2 fixture updater RED evidence
+Baseline: c0d458e. Captured on 2026-12-11 before implementation.
+Updater/planner/CLI parser exports are importable no-op skeletons; all failures are missing behavior, not import/setup.
+Model stubs only. Tests do not connect to or write MongoDB.
+Command: npm.cmd test -- server/fixtures/hw2Demo.test.js
+
+
+> lab5@0.0.0 test
+> vitest run server/fixtures/hw2Demo.test.js
+
+
+ RUN  v5.1.1 D:/web-lab-5/lab5
+
+ ❯ server/fixtures/hw2Demo.test.js (8 tests | 8 failed) 45ms
+   ❯ safe additive HW2 fixture updater (8)
+     × plans fixed, labelled, valid oscillating samples and a UTC WITHIN_HANDCAM timeline without mutating input 23ms
+     × dry-runs the exact normalized ID without any write 5ms
+     × applies only the two fixture fields, disables timestamps/upsert, preserves protected data and is a no-op on rerun 2ms
+     × rejects malformed IDs, missing/ambiguous targets, ID mismatches and non-sample targets without writes 3ms
+     × requires the reviewed dry-run token and refuses a changed plan 2ms
+     × uses the old fixture in its atomic filter and stops when another writer changes the target 1ms
+     × does not try another target or retry after a database error 1ms
+     × parses an explicit target and exclusive dry-run/apply modes; rejects unknown or duplicate arguments 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  server/fixtures/hw2Demo.test.js > safe additive HW2 fixture updater > plans fixed, labelled, valid oscillating samples and a UTC WITHIN_HANDCAM timeline without mutating input
+AssertionError: expected undefined to match object { …(4) }
+
+- Expected:
+{
+  "fields": [
+    "fpsSamples",
+    "simulatedTimeline",
+  ],
+  "reelId": "abcdef0123456789abcdef01",
+  "simulated": true,
+  "simulationLabel": "SIMULATED DATA - coursework only",
+}
+
++ Received:
+undefined
+
+ ❯ server/fixtures/hw2Demo.test.js:34:18
+     32|     const reel = Object.freeze(sample());
+     33|     const plan = planHw2Fixture(reel);
+     34|     expect(plan).toMatchObject({ reelId: id, simulated: true, simulati…
+       |                  ^
+     35|     expect(plan.after.fpsSamples).toEqual([
+     36|       { timestampMs: 0, fps: 60 }, { timestampMs: 500, fps: 59 }, { ti…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  server/fixtures/hw2Demo.test.js > safe additive HW2 fixture updater > dry-runs the exact normalized ID without any write
+AssertionError: expected undefined to match object { status: 'dry-run', …(2) }
+
+- Expected:
+{
+  "plan": {
+    "fields": [
+      "fpsSamples",
+      "simulatedTimeline",
+    ],
+    "reelId": "abcdef0123456789abcdef01",
+  },
+  "protectedBefore": {
+    "endorsements": 7,
+  },
+  "status": "dry-run",
+}
+
++ Received:
+undefined
+
+ ❯ server/fixtures/hw2Demo.test.js:54:20
+     52|     const { model } = setup();
+     53|     const result = await updateHw2Fixture({ model, reelId: id.toUpperC…
+     54|     expect(result).toMatchObject({ status: 'dry-run', plan: { reelId: …
+       |                    ^
+     55|     expect(model.updateOne).not.toHaveBeenCalled();
+     56|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  server/fixtures/hw2Demo.test.js > safe additive HW2 fixture updater > applies only the two fixture fields, disables timestamps/upsert, preserves protected data and is a no-op on rerun
+AssertionError: expected undefined to be defined
+ ❯ server/fixtures/hw2Demo.test.js:62:23
+     60|     const before = read();
+     61|     const dry = await updateHw2Fixture({ model, reelId: id });
+     62|     expect(dry?.plan).toBeDefined();
+       |                       ^
+     63|     const result = await updateHw2Fixture({ model, reelId: id, apply: …
+     64|     expect(result.status).toBe('applied');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  server/fixtures/hw2Demo.test.js > safe additive HW2 fixture updater > rejects malformed IDs, missing/ambiguous targets, ID mismatches and non-sample targets without writes
+AssertionError: promise resolved "undefined" instead of rejecting
+
+- Expected:
+Error {
+  "message": "rejected promise",
+}
+
++ Received:
+undefined
+
+ ❯ server/fixtures/hw2Demo.test.js:82:78
+     80|   it('rejects malformed IDs, missing/ambiguous targets, ID mismatches …
+     81|     const { model } = setup();
+     82|     await expect(updateHw2Fixture({ model, reelId: 'clip-01', apply: t…
+       |                                                                              ^
+     83|     expect(model.find).not.toHaveBeenCalled();
+     84|     for (const candidates of [[], [sample(), sample()], [{ ...sample()…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  server/fixtures/hw2Demo.test.js > safe additive HW2 fixture updater > requires the reviewed dry-run token and refuses a changed plan
+AssertionError: expected undefined to be defined
+ ❯ server/fixtures/hw2Demo.test.js:95:23
+     93|     const { model, read } = setup();
+     94|     const dry = await updateHw2Fixture({ model, reelId: id });
+     95|     expect(dry?.plan).toBeDefined();
+       |                       ^
+     96|     await expect(updateHw2Fixture({ model, reelId: id, apply: true }))…
+     97|     read().fpsSamples = [{ timestampMs: 0, fps: 50 }];
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  server/fixtures/hw2Demo.test.js > safe additive HW2 fixture updater > uses the old fixture in its atomic filter and stops when another writer changes the target
+AssertionError: expected undefined to be defined
+ ❯ server/fixtures/hw2Demo.test.js:107:23
+    105|     read().simulatedTimeline = null;
+    106|     const dry = await updateHw2Fixture({ model, reelId: id });
+    107|     expect(dry?.plan).toBeDefined();
+       |                       ^
+    108|     model.updateOne.mockResolvedValue({ acknowledged: true, matchedCou…
+    109|     await expect(updateHw2Fixture({ model, reelId: id, apply: true, re…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  server/fixtures/hw2Demo.test.js > safe additive HW2 fixture updater > does not try another target or retry after a database error
+AssertionError: expected undefined to be defined
+ ❯ server/fixtures/hw2Demo.test.js:116:23
+    114|     const { model } = setup();
+    115|     const dry = await updateHw2Fixture({ model, reelId: id });
+    116|     expect(dry?.plan).toBeDefined();
+       |                       ^
+    117|     model.updateOne.mockRejectedValue(new Error('database failure'));
+    118|     await expect(updateHw2Fixture({ model, reelId: id, apply: true, re…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  server/fixtures/hw2Demo.test.js > safe additive HW2 fixture updater > parses an explicit target and exclusive dry-run/apply modes; rejects unknown or duplicate arguments
+AssertionError: expected undefined to deeply equal { …(2) }
+
+- Expected:
+{
+  "apply": false,
+  "reelId": "abcdef0123456789abcdef01",
+}
+
++ Received:
+undefined
+
+ ❯ server/fixtures/hw2Demo.test.js:123:49
+    121|
+    122|   it('parses an explicit target and exclusive dry-run/apply modes; rej…
+    123|     expect(parseFixtureArgs(['--reel-id', id])).toEqual({ reelId: id, …
+       |                                                 ^
+    124|     expect(parseFixtureArgs(['--reel-id', id.toUpperCase(), '--dry-run…
+    125|     expect(parseFixtureArgs(['--reel-id', id, '--apply', '--review-tok…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  8 failed (8)
+   Start at  13:36:38
+   Duration  8.20s (setup 85%, import 9%, transform 4%, worker 1%, tests 1%)
+
+
+Exit code: 1
