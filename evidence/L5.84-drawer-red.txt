@@ -1,0 +1,609 @@
+Command: npm.cmd test -- src/components/ChatRoom.drawer.test.jsx
+
+> lab5@0.0.0 test
+> vitest run src/components/ChatRoom.drawer.test.jsx
+
+
+ RUN  v5.1.1 D:/web-lab-5/lab5
+
+ ❯ src/components/ChatRoom.drawer.test.jsx (3 tests | 3 failed) 247ms
+   ❯ chat drawer interaction (layout is verified in real Chrome separately) (3)
+     × links the toggle to the room navigation and updates disclosure state without reloading history 204ms
+     × selects B through the drawer, marks the active room and closes the disclosure 20ms
+     × closes on Escape from the room controls and returns focus to the toggle 17ms
+
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+   Start at  20:44:53
+   Duration  2.73s (environment 64%, setup 15%, tests 10%, transform 6%, import 3%, worker 1%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/ChatRoom.drawer.test.jsx > chat drawer interaction (layout is verified in real Chrome separately) > links the toggle to the room navigation and updates disclosure state without reloading history
+TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "Toggle chat rooms"
+
+Here are the accessible roles:
+
+  region:
+
+  Name "Evidence discussion":
+  <section
+    aria-labelledby="chat-heading"
+    class="_chat_c7f0a5"
+  />
+
+  --------------------------------------------------
+  heading:
+
+  Name "Evidence discussion":
+  <h2
+    id="chat-heading"
+  />
+
+  --------------------------------------------------
+  note:
+
+  Name "":
+  <p
+    role="note"
+  />
+
+  --------------------------------------------------
+  navigation:
+
+  Name "Chat rooms":
+  <nav
+    aria-label="Chat rooms"
+  />
+
+  --------------------------------------------------
+  button:
+
+  Name "Community Appeal Hub":
+  <button
+    aria-pressed="true"
+    type="button"
+  />
+
+  Name "Hen Ho Nhung Khong Yeu":
+  <button
+    aria-pressed="false"
+    type="button"
+  />
+
+  Name "Sign in with Google":
+  <button
+    type="button"
+  />
+
+  Name "Send":
+  <button
+    disabled=""
+    type="submit"
+  />
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  --------------------------------------------------
+  list:
+
+  Name "Chat messages":
+  <ul
+    aria-label="Chat messages"
+    aria-live="polite"
+    class="_messages_c7f0a5"
+  />
+
+  --------------------------------------------------
+  textbox:
+
+  Name "Message":
+  <input
+    disabled=""
+    id="chat-input"
+    maxlength="500"
+    type="text"
+    value=""
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-labelledby="chat-heading"
+      class="_chat_c7f0a5"
+    >
+      <h2
+        id="chat-heading"
+      >
+        Evidence discussion
+      </h2>
+      <p
+        role="note"
+      >
+        SIMULATED DATA - coursework only
+      </p>
+      <nav
+        aria-label="Chat rooms"
+      >
+        <button
+          aria-pressed="true"
+          type="button"
+        >
+          Community Appeal Hub
+        </button>
+        <button
+          aria-pressed="false"
+          type="button"
+        >
+          Hen Ho Nhung Khong Yeu
+        </button>
+      </nav>
+      <p>
+        Active room:
+        Community Appeal Hub
+         (
+        evidence-discussion
+        )
+      </p>
+      <p>
+        Sign in to send messages.
+      </p>
+      <button
+        type="button"
+      >
+        Sign in with Google
+      </button>
+      <ul
+        aria-label="Chat messages"
+        aria-live="polite"
+        class="_messages_c7f0a5"
+      />
+      <p>
+        No messages yet.
+      </p>
+      <form
+        class="_form_c7f0a5"
+      >
+        <label
+          for="chat-input"
+        >
+          Message
+        </label>
+        <input
+          disabled=""
+          id="chat-input"
+          maxlength="500"
+          type="text"
+          value=""
+        />
+        <button
+          disabled=""
+          type="submit"
+        >
+          Send
+        </button>
+      </form>
+    </section>
+  </div>
+</body>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ toggle src/components/ChatRoom.drawer.test.jsx:13:29
+     11| }) }));
+     12| const mount = () => render(<AppProvider><ChatRoom /></AppProvider>);
+     13| const toggle = () => screen.getByRole('button', { name: 'Toggle chat r…
+       |                             ^
+     14|
+     15| beforeEach(() => {
+ ❯ src/components/ChatRoom.drawer.test.jsx:23:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/components/ChatRoom.drawer.test.jsx > chat drawer interaction (layout is verified in real Chrome separately) > selects B through the drawer, marks the active room and closes the disclosure
+TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "Toggle chat rooms"
+
+Here are the accessible roles:
+
+  region:
+
+  Name "Evidence discussion":
+  <section
+    aria-labelledby="chat-heading"
+    class="_chat_c7f0a5"
+  />
+
+  --------------------------------------------------
+  heading:
+
+  Name "Evidence discussion":
+  <h2
+    id="chat-heading"
+  />
+
+  --------------------------------------------------
+  note:
+
+  Name "":
+  <p
+    role="note"
+  />
+
+  --------------------------------------------------
+  navigation:
+
+  Name "Chat rooms":
+  <nav
+    aria-label="Chat rooms"
+  />
+
+  --------------------------------------------------
+  button:
+
+  Name "Community Appeal Hub":
+  <button
+    aria-pressed="true"
+    type="button"
+  />
+
+  Name "Hen Ho Nhung Khong Yeu":
+  <button
+    aria-pressed="false"
+    type="button"
+  />
+
+  Name "Sign in with Google":
+  <button
+    type="button"
+  />
+
+  Name "Send":
+  <button
+    disabled=""
+    type="submit"
+  />
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  --------------------------------------------------
+  list:
+
+  Name "Chat messages":
+  <ul
+    aria-label="Chat messages"
+    aria-live="polite"
+    class="_messages_c7f0a5"
+  />
+
+  --------------------------------------------------
+  textbox:
+
+  Name "Message":
+  <input
+    disabled=""
+    id="chat-input"
+    maxlength="500"
+    type="text"
+    value=""
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-labelledby="chat-heading"
+      class="_chat_c7f0a5"
+    >
+      <h2
+        id="chat-heading"
+      >
+        Evidence discussion
+      </h2>
+      <p
+        role="note"
+      >
+        SIMULATED DATA - coursework only
+      </p>
+      <nav
+        aria-label="Chat rooms"
+      >
+        <button
+          aria-pressed="true"
+          type="button"
+        >
+          Community Appeal Hub
+        </button>
+        <button
+          aria-pressed="false"
+          type="button"
+        >
+          Hen Ho Nhung Khong Yeu
+        </button>
+      </nav>
+      <p>
+        Active room:
+        Community Appeal Hub
+         (
+        evidence-discussion
+        )
+      </p>
+      <p>
+        Sign in to send messages.
+      </p>
+      <button
+        type="button"
+      >
+        Sign in with Google
+      </button>
+      <ul
+        aria-label="Chat messages"
+        aria-live="polite"
+        class="_messages_c7f0a5"
+      />
+      <p>
+        No messages yet.
+      </p>
+      <form
+        class="_form_c7f0a5"
+      >
+        <label
+          for="chat-input"
+        >
+          Message
+        </label>
+        <input
+          disabled=""
+          id="chat-input"
+          maxlength="500"
+          type="text"
+          value=""
+        />
+        <button
+          disabled=""
+          type="submit"
+        >
+          Send
+        </button>
+      </form>
+    </section>
+  </div>
+</body>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ toggle src/components/ChatRoom.drawer.test.jsx:13:29
+     11| }) }));
+     12| const mount = () => render(<AppProvider><ChatRoom /></AppProvider>);
+     13| const toggle = () => screen.getByRole('button', { name: 'Toggle chat r…
+       |                             ^
+     14|
+     15| beforeEach(() => {
+ ❯ src/components/ChatRoom.drawer.test.jsx:38:30
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/components/ChatRoom.drawer.test.jsx > chat drawer interaction (layout is verified in real Chrome separately) > closes on Escape from the room controls and returns focus to the toggle
+TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "Toggle chat rooms"
+
+Here are the accessible roles:
+
+  region:
+
+  Name "Evidence discussion":
+  <section
+    aria-labelledby="chat-heading"
+    class="_chat_c7f0a5"
+  />
+
+  --------------------------------------------------
+  heading:
+
+  Name "Evidence discussion":
+  <h2
+    id="chat-heading"
+  />
+
+  --------------------------------------------------
+  note:
+
+  Name "":
+  <p
+    role="note"
+  />
+
+  --------------------------------------------------
+  navigation:
+
+  Name "Chat rooms":
+  <nav
+    aria-label="Chat rooms"
+  />
+
+  --------------------------------------------------
+  button:
+
+  Name "Community Appeal Hub":
+  <button
+    aria-pressed="true"
+    type="button"
+  />
+
+  Name "Hen Ho Nhung Khong Yeu":
+  <button
+    aria-pressed="false"
+    type="button"
+  />
+
+  Name "Sign in with Google":
+  <button
+    type="button"
+  />
+
+  Name "Send":
+  <button
+    disabled=""
+    type="submit"
+  />
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  --------------------------------------------------
+  list:
+
+  Name "Chat messages":
+  <ul
+    aria-label="Chat messages"
+    aria-live="polite"
+    class="_messages_c7f0a5"
+  />
+
+  --------------------------------------------------
+  textbox:
+
+  Name "Message":
+  <input
+    disabled=""
+    id="chat-input"
+    maxlength="500"
+    type="text"
+    value=""
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-labelledby="chat-heading"
+      class="_chat_c7f0a5"
+    >
+      <h2
+        id="chat-heading"
+      >
+        Evidence discussion
+      </h2>
+      <p
+        role="note"
+      >
+        SIMULATED DATA - coursework only
+      </p>
+      <nav
+        aria-label="Chat rooms"
+      >
+        <button
+          aria-pressed="true"
+          type="button"
+        >
+          Community Appeal Hub
+        </button>
+        <button
+          aria-pressed="false"
+          type="button"
+        >
+          Hen Ho Nhung Khong Yeu
+        </button>
+      </nav>
+      <p>
+        Active room:
+        Community Appeal Hub
+         (
+        evidence-discussion
+        )
+      </p>
+      <p>
+        Sign in to send messages.
+      </p>
+      <button
+        type="button"
+      >
+        Sign in with Google
+      </button>
+      <ul
+        aria-label="Chat messages"
+        aria-live="polite"
+        class="_messages_c7f0a5"
+      />
+      <p>
+        No messages yet.
+      </p>
+      <form
+        class="_form_c7f0a5"
+      >
+        <label
+          for="chat-input"
+        >
+          Message
+        </label>
+        <input
+          disabled=""
+          id="chat-input"
+          maxlength="500"
+          type="text"
+          value=""
+        />
+        <button
+          disabled=""
+          type="submit"
+        >
+          Send
+        </button>
+      </form>
+    </section>
+  </div>
+</body>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ toggle src/components/ChatRoom.drawer.test.jsx:13:29
+     11| }) }));
+     12| const mount = () => render(<AppProvider><ChatRoom /></AppProvider>);
+     13| const toggle = () => screen.getByRole('button', { name: 'Toggle chat r…
+       |                             ^
+     14|
+     15| beforeEach(() => {
+ ❯ src/components/ChatRoom.drawer.test.jsx:49:30
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+Exit code: 1
