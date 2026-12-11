@@ -1,0 +1,378 @@
+L5.51 timeline DTO/service red-test evidence; baseline: 096f8f3
+Command: npm.cmd test -- server/services/timelineDto.test.js
+Only the exported toTimelineDto contract skeleton exists; no timeline behavior is implemented.
+The focused tests use fixed Date values and records; no database connection or network request.
+
+
+> lab5@0.0.0 test
+> vitest run server/services/timelineDto.test.js
+
+
+ RUN  v5.1.1 D:/web-lab-5/lab5
+
+ ❯ server/services/timelineDto.test.js (18 tests | 18 failed) 59ms
+   ❯ toTimelineDto (18)
+     × returns exactly the allowlisted DTO with normalized ID and trusted simulation labels 20ms
+     × classifies banAt 2026-01-01T11:59:59.000Z as BEFORE_HANDCAM with delta -1000 5ms
+     × classifies banAt 2026-01-01T12:00:05.000Z as WITHIN_HANDCAM with delta 5000 2ms
+     × classifies banAt 2026-01-01T12:00:11.000Z as AFTER_HANDCAM with delta 11000 2ms
+     × classifies banAt 2026-01-01T12:00:00.000Z as WITHIN_HANDCAM with delta 0 2ms
+     × classifies banAt 2026-01-01T12:00:10.000Z as WITHIN_HANDCAM with delta 10000 1ms
+     × accepts a zero-length interval with the ban exactly on both boundaries 1ms
+     × serializes dates created from an offset timezone as ISO UTC 1ms
+     × supports actual ObjectIds and Date subdocuments from Mongoose without connecting 12ms
+     × returns DATA_UNAVAILABLE for a missing timeline (undefined) 2ms
+     × returns DATA_UNAVAILABLE for a missing timeline (null) 1ms
+     × rejects a raw timeline missing a required timestamp 1ms
+     × rejects an invalid raw Date without throwing or leaking its input 1ms
+     × rejects an uncast raw timestamp instead of implicitly coercing it to a Date 1ms
+     × rejects a malformed timeline container rather than treating it as unavailable 1ms
+     × rejects a reversed raw interval that has not passed through model validation 1ms
+     × rejects an invalid record or client clip identity using the existing safe-error convention 1ms
+     × leaves deep-frozen input and Date values unchanged across repeat calls 1ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 18 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  server/services/timelineDto.test.js > toTimelineDto > returns exactly the allowlisted DTO with normalized ID and trusted simulation labels
+AssertionError: expected undefined to deeply equal { status: 'ok', data: { …(8) } }
+
+- Expected:
+{
+  "data": {
+    "banAt": "2026-01-01T12:00:05.000Z",
+    "deltaFromStartMs": 5000,
+    "handcamEndAt": "2026-01-01T12:00:10.000Z",
+    "handcamStartAt": "2026-01-01T12:00:00.000Z",
+    "reelId": "507f1f77bcf86cd799439011",
+    "relation": "WITHIN_HANDCAM",
+    "simulated": true,
+    "simulationLabel": "SIMULATED DATA - coursework only",
+  },
+  "status": "ok",
+}
+
++ Received:
+undefined
+
+ ❯ server/services/timelineDto.test.js:53:33
+     51|       simulationLabel: 'caller-supplied label',
+     52|     }));
+     53|     expect(toTimelineDto(reel)).toEqual({
+       |                                 ^
+     54|       status: 'ok',
+     55|       data: {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/13]⎯
+
+ FAIL  server/services/timelineDto.test.js > toTimelineDto > classifies banAt 2026-01-01T11:59:59.000Z as BEFORE_HANDCAM with delta -1000
+ FAIL  server/services/timelineDto.test.js > toTimelineDto > classifies banAt 2026-01-01T12:00:05.000Z as WITHIN_HANDCAM with delta 5000
+ FAIL  server/services/timelineDto.test.js > toTimelineDto > classifies banAt 2026-01-01T12:00:11.000Z as AFTER_HANDCAM with delta 11000
+ FAIL  server/services/timelineDto.test.js > toTimelineDto > classifies banAt 2026-01-01T12:00:00.000Z as WITHIN_HANDCAM with delta 0
+ FAIL  server/services/timelineDto.test.js > toTimelineDto > classifies banAt 2026-01-01T12:00:10.000Z as WITHIN_HANDCAM with delta 10000
+AssertionError: expected undefined to match object { status: 'ok', …(1) }
+
+- Expected:
+{
+  "data": {
+    "reelId": "507f1f77bcf86cd799439011",
+  },
+  "status": "ok",
+}
+
++ Received:
+undefined
+
+ ❯ expectOk server/services/timelineDto.test.js:38:18
+     36| function expectOk(reel) {
+     37|   const result = toTimelineDto(reel);
+     38|   expect(result).toMatchObject({ status: 'ok', data: { reelId } });
+       |                  ^
+     39|   return result.data;
+     40| }
+ ❯ server/services/timelineDto.test.js:75:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/13]⎯
+
+ FAIL  server/services/timelineDto.test.js > toTimelineDto > accepts a zero-length interval with the ban exactly on both boundaries
+AssertionError: expected undefined to match object { status: 'ok', …(1) }
+
+- Expected:
+{
+  "data": {
+    "reelId": "507f1f77bcf86cd799439011",
+  },
+  "status": "ok",
+}
+
++ Received:
+undefined
+
+ ❯ expectOk server/services/timelineDto.test.js:38:18
+     36| function expectOk(reel) {
+     37|   const result = toTimelineDto(reel);
+     38|   expect(result).toMatchObject({ status: 'ok', data: { reelId } });
+       |                  ^
+     39|   return result.data;
+     40| }
+ ❯ server/services/timelineDto.test.js:82:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/13]⎯
+
+ FAIL  server/services/timelineDto.test.js > toTimelineDto > serializes dates created from an offset timezone as ISO UTC
+AssertionError: expected undefined to match object { status: 'ok', …(1) }
+
+- Expected:
+{
+  "data": {
+    "reelId": "507f1f77bcf86cd799439011",
+  },
+  "status": "ok",
+}
+
++ Received:
+undefined
+
+ ❯ expectOk server/services/timelineDto.test.js:38:18
+     36| function expectOk(reel) {
+     37|   const result = toTimelineDto(reel);
+     38|   expect(result).toMatchObject({ status: 'ok', data: { reelId } });
+       |                  ^
+     39|   return result.data;
+     40| }
+ ❯ server/services/timelineDto.test.js:94:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/13]⎯
+
+ FAIL  server/services/timelineDto.test.js > toTimelineDto > supports actual ObjectIds and Date subdocuments from Mongoose without connecting
+AssertionError: expected undefined to match object { status: 'ok', …(1) }
+
+- Expected:
+{
+  "data": {
+    "reelId": "507f1f77bcf86cd799439011",
+  },
+  "status": "ok",
+}
+
++ Received:
+undefined
+
+ ❯ expectOk server/services/timelineDto.test.js:38:18
+     36| function expectOk(reel) {
+     37|   const result = toTimelineDto(reel);
+     38|   expect(result).toMatchObject({ status: 'ok', data: { reelId } });
+       |                  ^
+     39|   return result.data;
+     40| }
+ ❯ server/services/timelineDto.test.js:117:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/13]⎯
+
+ FAIL  server/services/timelineDto.test.js > toTimelineDto > returns DATA_UNAVAILABLE for a missing timeline (undefined)
+ FAIL  server/services/timelineDto.test.js > toTimelineDto > returns DATA_UNAVAILABLE for a missing timeline (null)
+AssertionError: expected undefined to deeply equal { status: 'error', error: { …(2) } }
+
+- Expected:
+{
+  "error": {
+    "code": "DATA_UNAVAILABLE",
+    "message": "Simulated timeline data is unavailable",
+  },
+  "status": "error",
+}
+
++ Received:
+undefined
+
+ ❯ server/services/timelineDto.test.js:121:67
+    119|
+    120|   it.each([undefined, null])('returns DATA_UNAVAILABLE for a missing t…
+    121|     expect(toTimelineDto(makeReel({ simulatedTimeline: value }))).toEq…
+       |                                                                   ^
+    122|       status: 'error',
+    123|       error: { code: 'DATA_UNAVAILABLE', message: 'Simulated timeline …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/13]⎯
+
+ FAIL  server/services/timelineDto.test.js > toTimelineDto > rejects a raw timeline missing a required timestamp
+AssertionError: expected undefined to deeply equal { status: 'error', error: { …(2) } }
+
+- Expected:
+{
+  "error": {
+    "code": "INTERNAL_ERROR",
+    "message": "Invalid stored timeline data",
+  },
+  "status": "error",
+}
+
++ Received:
+undefined
+
+ ❯ server/services/timelineDto.test.js:130:70
+    128|     const timeline = makeTimeline();
+    129|     delete timeline.banAt;
+    130|     expect(toTimelineDto(makeReel({ simulatedTimeline: timeline }))).t…
+       |                                                                      ^
+    131|   });
+    132|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/13]⎯
+
+ FAIL  server/services/timelineDto.test.js > toTimelineDto > rejects an invalid raw Date without throwing or leaking its input
+AssertionError: expected undefined to deeply equal { status: 'error', error: { …(2) } }
+
+- Expected:
+{
+  "error": {
+    "code": "INTERNAL_ERROR",
+    "message": "Invalid stored timeline data",
+  },
+  "status": "error",
+}
+
++ Received:
+undefined
+
+ ❯ server/services/timelineDto.test.js:137:10
+    135|       privateNote: 'sensitive internal note',
+    136|       simulatedTimeline: makeTimeline({ banAt: new Date(Number.NaN) }),
+    137|     }))).toEqual(invalidData);
+       |          ^
+    138|   });
+    139|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/13]⎯
+
+ FAIL  server/services/timelineDto.test.js > toTimelineDto > rejects an uncast raw timestamp instead of implicitly coercing it to a Date
+AssertionError: expected undefined to deeply equal { status: 'error', error: { …(2) } }
+
+- Expected:
+{
+  "error": {
+    "code": "INTERNAL_ERROR",
+    "message": "Invalid stored timeline data",
+  },
+  "status": "error",
+}
+
++ Received:
+undefined
+
+ ❯ server/services/timelineDto.test.js:143:10
+    141|     expect(toTimelineDto(makeReel({
+    142|       simulatedTimeline: makeTimeline({ handcamEndAt: null }),
+    143|     }))).toEqual(invalidData);
+       |          ^
+    144|   });
+    145|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/13]⎯
+
+ FAIL  server/services/timelineDto.test.js > toTimelineDto > rejects a malformed timeline container rather than treating it as unavailable
+AssertionError: expected undefined to deeply equal { status: 'error', error: { …(2) } }
+
+- Expected:
+{
+  "error": {
+    "code": "INTERNAL_ERROR",
+    "message": "Invalid stored timeline data",
+  },
+  "status": "error",
+}
+
++ Received:
+undefined
+
+ ❯ server/services/timelineDto.test.js:147:64
+    145|
+    146|   it('rejects a malformed timeline container rather than treating it a…
+    147|     expect(toTimelineDto(makeReel({ simulatedTimeline: [] }))).toEqual…
+       |                                                                ^
+    148|   });
+    149|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/13]⎯
+
+ FAIL  server/services/timelineDto.test.js > toTimelineDto > rejects a reversed raw interval that has not passed through model validation
+AssertionError: expected undefined to deeply equal { status: 'error', error: { …(2) } }
+
+- Expected:
+{
+  "error": {
+    "code": "INTERNAL_ERROR",
+    "message": "Invalid stored timeline data",
+  },
+  "status": "error",
+}
+
++ Received:
+undefined
+
+ ❯ server/services/timelineDto.test.js:153:10
+    151|     expect(toTimelineDto(makeReel({
+    152|       simulatedTimeline: makeTimeline({ handcamStartAt: new Date(end),…
+    153|     }))).toEqual(invalidData);
+       |          ^
+    154|   });
+    155|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/13]⎯
+
+ FAIL  server/services/timelineDto.test.js > toTimelineDto > rejects an invalid record or client clip identity using the existing safe-error convention
+AssertionError: expected undefined to deeply equal { status: 'error', error: { …(2) } }
+
+- Expected:
+{
+  "error": {
+    "code": "INTERNAL_ERROR",
+    "message": "Invalid stored timeline data",
+  },
+  "status": "error",
+}
+
++ Received:
+undefined
+
+ ❯ server/services/timelineDto.test.js:157:33
+    155|
+    156|   it('rejects an invalid record or client clip identity using the exis…
+    157|     expect(toTimelineDto(null)).toEqual(invalidData);
+       |                                 ^
+    158|     expect(toTimelineDto(makeReel({ _id: 'clip-01' }))).toEqual(invali…
+    159|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/13]⎯
+
+ FAIL  server/services/timelineDto.test.js > toTimelineDto > leaves deep-frozen input and Date values unchanged across repeat calls
+AssertionError: expected undefined to match object { status: 'ok', …(1) }
+
+- Expected:
+{
+  "data": {
+    "relation": "WITHIN_HANDCAM",
+  },
+  "status": "ok",
+}
+
++ Received:
+undefined
+
+ ❯ server/services/timelineDto.test.js:165:20
+    163|     const before = structuredClone(reel);
+    164|     const result = toTimelineDto(reel);
+    165|     expect(result).toMatchObject({ status: 'ok', data: { relation: 'WI…
+       |                    ^
+    166|     expect(toTimelineDto(reel)).toEqual(result);
+    167|     expect(reel).toEqual(before);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/13]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  18 failed (18)
+   Start at  12:05:46
+   Duration  2.02s (import 58%, setup 25%, transform 12%, tests 5%, worker 1%)
+
+
+Exit code: 1
