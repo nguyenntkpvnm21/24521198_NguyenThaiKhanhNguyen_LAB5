@@ -99,3 +99,14 @@ Process note (not classified as an AI failure): because of the deadline the Home
 ```
 
 - **Verification:** The same sparse-array test passes without weakening assertions. All 65 EvidenceReel tests pass; the related EvidenceReel/AppealSignature/app run passes 77 tests; the full suite passes 243 tests across 38 files. Lint and build succeed, with the pre-existing render-counter lint warning unchanged. The implementation changes only the model; no route, statistics service, seed, tool, UI, package, or database-writing operation was added.
+
+## #04: Shared consent initially captured the support-message room too early
+
+- **Phase / task:** Homework 2, L5.68 shared consent coordinator while integrating draftCommunityAppeal (L5.59/L5.60 and L5.65-L5.75).
+- **Tool:** Codex in the project workspace.
+- **Prompt (opening sentence, verbatim):** "Thực hiện duy nhất chức năng draftCommunityAppeal xuyên suốt:"
+- **Failure observed:** The first coordinator integration used `flow.session.roomId` captured before consent when posting a support message. The existing tool reads the active room after approval. A focused regression test changed room from `before` to `after` during consent and observed a post to `before`; the run reported 1 failed and 7 passed tests. This was an AI implementation regression, distinct from the planned draft red baseline.
+- **Evidence captured BEFORE fixing:** [L5.68 message-room regression](evidence/L5.68-message-room-regression.txt) contains the actual failing output and expected/received call arguments. Only injected session/consent/post test doubles were used; no real message was sent.
+- **Root cause:** Applying the draft's immutable payload/session snapshot to the unrelated support-message destination changed existing behavior. The approval/session ownership must stay bound while the legacy room selection is read at its original post-approval point.
+- **Fix:** Read `{ user, roomId }` from `getSession()` inside the approved action. Keep generation/UID/cancellation checks before the token request and again before posting, and forward the action's abort signal to the existing chat client. Draft ID/title/body remain the exact approved immutable snapshot.
+- **Verification:** The unchanged regression assertion now passes, together with all 69 related tests across 10 files, including old support-message behavior, five-tool registration, read tools, draft UI, session changes, superseding requests and ignored-abort responses. Final full-suite/lint/build evidence is recorded with this task's completion in the WBS.

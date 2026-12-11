@@ -72,6 +72,7 @@ describe('draftCommunityAppeal from WebMCP to the page', () => {
   };
 
   beforeEach(() => {
+    delete auth.getSessionSnapshot;
     register = vi.fn(async () => {});
     document.modelContext = { registerTool: register };
     auth.user = { uid: 'A', getIdToken: token };
@@ -110,6 +111,7 @@ describe('draftCommunityAppeal from WebMCP to the page', () => {
     expect(state().appealDraft).toBeNull();
     raw.reelId = '0123456789abcdef01234567'; raw.title = 'Changed'; raw.body = 'Changed';
     confirm();
+    raw.title = 'Changed after approval'; raw.body = 'Changed after approval';
     // A stale second click cannot cause another verification request.
     expect(await settle(pending)).toEqual({ status: 'staged', draft });
     expect(fetch).toHaveBeenCalledTimes(1);
@@ -133,7 +135,11 @@ describe('draftCommunityAppeal from WebMCP to the page', () => {
     mount(oldDraft);
     const pending = start();
     if (mode === 'Cancel') fireEvent.click(view.getByText('Cancel'));
-    else fireEvent(view.getByRole('dialog'), new Event(mode === 'Escape' ? 'cancel' : 'close', { cancelable: true }));
+    else {
+      const dialog = view.getByRole('dialog');
+      if (mode === 'close') dialog.close();
+      fireEvent(dialog, new Event(mode === 'Escape' ? 'cancel' : 'close', { cancelable: true }));
+    }
     expect(await settle(pending)).toEqual({ status: 'cancelled', reason: 'USER_CANCELLED' });
     expect(state().appealDraft).toEqual(oldDraft);
     expect(fetch).not.toHaveBeenCalled();
@@ -213,6 +219,20 @@ describe('draftCommunityAppeal from WebMCP to the page', () => {
     changeAuth({ ready: true, generation: 2 });
     expect(view.queryByRole('dialog')).toBeNull();
     expect(fetch).not.toHaveBeenCalled();
+  });
+
+  it('rechecks live auth authority before staging, even before an auth render commits', async () => {
+    let live = { user: auth.user, ready: true, generation: 1 };
+    auth.getSessionSnapshot = () => live;
+    mount();
+    const waiting = deferred(); fetch.mockReturnValue(waiting.promise);
+    const pending = start(); confirm();
+    await vi.waitFor(() => expect(fetch).toHaveBeenCalledTimes(1));
+    live = { user: auth.user, ready: true, generation: 3 };
+    waiting.resolve(response());
+    expect(await settle(pending)).toEqual({ status: 'cancelled', reason: 'SESSION_CHANGED' });
+    expect(state().appealDraft).toBeNull();
+    delete auth.getSessionSnapshot;
   });
 
   it('uses one coordinator for draft and message requests, including a read already in flight', async () => {

@@ -16,9 +16,12 @@ describe('auth session generation', () => {
     act(() => observer.callback({ uid: 'A' }));
     const before = view.result.current.generation;
     expect(Number.isInteger(before)).toBe(true);
+    const readSession = view.result.current.getSessionSnapshot;
     act(() => {
       observer.callback(null);
+      expect(readSession().user).toBeNull();
       observer.callback({ uid: 'A' });
+      expect(readSession().generation).toBe(before + 2);
     });
     expect(view.result.current.user.uid).toBe('A');
     expect(view.result.current.generation).toBe(before + 2);

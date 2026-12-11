@@ -23,7 +23,7 @@ describe('sendSupportMessage tool', () => {
     const { tool, postMessage, requestConsent } = setup();
     const result = await tool.execute({ text: '  Please review clip 3  ' });
     expect(requestConsent).toHaveBeenCalledWith('Please review clip 3');
-    expect(postMessage).toHaveBeenCalledWith('evidence-discussion', 'Please review clip 3', 'tok');
+    expect(postMessage).toHaveBeenCalledWith('evidence-discussion', 'Please review clip 3', 'tok', expect.any(AbortSignal));
     expect(result).toEqual({ status: 'sent' });
   });
 
@@ -66,5 +66,18 @@ describe('sendSupportMessage tool', () => {
     const { tool, postMessage } = setup();
     postMessage.mockRejectedValueOnce(new Error('Server said no'));
     await expect(tool.execute({ text: 'hello' })).rejects.toThrow('Server said no');
+  });
+
+  it('preserves the existing behavior of reading the active room after approval', async () => {
+    const user = { uid: 'A', getIdToken: async () => 'tok' };
+    let session = { user, roomId: 'before' };
+    const postMessage = vi.fn(async () => ({}));
+    const tool = createSendSupportMessageTool({
+      getSession: () => session,
+      requestConsent: async () => { session = { user, roomId: 'after' }; return true; },
+      postMessage,
+    });
+    expect(await tool.execute({ text: 'hello' })).toEqual({ status: 'sent' });
+    expect(postMessage).toHaveBeenCalledWith('after', 'hello', 'tok', expect.any(AbortSignal));
   });
 });

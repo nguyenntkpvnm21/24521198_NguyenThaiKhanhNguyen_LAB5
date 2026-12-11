@@ -11,9 +11,10 @@ const messagesPath = (roomId) => `/api/v2/rooms/${encodeURIComponent(roomId)}/me
 
 export const fetchMessages = (roomId, signal) => request(messagesPath(roomId), { signal });
 
-export const postMessage = (roomId, text, token) =>
+export const postMessage = (roomId, text, token, signal) =>
   request(messagesPath(roomId), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
     body: JSON.stringify({ text }),
+    ...(signal ? { signal } : {}),
   });

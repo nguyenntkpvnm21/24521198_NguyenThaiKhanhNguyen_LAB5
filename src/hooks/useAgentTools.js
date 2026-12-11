@@ -1,60 +1,96 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import { registerWebMcpTools } from '../agent/webmcp.js';
 import { createSearchEvidenceClipsTool } from '../agent/searchEvidenceClips.js';
 import { createSendSupportMessageTool } from '../agent/sendSupportMessage.js';
 import { createQueryEvidenceTelemetryTool } from '../agent/queryEvidenceTelemetry.js';
 import { createCompareBanTimelineTool } from '../agent/compareBanTimeline.js';
+import { createDraftCommunityAppealTool } from '../agent/draftCommunityAppeal.js';
+import { createConsentCoordinator } from '../agent/consentCoordinator.js';
 import { postMessage } from '../lib/chatApi.js';
-import { useAppState } from '../context/appContexts.js';
+import { useAppDispatch, useAppState } from '../context/appContexts.js';
 import useAuth from './useAuth.js';
 
 export default function useAgentTools() {
   const state = useAppState();
-  const { user } = useAuth();
+  const dispatch = useAppDispatch();
+  const { user, ready, generation: authGeneration, getSessionSnapshot } = useAuth();
   const [consentRequest, setConsentRequest] = useState(null);
-  const sessionRef = useRef({ evidenceList: state.evidenceList, roomId: state.activeRoom, user });
-  const resolverRef = useRef(null);
-
-  // Keep the latest state readable by tools without re-registering them.
-  useEffect(() => {
-    sessionRef.current = { evidenceList: state.evidenceList, roomId: state.activeRoom, user };
+  const [draftError, setDraftError] = useState(null);
+  const coordinatorRef = useRef(null);
+  const sessionRef = useRef({
+    evidenceList: state.evidenceList, roomId: state.activeRoom, user, ready,
+    uid: user?.uid ?? null, authGeneration, generation: 0, getSessionSnapshot,
   });
 
-  useEffect(() => {
+  // Publish committed identity before paint and before another event can approve.
+  // Auth generation retains logout/login transitions that React may batch.
+  useLayoutEffect(() => {
+    const previous = sessionRef.current;
+    const uid = user?.uid ?? null;
+    const changed = previous.uid !== uid || previous.ready !== ready
+      || previous.authGeneration !== authGeneration;
+    sessionRef.current = {
+      evidenceList: state.evidenceList, roomId: state.activeRoom, user, ready, uid, authGeneration, getSessionSnapshot,
+      generation: previous.generation + (changed ? 1 : 0),
+    };
+    if (changed) {
+      coordinatorRef.current?.invalidate('SESSION_CHANGED');
+      dispatch({ type: 'CLEAR_APPEAL_DRAFT' });
+      setDraftError(null);
+    }
+  }, [user, ready, authGeneration, getSessionSnapshot, state.evidenceList, state.activeRoom, dispatch]);
+
+  useLayoutEffect(() => {
     const lifetime = new AbortController();
-    const requestConsent = (text) =>
-      new Promise((resolve) => {
-        resolverRef.current?.(false);
-        resolverRef.current = resolve;
-        setConsentRequest({ text });
-      });
+    const getSession = () => {
+      const committed = sessionRef.current;
+      const live = committed.getSessionSnapshot?.();
+      return live ? {
+        ...committed, user: live.user, ready: live.ready,
+        uid: live.user?.uid ?? null, authGeneration: live.generation,
+      } : committed;
+    };
+    const coordinator = createConsentCoordinator({ getSession, onRequest: setConsentRequest });
+    coordinatorRef.current = coordinator;
 
     const tools = [
       createSearchEvidenceClipsTool(() => sessionRef.current.evidenceList),
-      createSendSupportMessageTool({
-        getSession: () => sessionRef.current,
-        requestConsent,
-        postMessage,
-      }),
+      createSendSupportMessageTool({ getSession, coordinator, postMessage }),
       createQueryEvidenceTelemetryTool({ lifetimeSignal: lifetime.signal }),
       createCompareBanTimelineTool({ lifetimeSignal: lifetime.signal }),
+      createDraftCommunityAppealTool({
+        getSession, coordinator,
+        stageDraft: (payload) => {
+          dispatch({ type: 'STAGE_APPEAL_DRAFT', payload });
+          setDraftError(null);
+        },
+        onError: (error, session) => setDraftError({
+          ...error, ownerUid: session.uid, authGeneration: session.authGeneration,
+        }),
+      }),
     ];
     const unregister = registerWebMcpTools(tools);
 
     return () => {
-      // Unregistering alone does not cancel in-flight executions.
+      coordinator.dispose();
       lifetime.abort();
       unregister();
-      resolverRef.current?.(false);
-      resolverRef.current = null;
+      if (coordinatorRef.current === coordinator) coordinatorRef.current = null;
     };
-  }, []);
+  }, [dispatch]);
 
+  // A stale UI answer cannot approve a newer preview.
+  const requestId = consentRequest?.id;
   const answerConsent = useCallback((approved) => {
-    resolverRef.current?.(approved);
-    resolverRef.current = null;
-    setConsentRequest(null);
-  }, []);
+    coordinatorRef.current?.answer(requestId, approved);
+  }, [requestId]);
 
-  return { consentRequest, answerConsent };
+  const ownsDraft = ready === true && user?.uid && state.appealDraft?.ownerUid === user.uid;
+  const ownsError = ready === true && user?.uid && draftError?.ownerUid === user.uid
+    && draftError.authGeneration === authGeneration;
+  return {
+    consentRequest, answerConsent,
+    appealDraft: ownsDraft ? state.appealDraft : null,
+    draftError: ownsError ? draftError : null,
+  };
 }

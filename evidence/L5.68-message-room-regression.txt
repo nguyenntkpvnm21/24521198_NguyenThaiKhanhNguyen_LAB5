@@ -1,0 +1,56 @@
+L5.68 support-message regression observed BEFORE fixing
+Baseline: c121729 plus uncommitted draft/coordinator implementation. Date: 2026-12-11.
+The implementation used flow.session.roomId captured before consent, changing the existing post-approval active-room behavior.
+Command: npm.cmd test -- src/agent/sendSupportMessage.test.js
+
+
+> lab5@0.0.0 test
+> vitest run src/agent/sendSupportMessage.test.js
+
+
+ RUN  v5.1.1 D:/web-lab-5/lab5
+
+ ❯ src/agent/sendSupportMessage.test.js (8 tests | 1 failed) 16ms
+   ❯ sendSupportMessage tool (8)
+     × preserves the existing behavior of reading the active room after approval 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/agent/sendSupportMessage.test.js > sendSupportMessage tool > preserves the existing behavior of reading the active room after approval
+AssertionError: expected "vi.fn()" to be called with arguments: [ 'after', 'hello', 'tok', …(1) ]
+
+Received:
+
+  1st vi.fn() call:
+
+@@ -1,7 +1,7 @@
+  [
+-   "after",
++   "before",
+    "hello",
+    "tok",
+    AbortSignal {
+      Symbol(kEvents): Map {},
+      Symbol(events.maxEventTargetListeners): 0,
+
+
+Number of calls: 1
+
+ ❯ src/agent/sendSupportMessage.test.js:81:25
+     79|     });
+     80|     expect(await tool.execute({ text: 'hello' })).toEqual({ status: 's…
+     81|     expect(postMessage).toHaveBeenCalledWith('after', 'hello', 'tok', …
+       |                         ^
+     82|   });
+     83| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  12:54:47
+   Duration  765ms (environment 72%, setup 16%, transform 5%, import 4%, tests 2%, worker 1%)
+
+
+Exit code: 1

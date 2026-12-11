@@ -1,3 +1,5 @@
+import { SIMULATION_LABEL } from '../lib/draftContract.js';
+
 export const initialState = Object.freeze({
   theme: 'dark',
   activeTab: 'reels',
@@ -8,10 +10,19 @@ export const initialState = Object.freeze({
   pageSize: 6,
   activeRoom: 'evidence-discussion',
   messages: [],
+  appealDraft: null,
 });
 
 export function appReducer(state, action) {
   switch (action.type) {
+    case 'STAGE_APPEAL_DRAFT': {
+      const { reelId, title, body, ownerUid } = action.payload;
+      return { ...state, appealDraft: {
+        reelId, title, body, simulated: true, simulationLabel: SIMULATION_LABEL, ownerUid,
+      } };
+    }
+    case 'CLEAR_APPEAL_DRAFT':
+      return { ...state, appealDraft: null };
     case 'TOGGLE_THEME':
       return { ...state, theme: state.theme === 'dark' ? 'light' : 'dark' };
     case 'SET_TAB':

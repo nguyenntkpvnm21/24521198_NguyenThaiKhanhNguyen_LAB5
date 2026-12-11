@@ -3,32 +3,61 @@ import styles from './ConsentDialog.module.css';
 
 export default function ConsentDialog({ request = null, onAnswer }) {
   const dialogRef = useRef(null);
+  const cancelRef = useRef(null);
   const isOpen = request !== null;
 
   useEffect(() => {
     const dialog = dialogRef.current;
-    if (!dialog || !isOpen) return undefined;
-    dialog.showModal();
-    return () => dialog.close();
-  }, [isOpen]);
+    if (!dialog) return;
+    if (isOpen) {
+      if (!dialog.open) dialog.showModal();
+      cancelRef.current?.focus();
+    } else if (dialog.open) dialog.close();
+  }, [isOpen, request?.id]);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    return () => { if (dialog?.open) dialog.close(); };
+  }, []);
+  const isDraft = request?.kind === 'draft';
 
   return (
     <dialog
       ref={dialogRef}
       className={styles.dialog}
       aria-labelledby="consent-heading"
+      aria-describedby={isOpen ? 'consent-operation' : undefined}
       onCancel={(event) => {
         event.preventDefault();
         onAnswer(false);
       }}
+      onClose={(event) => {
+        // A queued close event from the previous preview must not cancel a
+        // replacement that has already opened this same dialog element.
+        if (request && !event.currentTarget.open) onAnswer(false);
+      }}
     >
       {isOpen && (
         <>
-          <h2 id="consent-heading">Confirm public message</h2>
-          <p>An AI agent wants to post this message to the Evidence discussion room:</p>
-          <blockquote className={styles.text}>{request.text}</blockquote>
+          <h2 id="consent-heading">{isDraft ? 'Confirm local appeal draft' : 'Confirm public message'}</h2>
+          {isDraft ? (
+            <>
+              <p id="consent-operation">Verify this reel with one API read, then stage a local draft; nothing will be posted.</p>
+              <p>{request.draft.simulationLabel}</p>
+              <dl className={styles.details}>
+                <dt>Reel ID</dt><dd>{request.draft.reelId}</dd>
+                <dt>Title</dt><dd>{request.draft.title}</dd>
+                <dt>Body</dt><dd>{request.draft.body}</dd>
+              </dl>
+            </>
+          ) : (
+            <>
+              <p id="consent-operation">An AI agent wants to post this message to the Evidence discussion room:</p>
+              <blockquote className={styles.text}>{request.text}</blockquote>
+            </>
+          )}
           <footer className={styles.actions}>
-            <button type="button" className={styles.button} onClick={() => onAnswer(false)}>
+            <button ref={cancelRef} type="button" className={styles.button} onClick={() => onAnswer(false)}>
               Cancel
             </button>
             <button
@@ -36,7 +65,7 @@ export default function ConsentDialog({ request = null, onAnswer }) {
               className={`${styles.button} ${styles.confirm}`}
               onClick={() => onAnswer(true)}
             >
-              Post message
+              {isDraft ? 'Confirm' : 'Post message'}
             </button>
           </footer>
         </>

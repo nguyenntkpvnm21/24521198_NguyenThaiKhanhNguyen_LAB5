@@ -1,0 +1,57 @@
+HW2 draftCommunityAppeal end-to-end verification (2026-12-11)
+Scope: draft slices of L5.59/L5.60, and L5.65-L5.75.
+Baseline: 1678a46; red-test commit: 73b91b3; CSS-before-JSX commit: c121729.
+Pre-implementation red evidence: L5.59-L5.74-draft-red.txt (35 failed, 18 passed; import/setup successful).
+Observed/fixed AI regression: L5.68-message-room-regression.txt and AI_FAILURE_AUDIT.md #04.
+Related verification: 69 tests across 10 files passed after the room fix and live-auth race check.
+New tests use isolated auth, registration and fetch doubles. No real database write, appeal submission, endorsement or support message was performed.
+CSS supplies wrapping, preserved newlines, 44px targets and focus. Actual native-browser discovery, screenshots and 375px/320px measurements are not claimed; those remain in L5.78.
+No new package, fixture, discovery-file change or push.
+
+Command: npm.cmd test
+
+> lab5@0.0.0 test
+> vitest run
+
+
+ RUN  v5.1.1 D:/web-lab-5/lab5
+
+
+ Test Files  49 passed (49)
+      Tests  443 passed (443)
+   Start at  12:57:26
+   Duration  19.47s (environment 65%, setup 16%, tests 10%, import 7%, transform 2%, worker 1%)
+
+Environment  jsdom was created 49 times · 207.60s total, 65% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+
+
+Exit code: 0
+
+Command: npm.cmd run lint
+
+> lab5@0.0.0 lint
+> oxlint
+
+src/context/AppProvider.test.jsx:11:3: warning react(globals): Cannot reassign variables declared outside of the component/hook help: Variable `dispatchOnlyRenders` is declared outside of the component/hook. Reassigning this value during render is a side effect which can cause unpredictable behavior. If this variable is used in rendering, use useState instead. Otherwise, update it in an effect
+
+Exit code: 0
+
+Command: npm.cmd run build
+
+> lab5@0.0.0 build
+> vite build
+
+vite v8.4.0 building client environment for production...
+transforming...
+✓ 74 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.64 kB │ gzip:   0.40 kB
+dist/assets/index-NLzamH4c.css    8.79 kB │ gzip:   2.03 kB
+dist/assets/index-D9kpBXwB.js   408.65 kB │ gzip: 126.05 kB
+
+✓ built in 502ms
+
+Exit code: 0

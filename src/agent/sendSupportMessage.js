@@ -1,6 +1,20 @@
+import { createConsentCoordinator } from './consentCoordinator.js';
+
 const MAX_LENGTH = 500;
 
-export function createSendSupportMessageTool({ getSession, requestConsent, postMessage }) {
+export function createSendSupportMessageTool({ getSession, requestConsent, postMessage, coordinator }) {
+  // The page injects one coordinator shared with the draft tool. Standalone
+  // callers retain their existing injected text/boolean consent interface.
+  const consent = coordinator ?? createConsentCoordinator({
+    getSession,
+    onRequest(request) {
+      if (!request) return;
+      Promise.resolve(requestConsent(request.text)).then(
+        (approved) => consent.answer(request.id, approved),
+        () => consent.answer(request.id, false),
+      );
+    },
+  });
   return {
     name: 'sendSupportMessage',
     description:
@@ -18,7 +32,7 @@ export function createSendSupportMessageTool({ getSession, requestConsent, postM
       required: ['text'],
     },
     annotations: { readOnlyHint: false, consequentialHint: true },
-    async execute(input) {
+    async execute(input, { signal } = {}) {
       const raw = input?.text;
       if (typeof raw !== 'string') throw new Error('text must be a string');
       const text = raw.trim();
@@ -26,20 +40,23 @@ export function createSendSupportMessageTool({ getSession, requestConsent, postM
         throw new Error(`text must be 1-${MAX_LENGTH} characters`);
       }
 
-      if (!getSession().user) {
+      const session = getSession();
+      if (!session.user || session.ready === false) {
         return { status: 'error', error: 'Sign in with Google on the page before sending a message.' };
       }
 
-      const approved = await requestConsent(text);
-      if (!approved) return { status: 'cancelled' };
-
-      // Read the session again: the person may have signed out while the dialog was open.
-      const { user, roomId } = getSession();
-      if (!user) {
+      const result = await consent.requestConsent({ kind: 'message', text }, { signal, session }, async (flow) => {
+        if (!flow.isCurrent()) return flow.cancelled();
+        const { user, roomId } = getSession();
+        const token = await user.getIdToken();
+        if (!flow.isCurrent()) return flow.cancelled();
+        await postMessage(roomId, text, token, flow.signal);
+        return flow.isCurrent() ? { status: 'sent' } : flow.cancelled();
+      });
+      if (result.status === 'cancelled' && result.reason === 'SESSION_CHANGED') {
         return { status: 'error', error: 'You were signed out before the message was sent.' };
       }
-      await postMessage(roomId, text, await user.getIdToken());
-      return { status: 'sent' };
+      return result.status === 'cancelled' ? { status: 'cancelled' } : result;
     },
   };
 }
