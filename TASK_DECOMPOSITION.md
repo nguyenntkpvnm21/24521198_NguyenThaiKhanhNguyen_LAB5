@@ -72,13 +72,17 @@
 
 ## Homework 2: Agentic evidence and local appeal copilot
 
-Contract: [HW2_CONTRACT.md](HW2_CONTRACT.md). Only L5.50 is complete in this documentation task; the items below describe future work, not implemented behavior.
+Contract: [HW2_CONTRACT.md](HW2_CONTRACT.md). L5.50 is complete. The model-only slices of L5.51/L5.52 are complete as recorded below; those parent tasks remain open until the remaining DTO/service/statistics work is finished. No other HW2 backend task is complete.
 
 Execution rule: one numbered item per subsequent prompt. Complete a red-test item and capture the expected failure before its separate implementation item. Keep atomic commits, build every commit, and commit CSS before JSX imports it. Recheck current WebMCP documentation and target-browser capabilities before the lifecycle implementation/native demo. Do not push or tag without a later explicit request.
 
 - [x] L5.50 Write the two-column HW2 contract and WBS after inspecting project rules, audit, existing code, slide examples, and current primary WebMCP documentation (contract and WBS in separate docs commits; both builds pass)
 - [ ] L5.51 Add failing tests for the simulated reel data boundary (MongoDB IDs, preserved scalar telemetry, optional fpsSamples schema with finite non-negative values and unique timestamps, >=2-sample min/max/mean/range, 0/1-sample insufficient-data output, whole-series rejection on corruption, fixed repeatable samples, timeline schema/comparisons, simulation labels)
+  - [x] Model-only slice: add `server/models/EvidenceReel.test.js` with document validation only, including strict FPS sample shape/numbers/unique timestamps, legacy defaults, complete valid timeline dates, and inclusive handcam interval ordering. Capture the pre-implementation red output (57 failed, 8 passed) in [L5.51 evidence](evidence/L5.51-evidence-reel-model-red.txt); the import/setup and all 8 HW1 compatibility tests succeeded.
+  - [ ] Remaining slice: add DTO/service/statistics tests, including simulation labels, scalar-preserving available/insufficient-sample output, statistical calculations, and timeline relation results; model tests do not complete this work.
 - [ ] L5.52 Implement the simulated reel data boundary from L5.51 with optional persisted fpsSamples and descriptive FPS statistics; preserve Homework 1 scalar interfaces and never claim frame-interval jitter or authenticated video quality
+  - [x] Model-only slice: extend `EvidenceReel` with optional validated `fpsSamples` and nullable validated `simulatedTimeline`; retain HW1 fields/defaults/index. Reject raw sparse arrays before Mongoose casting. Verification: 65/65 model tests, 77/77 related tests, 243/243 full tests, lint and build pass. See [captured implementation failure](evidence/L5.52-evidence-reel-sparse-array-failure.txt) and audit #03 for the fixed sparse-array defect. No MongoDB connection or database-writing operation was used.
+  - [ ] Remaining slice: implement pure DTO/service/statistics behavior from the contract. No route, fixture updater, seed execution, tool, UI, or package change is included in the completed model slice.
 - [ ] L5.53 Add failing tests for an opt-in, repeatable simulated FPS-sample/timeline fixture updater that targets existing MongoDB reels, stores fixed data without random or scalar-generated series, and preserves scalar telemetry/endorsements/signatures
 - [ ] L5.54 Implement the additive fixture updater from L5.53; do not reset/reseed live collections as part of implementation
 - [ ] L5.55 Add failing tests for the shared server-side rolling read quota (100 combined reads/IP/60 seconds, concurrency, boundary expiry, Retry-After, bucket cleanup)
