@@ -1,0 +1,258 @@
+{
+  "applicationCommit": "3f51e2a (USER CONFIRMED)",
+  "url": "https://lab5-24521198.onrender.com/",
+  "artifactCount": 36,
+  "imageCount": 17,
+  "items": [
+    {
+      "file": "evidence/HW3-deploy-A-switched-B.png",
+      "bytes": 67280,
+      "sha256": "80050045f1a6b9844250acbe215a23e667a62b3dfa9e20768975f561ddd8a2b4",
+      "classification": "final evidence",
+      "width": 1925,
+      "height": 690
+    },
+    {
+      "file": "evidence/HW3-deploy-A-switched-back-A.png",
+      "bytes": 100872,
+      "sha256": "463ea97ec3b6fbf0d3a973dc1ba62c723164cd938ec5b5c78519a0f9194e4884",
+      "classification": "final evidence",
+      "width": 1925,
+      "height": 1105
+    },
+    {
+      "file": "evidence/HW3-deploy-api-auth.json",
+      "bytes": 4106,
+      "sha256": "e99216b0c8a0b3c0551423997838b5334051e053b383395b0c3b3e641ada4cd6",
+      "classification": "final evidence"
+    },
+    {
+      "file": "evidence/HW3-deploy-B-switched-to-A.png",
+      "bytes": 105949,
+      "sha256": "dd24c2ee37eaeb7b7bc3b8781925dd5c30b2d1c3a752ff292ce54f40c7cf6653",
+      "classification": "final evidence",
+      "width": 1925,
+      "height": 1105
+    },
+    {
+      "file": "evidence/HW3-deploy-browser-layout.json",
+      "bytes": 26867,
+      "sha256": "966f2a6366d09955ecd022e625c20057bd7b9023c3a6de68f035844b61618996",
+      "classification": "final evidence"
+    },
+    {
+      "file": "evidence/HW3-deploy-chat-320.png",
+      "bytes": 34304,
+      "sha256": "0a460b644a7e202050cb979d3d2f558465797ea3eec5c771455f6f555d35e9d8",
+      "classification": "final evidence",
+      "width": 320,
+      "height": 986
+    },
+    {
+      "file": "evidence/HW3-deploy-chat-wide.png",
+      "bytes": 42059,
+      "sha256": "287e7e9931745669dd040c37b7092628d0ca281425c44c2a8d035a7bcb766d0b",
+      "classification": "final evidence",
+      "width": 1280,
+      "height": 737
+    },
+    {
+      "file": "evidence/HW3-deploy-drawer-open-375.png",
+      "bytes": 40755,
+      "sha256": "9d2abcee50088b27dedbe790ab0650915c750c7d3c10b6d372f933bad55ffb0d",
+      "classification": "final evidence",
+      "width": 375,
+      "height": 934
+    },
+    {
+      "file": "evidence/HW3-deploy-HTTP-401.png",
+      "bytes": 47080,
+      "sha256": "91f727ef932b397597be358d894b57c129d159f7e2c2d82136b3e9b5f1ac5ba3",
+      "classification": "final evidence",
+      "width": 1600,
+      "height": 1100
+    },
+    {
+      "file": "evidence/HW3-deploy-http-photo.json",
+      "bytes": 329,
+      "sha256": "aef08420a4dfbc71a5e4b975024f7fa996c8b0b6d9a65ff97dd25638108dc432",
+      "classification": "final evidence"
+    },
+    {
+      "file": "evidence/HW3-deploy-layout-initial-diagnostic.json",
+      "bytes": 20934,
+      "sha256": "4cad4d028ca4ccd04213b0ff54aab7d45955912b3ab9c18f6ae44f8e0ac90392",
+      "classification": "diagnostic; not PASS screenshot"
+    },
+    {
+      "file": "evidence/HW3-deploy-lighthouse-accessibility.png",
+      "bytes": 67208,
+      "sha256": "303452a5126f3a9f2300c5061d029311066723c88d8b55b191432ca981ab78eb",
+      "classification": "final evidence",
+      "width": 1400,
+      "height": 1000
+    },
+    {
+      "file": "evidence/HW3-deploy-lighthouse-initial-accessibility.png",
+      "bytes": 64328,
+      "sha256": "0eafd56db0985fd45b7c02f6e2a1226931e39d54d8b28b85aeab397a280a47e8",
+      "classification": "diagnostic; not PASS screenshot",
+      "width": 1400,
+      "height": 1000
+    },
+    {
+      "file": "evidence/HW3-deploy-lighthouse-initial-report.json",
+      "bytes": 119372,
+      "sha256": "a10e1a62e24fff679c5c915e2119fc08fb8a1abd689339d4656976b24c62c0e2",
+      "classification": "diagnostic; not PASS screenshot"
+    },
+    {
+      "file": "evidence/HW3-deploy-lighthouse-initial-summary.json",
+      "bytes": 1740,
+      "sha256": "2f7c708fb59c8748043a89e7ef1785f3c9ca571ea9b89bcd7f8e6e33532c0769",
+      "classification": "diagnostic; not PASS screenshot"
+    },
+    {
+      "file": "evidence/HW3-deploy-lighthouse-report.json",
+      "bytes": 122471,
+      "sha256": "289ed52c0ee4196f0f8735ddac6a6f2339654b11ee5b70dda5eb48326375271c",
+      "classification": "final evidence"
+    },
+    {
+      "file": "evidence/HW3-deploy-lighthouse-summary.json",
+      "bytes": 1243,
+      "sha256": "d194256b8de8d627b9480c6ccc5bb96748cf008a6d55ec6c5f67484728703781",
+      "classification": "final evidence"
+    },
+    {
+      "file": "evidence/HW3-deploy-network-filter-diagnostic.png",
+      "bytes": 36443,
+      "sha256": "43350436120c144265e418c36b194671c2ce7121bb2b1a7c385a70fb91624ba9",
+      "classification": "diagnostic; not PASS screenshot",
+      "width": 1400,
+      "height": 1000
+    },
+    {
+      "file": "evidence/HW3-deploy-network-photos.json",
+      "bytes": 664,
+      "sha256": "aa88787b40291887e352fcbae06eb9e5c03d5c8f0e3405ce0030ee0c3c21d37f",
+      "classification": "final evidence"
+    },
+    {
+      "file": "evidence/HW3-deploy-quota-recovery.json",
+      "bytes": 289,
+      "sha256": "f4651675799bd92f70bfe3086b5763ebaada159a13cbf472fdc218b18448ce8f",
+      "classification": "final evidence"
+    },
+    {
+      "file": "evidence/HW3-deploy-quota.json",
+      "bytes": 9372,
+      "sha256": "9849b8f35ea153e9526dc2fb5763a443d7631e4a1cbebfaba6384e8d285ad60f",
+      "classification": "raw 100/429 result including later transport error; see recovery"
+    },
+    {
+      "file": "evidence/HW3-deploy-realtime-verification.json",
+      "bytes": 7186,
+      "sha256": "9ae05378e62cf3da17fa0884456ad9bd6fb1895e9ee5880556584d8a6b53e3c7",
+      "classification": "final evidence"
+    },
+    {
+      "file": "evidence/HW3-deploy-realtime.json",
+      "bytes": 61652,
+      "sha256": "c8483179970804a4f1e64a15a4551af543c703e08dd9a2b54d76cc267ec0f0cb",
+      "classification": "raw template-only collector; see separate acceptance"
+    },
+    {
+      "file": "evidence/HW3-deploy-room-A-after.png",
+      "bytes": 38603,
+      "sha256": "69f59e3d0d9068368b66d05cec27c17764927168a7fbac4c7c98283a4cbdfcb8",
+      "classification": "final evidence",
+      "width": 1088,
+      "height": 737
+    },
+    {
+      "file": "evidence/HW3-deploy-room-A-before.png",
+      "bytes": 38562,
+      "sha256": "6196a4042b926b33f48eab40fc85d14867232f2837c49d82346bd43a07c04146",
+      "classification": "final evidence",
+      "width": 1088,
+      "height": 737
+    },
+    {
+      "file": "evidence/HW3-deploy-room-B-after.png",
+      "bytes": 24895,
+      "sha256": "63d5e65195916253a5ec692ac3a97b9cf2134aeb5fd8ad786da1165c994bd929",
+      "classification": "final evidence",
+      "width": 1088,
+      "height": 460
+    },
+    {
+      "file": "evidence/HW3-deploy-room-B-before.png",
+      "bytes": 24872,
+      "sha256": "13405722e6059a0def5bcac7f7295b3995dca64dac6163e8f62b0d8354304ee8",
+      "classification": "final evidence",
+      "width": 1088,
+      "height": 460
+    },
+    {
+      "file": "evidence/HW3-deploy-WS-A-20-messages.png",
+      "bytes": 149760,
+      "sha256": "e6e5e9c5cb31b77d5a2cd3ce74fd1164f50a6cda05791d58d58fd92109657775",
+      "classification": "final evidence",
+      "width": 1600,
+      "height": 1100
+    },
+    {
+      "file": "evidence/HW3-deploy-WS-A.png",
+      "bytes": 93285,
+      "sha256": "2125a6b53a52f6f9448e41d6ba085c3bdd5381868ea9ebe8893c5932a3022fed",
+      "classification": "final evidence",
+      "width": 600,
+      "height": 954
+    },
+    {
+      "file": "evidence/HW3-deploy-WS-B.png",
+      "bytes": 57352,
+      "sha256": "b2c8ce7cd7b88a772c250ece62ab3855e4c4bebef4094165d2ebce9b1dcb78b8",
+      "classification": "final evidence",
+      "width": 600,
+      "height": 954
+    },
+    {
+      "file": "evidence/HW3-final-build.txt",
+      "bytes": 398,
+      "sha256": "29f8a8c0b56068c2090cdb97a21a3517e0345fd2a58614db0a96fb4d48967532",
+      "classification": "final evidence"
+    },
+    {
+      "file": "evidence/HW3-final-checks.json",
+      "bytes": 820,
+      "sha256": "c2a634d5609e4d68d1db594e679e0bcc42a986e0e3c139fab8fe4af8ddc0dda0",
+      "classification": "final evidence"
+    },
+    {
+      "file": "evidence/HW3-final-lint.txt",
+      "bytes": 439,
+      "sha256": "461910b27f0971e33d8625f8fe60edf42f848a4bc8b5e60bc10ef4cb69cd1ce0",
+      "classification": "final evidence"
+    },
+    {
+      "file": "evidence/HW3-final-secret-rule-scan.json",
+      "bytes": 1615,
+      "sha256": "16e04f1194b8450f101049049886686692a90b18c2e151fb4f1f04755ef3f0e2",
+      "classification": "final evidence"
+    },
+    {
+      "file": "evidence/HW3-final-tests.txt",
+      "bytes": 547,
+      "sha256": "1479ce0642db600f5bf9b784fd5c932a6a89d9b4417bdc920fc55e4d1af7a02c",
+      "classification": "final evidence"
+    },
+    {
+      "file": "evidence/HW3-user-confirmations.json",
+      "bytes": 1123,
+      "sha256": "f474161623043d59c51d677a4855256ea669b48da2daa579b3eb309c79258b69",
+      "classification": "final evidence"
+    }
+  ]
+}

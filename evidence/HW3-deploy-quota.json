@@ -1,0 +1,529 @@
+{
+  "start": "2026-12-11T15:17:10.737Z",
+  "url": "https://lab5-24521198.onrender.com/api/v2/reels/6b0c6bf4e13bdd6437cda036/",
+  "quotaSetup": "Wait at least 60,050ms without protected API calls from this verification process. Other verification tasks only load reels/chat/static; user was not asked to call protected APIs. No server restart, write, IP spoofing or proxy configuration change.",
+  "requests": [
+    {
+      "number": 1,
+      "endpoint": "telemetry",
+      "status": 200
+    },
+    {
+      "number": 2,
+      "endpoint": "timeline",
+      "status": 200
+    },
+    {
+      "number": 3,
+      "endpoint": "telemetry",
+      "status": 200
+    },
+    {
+      "number": 4,
+      "endpoint": "timeline",
+      "status": 200
+    },
+    {
+      "number": 5,
+      "endpoint": "telemetry",
+      "status": 200
+    },
+    {
+      "number": 6,
+      "endpoint": "timeline",
+      "status": 200
+    },
+    {
+      "number": 7,
+      "endpoint": "telemetry",
+      "status": 200
+    },
+    {
+      "number": 8,
+      "endpoint": "timeline",
+      "status": 200
+    },
+    {
+      "number": 9,
+      "endpoint": "telemetry",
+      "status": 200
+    },
+    {
+      "number": 10,
+      "endpoint": "timeline",
+      "status": 200
+    },
+    {
+      "number": 11,
+      "endpoint": "telemetry",
+      "status": 200
+    },
+    {
+      "number": 12,
+      "endpoint": "timeline",
+      "status": 200
+    },
+    {
+      "number": 13,
+      "endpoint": "telemetry",
+      "status": 200
+    },
+    {
+      "number": 14,
+      "endpoint": "timeline",
+      "status": 200
+    },
+    {
+      "number": 15,
+      "endpoint": "telemetry",
+      "status": 200
+    },
+    {
+      "number": 16,
+      "endpoint": "timeline",
+      "status": 200
+    },
+    {
+      "number": 17,
+      "endpoint": "telemetry",
+      "status": 200
+    },
+    {
+      "number": 18,
+      "endpoint": "timeline",
+      "status": 200
+    },
+    {
+      "number": 19,
+      "endpoint": "telemetry",
+      "status": 200
+    },
+    {
+      "number": 20,
+      "endpoint": "timeline",
+      "status": 200
+    },
+    {
+      "number": 21,
+      "endpoint": "telemetry",
+      "status": 200
+    },
+    {
+      "number": 22,
+      "endpoint": "timeline",
+      "status": 200
+    },
+    {
+      "number": 23,
+      "endpoint": "telemetry",
+      "status": 200
+    },
+    {
+      "number": 24,
+      "endpoint": "timeline",
+      "status": 200
+    },
+    {
+      "number": 25,
+      "endpoint": "telemetry",
+      "status": 200
+    },
+    {
+      "number": 26,
+      "endpoint": "timeline",
+      "status": 200
+    },
+    {
+      "number": 27,
+      "endpoint": "telemetry",
+      "status": 200
+    },
+    {
+      "number": 28,
+      "endpoint": "timeline",
+      "status": 200
+    },
+    {
+      "number": 29,
+      "endpoint": "telemetry",
+      "status": 200
+    },
+    {
+      "number": 30,
+      "endpoint": "timeline",
+      "status": 200
+    },
+    {
+      "number": 31,
+      "endpoint": "telemetry",
+      "status": 200
+    },
+    {
+      "number": 32,
+      "endpoint": "timeline",
+      "status": 200
+    },
+    {
+      "number": 33,
+      "endpoint": "telemetry",
+      "status": 200
+    },
+    {
+      "number": 34,
+      "endpoint": "timeline",
+      "status": 200
+    },
+    {
+      "number": 35,
+      "endpoint": "telemetry",
+      "status": 200
+    },
+    {
+      "number": 36,
+      "endpoint": "timeline",
+      "status": 200
+    },
+    {
+      "number": 37,
+      "endpoint": "telemetry",
+      "status": 200
+    },
+    {
+      "number": 38,
+      "endpoint": "timeline",
+      "status": 200
+    },
+    {
+      "number": 39,
+      "endpoint": "telemetry",
+      "status": 200
+    },
+    {
+      "number": 40,
+      "endpoint": "timeline",
+      "status": 200
+    },
+    {
+      "number": 41,
+      "endpoint": "telemetry",
+      "status": 200
+    },
+    {
+      "number": 42,
+      "endpoint": "timeline",
+      "status": 200
+    },
+    {
+      "number": 43,
+      "endpoint": "telemetry",
+      "status": 200
+    },
+    {
+      "number": 44,
+      "endpoint": "timeline",
+      "status": 200
+    },
+    {
+      "number": 45,
+      "endpoint": "telemetry",
+      "status": 200
+    },
+    {
+      "number": 46,
+      "endpoint": "timeline",
+      "status": 200
+    },
+    {
+      "number": 47,
+      "endpoint": "telemetry",
+      "status": 200
+    },
+    {
+      "number": 48,
+      "endpoint": "timeline",
+      "status": 200
+    },
+    {
+      "number": 49,
+      "endpoint": "telemetry",
+      "status": 200
+    },
+    {
+      "number": 50,
+      "endpoint": "timeline",
+      "status": 200
+    },
+    {
+      "number": 51,
+      "endpoint": "telemetry",
+      "status": 200
+    },
+    {
+      "number": 52,
+      "endpoint": "timeline",
+      "status": 200
+    },
+    {
+      "number": 53,
+      "endpoint": "telemetry",
+      "status": 200
+    },
+    {
+      "number": 54,
+      "endpoint": "timeline",
+      "status": 200
+    },
+    {
+      "number": 55,
+      "endpoint": "telemetry",
+      "status": 200
+    },
+    {
+      "number": 56,
+      "endpoint": "timeline",
+      "status": 200
+    },
+    {
+      "number": 57,
+      "endpoint": "telemetry",
+      "status": 200
+    },
+    {
+      "number": 58,
+      "endpoint": "timeline",
+      "status": 200
+    },
+    {
+      "number": 59,
+      "endpoint": "telemetry",
+      "status": 200
+    },
+    {
+      "number": 60,
+      "endpoint": "timeline",
+      "status": 200
+    },
+    {
+      "number": 61,
+      "endpoint": "telemetry",
+      "status": 200
+    },
+    {
+      "number": 62,
+      "endpoint": "timeline",
+      "status": 200
+    },
+    {
+      "number": 63,
+      "endpoint": "telemetry",
+      "status": 200
+    },
+    {
+      "number": 64,
+      "endpoint": "timeline",
+      "status": 200
+    },
+    {
+      "number": 65,
+      "endpoint": "telemetry",
+      "status": 200
+    },
+    {
+      "number": 66,
+      "endpoint": "timeline",
+      "status": 200
+    },
+    {
+      "number": 67,
+      "endpoint": "telemetry",
+      "status": 200
+    },
+    {
+      "number": 68,
+      "endpoint": "timeline",
+      "status": 200
+    },
+    {
+      "number": 69,
+      "endpoint": "telemetry",
+      "status": 200
+    },
+    {
+      "number": 70,
+      "endpoint": "timeline",
+      "status": 200
+    },
+    {
+      "number": 71,
+      "endpoint": "telemetry",
+      "status": 200
+    },
+    {
+      "number": 72,
+      "endpoint": "timeline",
+      "status": 200
+    },
+    {
+      "number": 73,
+      "endpoint": "telemetry",
+      "status": 200
+    },
+    {
+      "number": 74,
+      "endpoint": "timeline",
+      "status": 200
+    },
+    {
+      "number": 75,
+      "endpoint": "telemetry",
+      "status": 200
+    },
+    {
+      "number": 76,
+      "endpoint": "timeline",
+      "status": 200
+    },
+    {
+      "number": 77,
+      "endpoint": "telemetry",
+      "status": 200
+    },
+    {
+      "number": 78,
+      "endpoint": "timeline",
+      "status": 200
+    },
+    {
+      "number": 79,
+      "endpoint": "telemetry",
+      "status": 200
+    },
+    {
+      "number": 80,
+      "endpoint": "timeline",
+      "status": 200
+    },
+    {
+      "number": 81,
+      "endpoint": "telemetry",
+      "status": 200
+    },
+    {
+      "number": 82,
+      "endpoint": "timeline",
+      "status": 200
+    },
+    {
+      "number": 83,
+      "endpoint": "telemetry",
+      "status": 200
+    },
+    {
+      "number": 84,
+      "endpoint": "timeline",
+      "status": 200
+    },
+    {
+      "number": 85,
+      "endpoint": "telemetry",
+      "status": 200
+    },
+    {
+      "number": 86,
+      "endpoint": "timeline",
+      "status": 200
+    },
+    {
+      "number": 87,
+      "endpoint": "telemetry",
+      "status": 200
+    },
+    {
+      "number": 88,
+      "endpoint": "timeline",
+      "status": 200
+    },
+    {
+      "number": 89,
+      "endpoint": "telemetry",
+      "status": 200
+    },
+    {
+      "number": 90,
+      "endpoint": "timeline",
+      "status": 200
+    },
+    {
+      "number": 91,
+      "endpoint": "telemetry",
+      "status": 200
+    },
+    {
+      "number": 92,
+      "endpoint": "timeline",
+      "status": 200
+    },
+    {
+      "number": 93,
+      "endpoint": "telemetry",
+      "status": 200
+    },
+    {
+      "number": 94,
+      "endpoint": "timeline",
+      "status": 200
+    },
+    {
+      "number": 95,
+      "endpoint": "telemetry",
+      "status": 200
+    },
+    {
+      "number": 96,
+      "endpoint": "timeline",
+      "status": 200
+    },
+    {
+      "number": 97,
+      "endpoint": "telemetry",
+      "status": 200
+    },
+    {
+      "number": 98,
+      "endpoint": "timeline",
+      "status": 200
+    },
+    {
+      "number": 99,
+      "endpoint": "telemetry",
+      "status": 200
+    },
+    {
+      "number": 100,
+      "endpoint": "timeline",
+      "status": 200
+    }
+  ],
+  "scope": "Same caller HTTP quota on deployed service only; proxy-derived distinct client identity is not observable through the public API.",
+  "cleanWindowAt": "2026-12-11T15:18:10.805Z",
+  "denied": {
+    "number": 101,
+    "status": 429,
+    "retryAfter": "54",
+    "exposeHeaders": "Retry-After",
+    "body": {
+      "status": "error",
+      "error": {
+        "code": "RATE_LIMITED",
+        "message": "Too many read requests",
+        "retryAfterMs": 53105
+      }
+    }
+  },
+  "pass": false,
+  "failure": {
+    "name": "TypeError",
+    "message": "fetch failed"
+  },
+  "end": "2026-12-11T15:19:22.896Z"
+}

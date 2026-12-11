@@ -1,0 +1,7 @@
+{
+  "start": "2026-12-11T15:21:31.949Z",
+  "status": 200,
+  "resultStatus": "ok",
+  "pass": true,
+  "method": "One explicit follow-up GET after the initial post-expiry probe had a transport-level fetch failure; original quota result preserved unchanged. No client auto-retry was added."
+}

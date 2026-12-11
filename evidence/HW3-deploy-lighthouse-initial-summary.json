@@ -1,0 +1,70 @@
+{
+  "lighthouseVersion": "13.5.0",
+  "requestedUrl": "https://lab5-24521198.onrender.com/",
+  "finalUrl": "https://lab5-24521198.onrender.com/",
+  "fetchTime": "2026-12-11T15:16:26.220Z",
+  "formFactor": "mobile",
+  "gatherMode": "navigation",
+  "score": null,
+  "runWarnings": [
+    "The page did not paint any content. Please ensure you keep the browser window in the foreground during the load and try again. (NO_FCP)"
+  ],
+  "runtimeError": {
+    "code": "NO_FCP",
+    "message": "The page did not paint any content. Please ensure you keep the browser window in the foreground during the load and try again. (NO_FCP)",
+    "errorStack": "LighthouseError: NO_FCP\n    at devtools://devtools/bundled/third_party/lighthouse/lighthouse-dt-bundle.js:1796:534",
+    "artifactKey": "PageLoadError"
+  },
+  "failedAudits": [],
+  "settings": [
+    {
+      "name": "Clear storage",
+      "checked": false
+    },
+    {
+      "name": "Enable JS sampling",
+      "checked": false
+    },
+    {
+      "name": "Navigation (default)",
+      "checked": true
+    },
+    {
+      "name": "Timespan",
+      "checked": false
+    },
+    {
+      "name": "Snapshot",
+      "checked": false
+    },
+    {
+      "name": "Mobile",
+      "checked": true
+    },
+    {
+      "name": "Desktop",
+      "checked": false
+    },
+    {
+      "name": "Performance",
+      "checked": false
+    },
+    {
+      "name": "Accessibility",
+      "checked": true
+    },
+    {
+      "name": "Best practices",
+      "checked": false
+    },
+    {
+      "name": "SEO",
+      "checked": false
+    },
+    {
+      "name": "Agentic browsing",
+      "checked": false
+    }
+  ],
+  "source": "Actual integrated Chrome DevTools Lighthouse result for the current HW3 layout, not the HW2 report."
+}

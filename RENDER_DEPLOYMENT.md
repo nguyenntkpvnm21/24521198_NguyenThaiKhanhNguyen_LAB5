@@ -1,6 +1,6 @@
 # Render — chuẩn bị production L5.85
 
-Phạm vi: một **Node Web Service** phục vụ Vite `dist` và Express API cùng origin. Đây là hướng dẫn chuẩn bị, chưa tạo hosting/deploy và chưa hoàn tất L5.85. Giữ MongoDB/Firebase/Pusher hiện có; không chạy seed, fixture hoặc reset lúc build/start.
+Topology: một **Node Web Service** phục vụ Vite `dist` và Express API cùng origin. Phần chuẩn bị ban đầu không tạo hosting; sau đó người dùng đã deploy tại **https://lab5-24521198.onrender.com/**, xác nhận Live commit `3f51e2a`. [Kết quả kiểm chứng hiện tại](HW3_FINAL_VERIFICATION.md) phân biệt PASS / USER CONFIRMED và các giới hạn. Giữ MongoDB/Firebase/Pusher hiện có; không seed, fixture hoặc reset lúc build/start.
 
 ## Contract production và cấu hình service
 
@@ -73,4 +73,4 @@ Ngày 2026-12-11, Node 24.15.0; **phần chuẩn bị local đạt**, chưa depl
 
 Lỗi AI thực tế trong implementation đầu: absolute `sendFile` bị dotfile policy chặn khi build ở thư mục cha ẩn, khiến deep link trả 500 dù `/` trả 200. Đã lưu [HTTP/source trước sửa](evidence/L5.85-spa-before-fix.json), [source](evidence/L5.85-spa-before-fix.txt), [regression red 1 fail / 7 pass](evidence/L5.85-spa-red.txt), rồi sửa sang file `index.html` với trusted `root`; audit #06 ghi rõ. Smoke cuối và các kiểm tra liên quan/lint/build đạt sau sửa. Lần [scan chuỗi đầu](evidence/L5.85-production-initial-scan.json) là diagnostic sai phạm vi do hằng SDK, không phải bằng chứng API còn gọi localhost; [HTTP diagnostic đầu](evidence/L5.85-production-http-initial.json) được giữ, còn log trước sửa đầy đủ và log cuối được tách riêng. Driver copy loại trừ test files để Vitest không thu thập bản sao staging.
 
-Process/tab smoke đã đóng; frontend/backend local trước đó giữ nguyên. Không tạo hosting, deploy, thêm package hoặc chạy full suite. Valid-token POST/login, realtime >=20 tin, proxy/client-IP quota và toàn bộ acceptance **trên URL Render** còn chưa kiểm chứng. Chưa tick L5.85 hoàn tất; cấu hình Render/Firebase/domain chỉ được áp dụng ở lượt deploy sau.
+Ở thời điểm smoke local, process/tab smoke đã đóng, không tạo hosting/deploy, thêm package hoặc chạy full suite. Các mục deploy còn mở tại mốc đó được kiểm chứng sau khi người dùng tạo service: [HW3 final verification](HW3_FINAL_VERIFICATION.md), [ảnh/log](HW3_EVIDENCE_INDEX.md). Login/POST 201 và Live commit có nguồn USER CONFIRMED; >=20 tin, hai phòng, socket, API/auth, layout/Lighthouse và final suite có log trực tiếp. Phân biệt client IP sau proxy vẫn NOT VERIFIED; không tự bật trust proxy. Cấu hình domain thực tế dùng hostname `lab5-24521198.onrender.com`; frontend/API chung origin nên CLIENT_ORIGIN có thể bỏ trống.

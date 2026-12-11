@@ -1,0 +1,18 @@
+{
+  "at": "2026-12-11T15:23:21.532Z",
+  "file": "HW3-deploy-HTTP-401.png",
+  "statuses": [
+    401,
+    401,
+    401,
+    401
+  ],
+  "requestIds": [
+    "26592.17",
+    "26592.18",
+    "26592.19",
+    "26592.20"
+  ],
+  "selectedTab": "response",
+  "scope": "Actual native Network Response panel, no Authorization header shown"
+}

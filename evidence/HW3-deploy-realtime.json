@@ -1,0 +1,3127 @@
+{
+  "task": "HW3 deployed final verification",
+  "url": "https://lab5-24521198.onrender.com/",
+  "start": "2026-12-11T15:03:12.579Z",
+  "prefix": "SIMULATED HW3 FINAL A-",
+  "expected": [
+    "SIMULATED HW3 FINAL A-01",
+    "SIMULATED HW3 FINAL A-02",
+    "SIMULATED HW3 FINAL A-03",
+    "SIMULATED HW3 FINAL A-04",
+    "SIMULATED HW3 FINAL A-05",
+    "SIMULATED HW3 FINAL A-06",
+    "SIMULATED HW3 FINAL A-07",
+    "SIMULATED HW3 FINAL A-08",
+    "SIMULATED HW3 FINAL A-09",
+    "SIMULATED HW3 FINAL A-10",
+    "SIMULATED HW3 FINAL A-11",
+    "SIMULATED HW3 FINAL A-12",
+    "SIMULATED HW3 FINAL A-13",
+    "SIMULATED HW3 FINAL A-14",
+    "SIMULATED HW3 FINAL A-15",
+    "SIMULATED HW3 FINAL A-16",
+    "SIMULATED HW3 FINAL A-17",
+    "SIMULATED HW3 FINAL A-18",
+    "SIMULATED HW3 FINAL A-19",
+    "SIMULATED HW3 FINAL A-20"
+  ],
+  "method": "Two real Chrome observer tabs; CDP Network before navigation; user sends through their authenticated ordinary Chrome UI. No login workaround, token extraction, app callback, auth injection or synthetic DB/Pusher event.",
+  "tabs": [
+    {
+      "name": "A",
+      "targetId": "8FD63A284DBEFF4D6BD3218BDF9A7B1F",
+      "room": "evidence-discussion",
+      "sockets": [
+        {
+          "requestId": "26592.7",
+          "host": "ws-ap1.pusher.com",
+          "pusher": true,
+          "createdAt": "2026-12-11T15:03:14.838Z",
+          "frames": [
+            {
+              "at": "2026-12-11T15:03:15.014Z",
+              "direction": "received",
+              "event": "pusher:connection_established",
+              "socketId": "44105.13313118"
+            },
+            {
+              "at": "2026-12-11T15:03:15.015Z",
+              "direction": "sent",
+              "event": "pusher:subscribe",
+              "channel": "room-evidence-discussion"
+            },
+            {
+              "at": "2026-12-11T15:03:15.035Z",
+              "direction": "received",
+              "event": "pusher_internal:subscription_succeeded",
+              "channel": "room-evidence-discussion"
+            },
+            {
+              "at": "2026-12-11T15:05:15.746Z",
+              "direction": "sent",
+              "event": "pusher:ping"
+            },
+            {
+              "at": "2026-12-11T15:05:15.874Z",
+              "direction": "received",
+              "event": "pusher:pong"
+            },
+            {
+              "at": "2026-12-11T15:05:33.976Z",
+              "direction": "received",
+              "event": "chat-message",
+              "channel": "room-evidence-discussion",
+              "messageId": "6b1c113e75f2706de9cbc8fb"
+            },
+            {
+              "at": "2026-12-11T15:05:38.190Z",
+              "direction": "received",
+              "event": "chat-message",
+              "channel": "room-evidence-discussion",
+              "messageId": "6b1c114275f2706de9cbc8fd"
+            },
+            {
+              "at": "2026-12-11T15:05:39.725Z",
+              "direction": "received",
+              "event": "chat-message",
+              "channel": "room-evidence-discussion",
+              "messageId": "6b1c114475f2706de9cbc8ff"
+            },
+            {
+              "at": "2026-12-11T15:05:40.595Z",
+              "direction": "received",
+              "event": "chat-message",
+              "channel": "room-evidence-discussion",
+              "messageId": "6b1c114575f2706de9cbc901"
+            },
+            {
+              "at": "2026-12-11T15:05:41.371Z",
+              "direction": "received",
+              "event": "chat-message",
+              "channel": "room-evidence-discussion",
+              "messageId": "6b1c114575f2706de9cbc903"
+            },
+            {
+              "at": "2026-12-11T15:05:42.221Z",
+              "direction": "received",
+              "event": "chat-message",
+              "channel": "room-evidence-discussion",
+              "messageId": "6b1c114675f2706de9cbc905"
+            },
+            {
+              "at": "2026-12-11T15:05:43.237Z",
+              "direction": "received",
+              "event": "chat-message",
+              "channel": "room-evidence-discussion",
+              "messageId": "6b1c114775f2706de9cbc907"
+            },
+            {
+              "at": "2026-12-11T15:05:45.136Z",
+              "direction": "received",
+              "event": "chat-message",
+              "channel": "room-evidence-discussion",
+              "messageId": "6b1c114975f2706de9cbc909"
+            },
+            {
+              "at": "2026-12-11T15:05:45.597Z",
+              "direction": "received",
+              "event": "chat-message",
+              "channel": "room-evidence-discussion",
+              "messageId": "6b1c114a75f2706de9cbc90b"
+            },
+            {
+              "at": "2026-12-11T15:05:46.491Z",
+              "direction": "received",
+              "event": "chat-message",
+              "channel": "room-evidence-discussion",
+              "messageId": "6b1c114a75f2706de9cbc90d"
+            },
+            {
+              "at": "2026-12-11T15:05:47.653Z",
+              "direction": "received",
+              "event": "chat-message",
+              "channel": "room-evidence-discussion",
+              "messageId": "6b1c114c75f2706de9cbc90f"
+            },
+            {
+              "at": "2026-12-11T15:05:48.859Z",
+              "direction": "received",
+              "event": "chat-message",
+              "channel": "room-evidence-discussion",
+              "messageId": "6b1c114d75f2706de9cbc911"
+            },
+            {
+              "at": "2026-12-11T15:05:50.678Z",
+              "direction": "received",
+              "event": "chat-message",
+              "channel": "room-evidence-discussion",
+              "messageId": "6b1c114e75f2706de9cbc913"
+            },
+            {
+              "at": "2026-12-11T15:05:50.684Z",
+              "direction": "received",
+              "event": "chat-message",
+              "channel": "room-evidence-discussion",
+              "messageId": "6b1c114e75f2706de9cbc915"
+            },
+            {
+              "at": "2026-12-11T15:05:51.258Z",
+              "direction": "received",
+              "event": "chat-message",
+              "channel": "room-evidence-discussion",
+              "messageId": "6b1c114f75f2706de9cbc917"
+            },
+            {
+              "at": "2026-12-11T15:07:51.747Z",
+              "direction": "sent",
+              "event": "pusher:ping"
+            },
+            {
+              "at": "2026-12-11T15:07:51.780Z",
+              "direction": "received",
+              "event": "pusher:pong"
+            },
+            {
+              "at": "2026-12-11T15:07:59.741Z",
+              "direction": "received",
+              "event": "chat-message",
+              "channel": "room-evidence-discussion",
+              "messageId": "6b1c11d075f2706de9cbc91d",
+              "demoText": "SIMULATED HW3 FINAL A-16"
+            },
+            {
+              "at": "2026-12-11T15:08:03.615Z",
+              "direction": "received",
+              "event": "chat-message",
+              "channel": "room-evidence-discussion",
+              "messageId": "6b1c11d475f2706de9cbc91f",
+              "demoText": "SIMULATED HW3 FINAL A-17"
+            },
+            {
+              "at": "2026-12-11T15:08:07.682Z",
+              "direction": "received",
+              "event": "chat-message",
+              "channel": "room-evidence-discussion",
+              "messageId": "6b1c11d875f2706de9cbc921",
+              "demoText": "SIMULATED HW3 FINAL A-18"
+            },
+            {
+              "at": "2026-12-11T15:08:10.778Z",
+              "direction": "received",
+              "event": "chat-message",
+              "channel": "room-evidence-discussion",
+              "messageId": "6b1c11db75f2706de9cbc923",
+              "demoText": "SIMULATED HW3 FINAL A-19"
+            },
+            {
+              "at": "2026-12-11T15:08:13.534Z",
+              "direction": "received",
+              "event": "chat-message",
+              "channel": "room-evidence-discussion",
+              "messageId": "6b1c11de75f2706de9cbc925",
+              "demoText": "SIMULATED HW3 FINAL A-20"
+            }
+          ],
+          "handshakeStatus": 101,
+          "socketId": "44105.13313118"
+        }
+      ],
+      "http": [
+        {
+          "requestId": "26592.8",
+          "path": "/api/v2/rooms/evidence-discussion/messages",
+          "status": 200,
+          "at": "2026-12-11T15:03:15.016Z"
+        },
+        {
+          "requestId": "26592.6",
+          "path": "/api/v2/reels",
+          "status": 200,
+          "at": "2026-12-11T15:03:15.056Z"
+        }
+      ],
+      "devtoolsId": "2C76CD95815F96C50CD0F954237989F1",
+      "initialState": {
+        "signedIn": false,
+        "activeRooms": [
+          "Community Appeal Hub"
+        ],
+        "messageCount": 14,
+        "demoTexts": [],
+        "simulated": true
+      },
+      "latestState": {
+        "signedIn": false,
+        "activeRooms": [
+          "Community Appeal Hub"
+        ],
+        "messageCount": 34,
+        "demoTexts": [
+          "SIMULATED HW3 FINAL A-16",
+          "SIMULATED HW3 FINAL A-17",
+          "SIMULATED HW3 FINAL A-18",
+          "SIMULATED HW3 FINAL A-19",
+          "SIMULATED HW3 FINAL A-20"
+        ],
+        "simulated": true
+      },
+      "beforeSwitchState": {
+        "signedIn": false,
+        "activeRooms": [
+          "Community Appeal Hub"
+        ],
+        "messageCount": 34,
+        "demoTexts": [
+          "SIMULATED HW3 FINAL A-16",
+          "SIMULATED HW3 FINAL A-17",
+          "SIMULATED HW3 FINAL A-18",
+          "SIMULATED HW3 FINAL A-19",
+          "SIMULATED HW3 FINAL A-20"
+        ],
+        "simulated": true
+      }
+    },
+    {
+      "name": "B",
+      "targetId": "AC555C9DA332EDC5CEDC35799D16B552",
+      "room": "hen-ho-nhung-khong-yeu",
+      "sockets": [
+        {
+          "requestId": "18988.7",
+          "host": "ws-ap1.pusher.com",
+          "pusher": true,
+          "createdAt": "2026-12-11T15:03:17.463Z",
+          "frames": [],
+          "frameError": true,
+          "closedAt": "2026-12-11T15:03:18.028Z"
+        },
+        {
+          "requestId": "18988.11",
+          "host": "ws-ap1.pusher.com",
+          "pusher": true,
+          "createdAt": "2026-12-11T15:03:17.891Z",
+          "frames": [
+            {
+              "at": "2026-12-11T15:03:18.082Z",
+              "direction": "received",
+              "event": "pusher:connection_established",
+              "socketId": "44105.13313133"
+            },
+            {
+              "at": "2026-12-11T15:03:18.129Z",
+              "direction": "sent",
+              "event": "pusher:subscribe",
+              "channel": "room-hen-ho-nhung-khong-yeu"
+            },
+            {
+              "at": "2026-12-11T15:03:18.160Z",
+              "direction": "received",
+              "event": "pusher_internal:subscription_succeeded",
+              "channel": "room-hen-ho-nhung-khong-yeu"
+            },
+            {
+              "at": "2026-12-11T15:05:18.746Z",
+              "direction": "sent",
+              "event": "pusher:ping"
+            },
+            {
+              "at": "2026-12-11T15:05:18.777Z",
+              "direction": "received",
+              "event": "pusher:pong"
+            },
+            {
+              "at": "2026-12-11T15:07:20.086Z",
+              "direction": "sent",
+              "event": "pusher:ping"
+            },
+            {
+              "at": "2026-12-11T15:07:20.119Z",
+              "direction": "received",
+              "event": "pusher:pong"
+            },
+            {
+              "at": "2026-12-11T15:09:20.748Z",
+              "direction": "sent",
+              "event": "pusher:ping"
+            },
+            {
+              "at": "2026-12-11T15:09:20.810Z",
+              "direction": "received",
+              "event": "pusher:pong"
+            }
+          ],
+          "handshakeStatus": 101,
+          "socketId": "44105.13313133"
+        }
+      ],
+      "http": [
+        {
+          "requestId": "18988.6",
+          "path": "/api/v2/reels",
+          "status": 200,
+          "at": "2026-12-11T15:03:17.837Z"
+        },
+        {
+          "requestId": "18988.8",
+          "path": "/api/v2/rooms/evidence-discussion/messages",
+          "status": 200,
+          "at": "2026-12-11T15:03:17.962Z"
+        },
+        {
+          "requestId": "18988.12",
+          "path": "/api/v2/rooms/hen-ho-nhung-khong-yeu/messages",
+          "status": 200,
+          "at": "2026-12-11T15:03:18.079Z"
+        }
+      ],
+      "devtoolsId": "907327EF2962F284D41C89C56DB0666E",
+      "initialState": {
+        "signedIn": false,
+        "activeRooms": [
+          "Hen Ho Nhung Khong Yeu"
+        ],
+        "messageCount": 1,
+        "demoTexts": [],
+        "simulated": true
+      },
+      "latestState": {
+        "signedIn": false,
+        "activeRooms": [
+          "Hen Ho Nhung Khong Yeu"
+        ],
+        "messageCount": 1,
+        "demoTexts": [],
+        "simulated": true
+      },
+      "beforeSwitchState": {
+        "signedIn": false,
+        "activeRooms": [
+          "Hen Ho Nhung Khong Yeu"
+        ],
+        "messageCount": 1,
+        "demoTexts": [],
+        "simulated": true
+      }
+    }
+  ],
+  "state": "stopped or timed out",
+  "samples": [
+    {
+      "at": "2026-12-11T15:03:22.497Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:03:25.032Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:03:27.516Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:03:29.864Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:03:32.242Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:03:34.566Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:03:36.920Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:03:39.328Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:03:41.681Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:03:44.088Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:03:46.498Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:03:48.906Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:03:51.247Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:03:53.619Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:03:55.974Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:03:58.343Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:04:00.706Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:04:03.090Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:04:05.435Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:04:07.792Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:04:10.196Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:04:12.526Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:04:14.889Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:04:17.238Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:04:19.782Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:04:22.144Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:04:24.539Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:04:26.858Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:04:29.218Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:04:31.653Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:04:33.990Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:04:36.333Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:04:38.668Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:04:41.027Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:04:43.398Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:04:45.738Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:04:48.107Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:04:50.572Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:04:53.166Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:05:17.231Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:05:19.691Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:05:23.107Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:05:25.512Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:05:28.095Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:05:30.480Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:05:32.813Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:05:35.169Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:05:37.555Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:05:39.961Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:05:42.359Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:05:44.759Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:05:47.108Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:05:49.521Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:05:52.873Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:05:55.836Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:05:58.325Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:06:00.742Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:06:03.139Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:06:05.708Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:06:08.057Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:06:10.426Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:06:12.793Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:06:15.160Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:06:17.538Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:06:19.944Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:06:22.309Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:06:24.770Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:06:27.171Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:06:29.563Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:06:31.920Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:06:34.289Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:06:36.651Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:06:39.125Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:06:41.434Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:06:43.819Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:06:46.222Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:06:48.581Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:06:50.968Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:06:53.324Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:06:55.674Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:06:58.006Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:07:00.391Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:07:02.767Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:07:05.147Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:07:07.510Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:07:09.901Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:07:12.266Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:07:14.663Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:07:17.029Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:07:19.384Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:07:22.097Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:07:25.013Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:07:27.398Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:07:29.765Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:07:32.086Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:07:34.455Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:07:36.806Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:07:39.247Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:07:41.805Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:07:44.127Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:07:46.512Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:07:48.911Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:07:51.277Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:07:53.630Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:07:55.988Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:07:58.330Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:08:00.711Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 1,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:08:03.192Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 1,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:08:05.540Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 2,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:08:07.990Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 3,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:08:10.585Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 3,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:08:12.958Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 4,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:08:15.311Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 5,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:08:17.678Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 5,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:08:20.047Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 5,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:08:22.447Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 5,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:08:24.796Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 5,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:08:27.194Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 5,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:08:29.610Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 5,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:08:32.027Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 5,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:08:34.430Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 5,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:08:36.810Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 5,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:08:39.169Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 5,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:08:41.569Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 5,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:08:44.107Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 5,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:08:46.448Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 5,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:08:48.850Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 5,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:08:51.200Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 5,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:08:53.543Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 5,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:08:55.882Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 5,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:08:58.216Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 5,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:09:00.608Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 5,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:09:02.983Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 5,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:09:05.672Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 5,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:09:07.985Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 5,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:09:10.349Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 5,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:09:12.719Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 5,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:09:15.117Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 5,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:09:17.505Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 5,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:09:19.863Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 5,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:09:22.226Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 5,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T15:09:24.656Z",
+      "tabs": [
+        {
+          "name": "A",
+          "demoCount": 5,
+          "nativePusherStates": [
+            1
+          ]
+        },
+        {
+          "name": "B",
+          "demoCount": 0,
+          "nativePusherStates": [
+            1
+          ]
+        }
+      ]
+    }
+  ],
+  "userSentActor": "USER through existing authenticated application UI; observer tabs do not POST valid messages",
+  "browser": "Chrome/158.0.8127.108",
+  "observationStart": "2026-12-11T15:03:22.494Z",
+  "observationEnd": "2026-12-11T15:09:24.980Z",
+  "result": {
+    "twentyMessagesReceived": 5,
+    "uniqueMessageIds": 5,
+    "noDuplicates": false,
+    "sameReceivingSocket": true,
+    "receivingConnectionIds": [
+      "44105.13313118"
+    ],
+    "otherRoomLeakedMessages": 0,
+    "nativeOpenPerTabAllSamples": true,
+    "historyAfterSwitch": null,
+    "returnToBLeaks": null
+  },
+  "pass": false,
+  "end": "2026-12-11T15:09:28.271Z"
+}

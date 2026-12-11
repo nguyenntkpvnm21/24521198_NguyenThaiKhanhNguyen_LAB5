@@ -1,0 +1,155 @@
+{
+  "url": "https://lab5-24521198.onrender.com",
+  "start": "2026-12-11T15:15:15.029Z",
+  "checks": [
+    {
+      "path": "/",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "corsAllowOrigin": null,
+      "retryHeaderExposed": "Retry-After"
+    },
+    {
+      "path": "/community/appeal",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8",
+      "corsAllowOrigin": null,
+      "retryHeaderExposed": "Retry-After"
+    },
+    {
+      "path": "/api/v2/reels",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8",
+      "corsAllowOrigin": null,
+      "retryHeaderExposed": "Retry-After"
+    },
+    {
+      "path": "/llms.txt",
+      "status": 200,
+      "contentType": "text/plain; charset=utf-8",
+      "corsAllowOrigin": null,
+      "retryHeaderExposed": "Retry-After"
+    },
+    {
+      "path": "/robots.txt",
+      "status": 200,
+      "contentType": "text/plain; charset=utf-8",
+      "corsAllowOrigin": null,
+      "retryHeaderExposed": "Retry-After"
+    },
+    {
+      "path": "/api/not-a-route",
+      "status": 404,
+      "contentType": "application/json; charset=utf-8",
+      "corsAllowOrigin": null,
+      "retryHeaderExposed": "Retry-After"
+    },
+    {
+      "path": "/assets/not-a-file.js",
+      "status": 404,
+      "contentType": "application/json; charset=utf-8",
+      "corsAllowOrigin": null,
+      "retryHeaderExposed": "Retry-After"
+    }
+  ],
+  "auth": [
+    {
+      "roomId": "evidence-discussion",
+      "authorization": "missing",
+      "before": 0,
+      "status": 401,
+      "error": "Missing bearer token",
+      "after": 0,
+      "pass": true
+    },
+    {
+      "roomId": "evidence-discussion",
+      "authorization": "invalid",
+      "before": 0,
+      "status": 401,
+      "error": "Invalid or expired token",
+      "after": 0,
+      "pass": true
+    },
+    {
+      "roomId": "hen-ho-nhung-khong-yeu",
+      "authorization": "missing",
+      "before": 0,
+      "status": 401,
+      "error": "Missing bearer token",
+      "after": 0,
+      "pass": true
+    },
+    {
+      "roomId": "hen-ho-nhung-khong-yeu",
+      "authorization": "invalid",
+      "before": 0,
+      "status": 401,
+      "error": "Invalid or expired token",
+      "after": 0,
+      "pass": true
+    }
+  ],
+  "sourceCommit": "3f51e2a (USER CONFIRMED Render Live commit)",
+  "validWrite": "201 Created USER CONFIRMED from authenticated ordinary Chrome Network; no token extracted or logged",
+  "assets": [
+    {
+      "path": "/assets/index-CGHu25zw.js",
+      "status": 200,
+      "bytes": 419602,
+      "sha256": "1328e670699427b1649fa7ca811416f380972300682a77b37bb2ca34abd56e30"
+    },
+    {
+      "path": "/assets/index-DrOIUTWm.css",
+      "status": 200,
+      "bytes": 11118,
+      "sha256": "fc19e581ea7acb11c8707609775548fbf9aafc6d6ba3b864b05c2a9057459628"
+    }
+  ],
+  "video": {
+    "status": 206,
+    "range": "bytes 0-31/12115"
+  },
+  "telemetry": {
+    "status": "ok",
+    "data": {
+      "reelId": "6b0c6bf4e13bdd6437cda036",
+      "simulated": true,
+      "simulationLabel": "SIMULATED DATA - coursework only",
+      "fps": 60,
+      "verticalRecoilDeg": 12.4,
+      "syncOffsetMs": 0,
+      "sampleCount": 3,
+      "stability": {
+        "available": true,
+        "minFps": 58,
+        "maxFps": 60,
+        "meanFps": 59,
+        "rangeFps": 2
+      },
+      "fpsStatus": "NOMINAL"
+    }
+  },
+  "timeline": {
+    "status": "ok",
+    "data": {
+      "reelId": "6b0c6bf4e13bdd6437cda036",
+      "simulated": true,
+      "simulationLabel": "SIMULATED DATA - coursework only",
+      "banAt": "2026-01-01T12:00:05.000Z",
+      "handcamStartAt": "2026-01-01T12:00:00.000Z",
+      "handcamEndAt": "2026-01-01T12:00:10.000Z",
+      "deltaFromStartMs": 5000,
+      "relation": "WITHIN_HANDCAM"
+    }
+  },
+  "authenticatedPersistence": {
+    "observedIdsFoundOnPrimary": 20,
+    "allInRoomA": true,
+    "allHaveServerSenderUid": true,
+    "actualUids": "omitted",
+    "writeMethod": "User authenticated app UI; watcher/verification scripts only read and issue denied POSTs"
+  },
+  "pass": true,
+  "end": "2026-12-11T15:15:19.427Z"
+}

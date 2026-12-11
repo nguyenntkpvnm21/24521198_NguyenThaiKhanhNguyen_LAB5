@@ -1,0 +1,30 @@
+{
+  "classification": "USER CONFIRMED only; not agent-observed login or authenticated POST screenshots",
+  "source": "User replies in this conversation on 2026-12-11; exact reply timestamps not claimed",
+  "items": [
+    {
+      "topic": "Google login, per-room sends/history/reload and realtime between ordinary Chrome tabs",
+      "userReply": "mọi thứ đều đạt hết"
+    },
+    {
+      "topic": "Initial send batch",
+      "userReply": "đã xong, không lỗi gì",
+      "agentObserved": "15 new real frames; five additional samples requested"
+    },
+    {
+      "topic": "Five additional messages",
+      "userReply": "đã xong",
+      "agentObserved": "20 distinct real frames across measured interval"
+    },
+    {
+      "topic": "Authenticated POST status in ordinary Chrome Network",
+      "userReply": "201 Created"
+    },
+    {
+      "topic": "Render Live commit",
+      "userReply": "3f51e2a"
+    }
+  ],
+  "hostingPlan": "NOT PROVIDED; no specific plan or continuous-uptime claim",
+  "existingHW2Limits": "Authenticated native draft and previously deferred consent-dialog checks remain unchanged"
+}

@@ -1,0 +1,208 @@
+{
+  "task": "L5.83/L5.85 deployed 20-message acceptance",
+  "url": "https://lab5-24521198.onrender.com/",
+  "source": "Actual CDP Network events and native WebSocket samples in HW3-deploy-realtime.json, reviewed against the contract count/IDs/channel criterion. The collector template-only result is not the overall traffic criterion.",
+  "start": "2026-12-11T15:14:52.397Z",
+  "userConfirmation": "User reported sending the first batch without errors, then sent five additional samples; HTTP 201 Created and deployed commit 3f51e2a were separately USER CONFIRMED.",
+  "templateNote": "First 15 received bodies are user free-form demo text; last 5 have A-16..A-20 labels. All 20 are enumerated by actual frame order/message ID below; no text or data was rewritten to invent numbered bodies.",
+  "interval": {
+    "start": "2026-12-11T15:03:22.494Z",
+    "end": "2026-12-11T15:09:24.980Z"
+  },
+  "transitions": [
+    {
+      "to": "hen-ho-nhung-khong-yeu",
+      "at": "2026-12-11T15:14:53.571Z",
+      "actualCount": 1,
+      "historyMatchesExactly": true
+    },
+    {
+      "to": "evidence-discussion",
+      "at": "2026-12-11T15:14:55.990Z",
+      "actualCount": 35,
+      "historyMatchesExactly": true
+    }
+  ],
+  "messages": [
+    {
+      "ordinal": 1,
+      "id": "6b1c113e75f2706de9cbc8fb",
+      "receivedAt": "2026-12-11T15:05:33.976Z",
+      "channel": "room-evidence-discussion",
+      "connectionId": "44105.13313118",
+      "body": "User free-form demo body; omitted from log"
+    },
+    {
+      "ordinal": 2,
+      "id": "6b1c114275f2706de9cbc8fd",
+      "receivedAt": "2026-12-11T15:05:38.190Z",
+      "channel": "room-evidence-discussion",
+      "connectionId": "44105.13313118",
+      "body": "User free-form demo body; omitted from log"
+    },
+    {
+      "ordinal": 3,
+      "id": "6b1c114475f2706de9cbc8ff",
+      "receivedAt": "2026-12-11T15:05:39.725Z",
+      "channel": "room-evidence-discussion",
+      "connectionId": "44105.13313118",
+      "body": "User free-form demo body; omitted from log"
+    },
+    {
+      "ordinal": 4,
+      "id": "6b1c114575f2706de9cbc901",
+      "receivedAt": "2026-12-11T15:05:40.595Z",
+      "channel": "room-evidence-discussion",
+      "connectionId": "44105.13313118",
+      "body": "User free-form demo body; omitted from log"
+    },
+    {
+      "ordinal": 5,
+      "id": "6b1c114575f2706de9cbc903",
+      "receivedAt": "2026-12-11T15:05:41.371Z",
+      "channel": "room-evidence-discussion",
+      "connectionId": "44105.13313118",
+      "body": "User free-form demo body; omitted from log"
+    },
+    {
+      "ordinal": 6,
+      "id": "6b1c114675f2706de9cbc905",
+      "receivedAt": "2026-12-11T15:05:42.221Z",
+      "channel": "room-evidence-discussion",
+      "connectionId": "44105.13313118",
+      "body": "User free-form demo body; omitted from log"
+    },
+    {
+      "ordinal": 7,
+      "id": "6b1c114775f2706de9cbc907",
+      "receivedAt": "2026-12-11T15:05:43.237Z",
+      "channel": "room-evidence-discussion",
+      "connectionId": "44105.13313118",
+      "body": "User free-form demo body; omitted from log"
+    },
+    {
+      "ordinal": 8,
+      "id": "6b1c114975f2706de9cbc909",
+      "receivedAt": "2026-12-11T15:05:45.136Z",
+      "channel": "room-evidence-discussion",
+      "connectionId": "44105.13313118",
+      "body": "User free-form demo body; omitted from log"
+    },
+    {
+      "ordinal": 9,
+      "id": "6b1c114a75f2706de9cbc90b",
+      "receivedAt": "2026-12-11T15:05:45.597Z",
+      "channel": "room-evidence-discussion",
+      "connectionId": "44105.13313118",
+      "body": "User free-form demo body; omitted from log"
+    },
+    {
+      "ordinal": 10,
+      "id": "6b1c114a75f2706de9cbc90d",
+      "receivedAt": "2026-12-11T15:05:46.491Z",
+      "channel": "room-evidence-discussion",
+      "connectionId": "44105.13313118",
+      "body": "User free-form demo body; omitted from log"
+    },
+    {
+      "ordinal": 11,
+      "id": "6b1c114c75f2706de9cbc90f",
+      "receivedAt": "2026-12-11T15:05:47.653Z",
+      "channel": "room-evidence-discussion",
+      "connectionId": "44105.13313118",
+      "body": "User free-form demo body; omitted from log"
+    },
+    {
+      "ordinal": 12,
+      "id": "6b1c114d75f2706de9cbc911",
+      "receivedAt": "2026-12-11T15:05:48.859Z",
+      "channel": "room-evidence-discussion",
+      "connectionId": "44105.13313118",
+      "body": "User free-form demo body; omitted from log"
+    },
+    {
+      "ordinal": 13,
+      "id": "6b1c114e75f2706de9cbc913",
+      "receivedAt": "2026-12-11T15:05:50.678Z",
+      "channel": "room-evidence-discussion",
+      "connectionId": "44105.13313118",
+      "body": "User free-form demo body; omitted from log"
+    },
+    {
+      "ordinal": 14,
+      "id": "6b1c114e75f2706de9cbc915",
+      "receivedAt": "2026-12-11T15:05:50.684Z",
+      "channel": "room-evidence-discussion",
+      "connectionId": "44105.13313118",
+      "body": "User free-form demo body; omitted from log"
+    },
+    {
+      "ordinal": 15,
+      "id": "6b1c114f75f2706de9cbc917",
+      "receivedAt": "2026-12-11T15:05:51.258Z",
+      "channel": "room-evidence-discussion",
+      "connectionId": "44105.13313118",
+      "body": "User free-form demo body; omitted from log"
+    },
+    {
+      "ordinal": 16,
+      "id": "6b1c11d075f2706de9cbc91d",
+      "receivedAt": "2026-12-11T15:07:59.741Z",
+      "channel": "room-evidence-discussion",
+      "connectionId": "44105.13313118",
+      "labelledText": "SIMULATED HW3 FINAL A-16"
+    },
+    {
+      "ordinal": 17,
+      "id": "6b1c11d475f2706de9cbc91f",
+      "receivedAt": "2026-12-11T15:08:03.615Z",
+      "channel": "room-evidence-discussion",
+      "connectionId": "44105.13313118",
+      "labelledText": "SIMULATED HW3 FINAL A-17"
+    },
+    {
+      "ordinal": 18,
+      "id": "6b1c11d875f2706de9cbc921",
+      "receivedAt": "2026-12-11T15:08:07.682Z",
+      "channel": "room-evidence-discussion",
+      "connectionId": "44105.13313118",
+      "labelledText": "SIMULATED HW3 FINAL A-18"
+    },
+    {
+      "ordinal": 19,
+      "id": "6b1c11db75f2706de9cbc923",
+      "receivedAt": "2026-12-11T15:08:10.778Z",
+      "channel": "room-evidence-discussion",
+      "connectionId": "44105.13313118",
+      "labelledText": "SIMULATED HW3 FINAL A-19"
+    },
+    {
+      "ordinal": 20,
+      "id": "6b1c11de75f2706de9cbc925",
+      "receivedAt": "2026-12-11T15:08:13.534Z",
+      "channel": "room-evidence-discussion",
+      "connectionId": "44105.13313118",
+      "labelledText": "SIMULATED HW3 FINAL A-20"
+    }
+  ],
+  "socketProof": {
+    "received": 20,
+    "uniqueIds": 20,
+    "sameConnection": "44105.13313118",
+    "otherRoomEvents": 0,
+    "nativeSamples": 142,
+    "nativeOpenPerTab": "Exactly one in every observed sample; original B startup socket closed before stable interval",
+    "senderBrowser": "User authenticated ordinary Chrome; its socket was not instrumented. Two observer tabs are the measured tabs."
+  },
+  "history": {
+    "roomACount": 35,
+    "roomBCount": 1,
+    "twentyObservedIdsPersistedInA": 20,
+    "observedIdsInB": 0,
+    "idsInBothRooms": 0
+  },
+  "secondTabHistoryMatchesA": true,
+  "secondTabReturnToBClean": true,
+  "pass": true,
+  "end": "2026-12-11T15:14:59.921Z"
+}

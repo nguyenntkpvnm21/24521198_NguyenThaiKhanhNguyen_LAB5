@@ -1,0 +1,22 @@
+[
+  {
+    "file": "evidence/HW3-deploy-WS-A.png",
+    "at": "2026-12-11T15:10:28.074Z",
+    "tab": "A",
+    "socketId": "44105.13313118",
+    "requestId": "26592.7",
+    "frameTab": "web-socket-frames",
+    "viewFields": [],
+    "scope": "Actual Chrome DevTools Network WebSocket messages; no request headers or tokens shown."
+  },
+  {
+    "file": "evidence/HW3-deploy-WS-B.png",
+    "at": "2026-12-11T15:10:29.981Z",
+    "tab": "B",
+    "socketId": "44105.13313133",
+    "requestId": "18988.11",
+    "frameTab": "web-socket-frames",
+    "viewFields": [],
+    "scope": "Actual Chrome DevTools Network WebSocket messages; no request headers or tokens shown."
+  }
+]

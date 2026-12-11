@@ -1,0 +1,32 @@
+{
+  "start": "2026-12-11T15:04:51.078Z",
+  "node": "v24.15.0",
+  "checks": [
+    {
+      "name": "tests",
+      "command": "npm test",
+      "startedAt": "2026-12-11T15:04:51.081Z",
+      "finishedAt": "2026-12-11T15:05:16.721Z",
+      "exitCode": 0,
+      "file": "evidence/HW3-final-tests.txt"
+    },
+    {
+      "name": "lint",
+      "command": "npm run lint",
+      "startedAt": "2026-12-11T15:05:16.723Z",
+      "finishedAt": "2026-12-11T15:05:18.275Z",
+      "exitCode": 0,
+      "file": "evidence/HW3-final-lint.txt"
+    },
+    {
+      "name": "build",
+      "command": "npm run build",
+      "startedAt": "2026-12-11T15:05:18.276Z",
+      "finishedAt": "2026-12-11T15:05:20.910Z",
+      "exitCode": 0,
+      "file": "evidence/HW3-final-build.txt"
+    }
+  ],
+  "pass": true,
+  "end": "2026-12-11T15:05:20.911Z"
+}
