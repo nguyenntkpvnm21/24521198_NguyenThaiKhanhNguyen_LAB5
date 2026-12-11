@@ -1,0 +1,228 @@
+{
+  "date": "2026-12-11",
+  "executionMethod": "Assistant-initiated native CDP WebMCP.invokeTool; native WebMCP.toolInvoked/toolResponded events.",
+  "notUsed": [
+    "application callback",
+    "Console executeTool",
+    "Chrome DevTools MCP server",
+    "mock",
+    "polyfill",
+    "auth injection"
+  ],
+  "input": {
+    "reelId": "6b0c6bf4e13bdd6437cda036",
+    "title": "HW2 simulated community appeal",
+    "body": "Please review this fictional coursework timeline. These simulated values do not verify real footage or make claims about any real person."
+  },
+  "phase": "attempt",
+  "nativeEvents": [
+    {
+      "event": "WebMCP.toolInvoked",
+      "toolName": "draftCommunityAppeal",
+      "frameId": "2B1D3D6EB593337982A19BA9B6F0AAD8",
+      "invocationId": "85F7616DF5C33D95DDD85E3A5B651F87",
+      "input": "{\"body\":\"Please review this fictional coursework timeline. These simulated values do not verify real footage or make claims about any real person.\",\"reelId\":\"6b0c6bf4e13bdd6437cda036\",\"title\":\"HW2 simulated community appeal\"}"
+    },
+    {
+      "event": "WebMCP.toolResponded",
+      "invocationId": "85F7616DF5C33D95DDD85E3A5B651F87",
+      "status": "Completed",
+      "output": {
+        "status": "error",
+        "error": {
+          "code": "UNAUTHENTICATED",
+          "message": "Wait for sign-in to finish and sign in before creating a draft."
+        }
+      }
+    }
+  ],
+  "http": [],
+  "userReportedLoginBlock": "Google reports that the browser/application is unsafe. This is user-reported, not independently inferred from the Google sign-in page.",
+  "browser": "Chrome/158.0.8127.108",
+  "before": {
+    "url": "http://localhost:5173/",
+    "secureContext": true,
+    "modelContextType": "object",
+    "signedInButtonPresent": false,
+    "signInButtonPresent": true,
+    "authErrorCodes": [
+      "auth/popup-closed-by-user"
+    ],
+    "consent": null,
+    "draft": null
+  },
+  "nativeTools": [
+    {
+      "name": "compareBanTimeline",
+      "frameId": "2B1D3D6EB593337982A19BA9B6F0AAD8",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "reelId": {
+            "type": "string",
+            "pattern": "^[0-9a-fA-F]{24}$"
+          }
+        },
+        "required": [
+          "reelId"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnly": true,
+        "untrustedContent": false,
+        "consequential": false,
+        "debugging": false
+      }
+    },
+    {
+      "name": "draftCommunityAppeal",
+      "frameId": "2B1D3D6EB593337982A19BA9B6F0AAD8",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "reelId": {
+            "type": "string",
+            "pattern": "^[0-9a-fA-F]{24}$"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "body": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 4000
+          }
+        },
+        "required": [
+          "reelId",
+          "title",
+          "body"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnly": false,
+        "untrustedContent": false,
+        "consequential": false,
+        "debugging": false
+      }
+    },
+    {
+      "name": "queryEvidenceTelemetry",
+      "frameId": "2B1D3D6EB593337982A19BA9B6F0AAD8",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "reelId": {
+            "type": "string",
+            "pattern": "^[0-9a-fA-F]{24}$"
+          }
+        },
+        "required": [
+          "reelId"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnly": true,
+        "untrustedContent": false,
+        "consequential": false,
+        "debugging": false
+      }
+    },
+    {
+      "name": "searchEvidenceClips",
+      "frameId": "2B1D3D6EB593337982A19BA9B6F0AAD8",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": "Text to look for in the clip title."
+          },
+          "tag": {
+            "type": "string",
+            "description": "Exact clip tag, for example player-a."
+          }
+        }
+      },
+      "annotations": {
+        "readOnly": true,
+        "untrustedContent": false,
+        "consequential": false,
+        "debugging": false
+      }
+    },
+    {
+      "name": "sendSupportMessage",
+      "frameId": "2B1D3D6EB593337982A19BA9B6F0AAD8",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500,
+            "description": "The message to post, 1 to 500 characters."
+          }
+        },
+        "required": [
+          "text"
+        ]
+      },
+      "annotations": {
+        "readOnly": false,
+        "untrustedContent": false,
+        "consequential": true,
+        "debugging": false
+      }
+    }
+  ],
+  "command": {
+    "method": "WebMCP.invokeTool",
+    "params": {
+      "frameId": "2B1D3D6EB593337982A19BA9B6F0AAD8",
+      "toolName": "draftCommunityAppeal",
+      "input": {
+        "reelId": "6b0c6bf4e13bdd6437cda036",
+        "title": "HW2 simulated community appeal",
+        "body": "Please review this fictional coursework timeline. These simulated values do not verify real footage or make claims about any real person."
+      }
+    }
+  },
+  "invocation": {
+    "invocationId": "85F7616DF5C33D95DDD85E3A5B651F87"
+  },
+  "response": {
+    "invocationId": "85F7616DF5C33D95DDD85E3A5B651F87",
+    "status": "Completed",
+    "output": {
+      "status": "error",
+      "error": {
+        "code": "UNAUTHENTICATED",
+        "message": "Wait for sign-in to finish and sign in before creating a draft."
+      }
+    }
+  },
+  "after": {
+    "url": "http://localhost:5173/",
+    "secureContext": true,
+    "modelContextType": "object",
+    "signedInButtonPresent": false,
+    "signInButtonPresent": true,
+    "authErrorCodes": [
+      "auth/popup-closed-by-user"
+    ],
+    "consent": null,
+    "draft": null
+  },
+  "telemetryGetCount": 0,
+  "draftUnchanged": true,
+  "consentShown": false,
+  "humanCancelConfirmDemoCompleted": false,
+  "devtoolsSummary": [],
+  "blocked": "Actual native invocation completed with application UNAUTHENTICATED. No consent opened. Cancel/Confirm and post-confirm GET/staging remain unverified."
+}
