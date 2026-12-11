@@ -33,7 +33,7 @@ const start = () =>
 const insert = {
   fullDocument: {
     _id: 'm1',
-    roomId: 'r1',
+    roomId: 'evidence-discussion',
     text: 'hello',
     senderUid: 'u1',
     senderName: 'Ann',
@@ -42,19 +42,31 @@ const insert = {
 };
 
 describe('startMessageStream', () => {
-  it('watches insert operations only', () => {
+  it('scopes inserts to the two contracted chat rooms', () => {
     start();
-    expect(ChatMessage.watch).toHaveBeenCalledWith([{ $match: { operationType: 'insert' } }]);
+    expect(ChatMessage.watch).toHaveBeenCalledWith([{ $match: {
+      operationType: 'insert',
+      'fullDocument.roomId': { $in: ['evidence-discussion', 'hen-ho-nhung-khong-yeu'] },
+    } }]);
   });
 
   it('publishes each insert to the room channel without leaking the sender uid', () => {
     start();
     streams[0].emit('change', insert);
-    expect(pusher.trigger).toHaveBeenCalledWith('room-r1', 'chat-message', {
+    expect(pusher.trigger).toHaveBeenCalledWith('room-evidence-discussion', 'chat-message', {
       _id: 'm1',
       text: 'hello',
       senderName: 'Ann',
       createdAt: '2026-01-01T00:00:00.000Z',
+    });
+  });
+
+  it('publishes a room B insert only to the room B channel', () => {
+    start();
+    streams[0].emit('change', { fullDocument: { ...insert.fullDocument, roomId: 'hen-ho-nhung-khong-yeu' } });
+    expect(pusher.trigger).toHaveBeenCalledTimes(1);
+    expect(pusher.trigger).toHaveBeenCalledWith('room-hen-ho-nhung-khong-yeu', 'chat-message', {
+      _id: 'm1', text: 'hello', senderName: 'Ann', createdAt: '2026-01-01T00:00:00.000Z',
     });
   });
 

@@ -1,0 +1,118 @@
+L5.83 planned contract gap: watch pipeline scopes inserts but not the two room IDs.
+Pre-change source captured before implementation:
+// Bridges MongoDB inserts to Pusher so every client gets messages in real time.
+export function startMessageStream({
+  ChatMessage,
+  pusher,
+  onError = console.error,
+  retryDelayMs = 2000,
+  maxRetries = 5,
+}) {
+  let current = null;
+  let timer = null;
+  let stopped = false;
+  let retries = 0;
+
+  function open() {
+    const stream = ChatMessage.watch([{ $match: { operationType: 'insert' } }]);
+    current = stream;
+    let failed = false;
+
+    stream.on('change', async ({ fullDocument: doc }) => {
+      retries = 0;
+      try {
+        await pusher.trigger(`room-${doc.roomId}`, 'chat-message', {
+          _id: String(doc._id),
+          text: doc.text,
+          senderName: doc.senderName,
+          createdAt: doc.createdAt,
+        });
+      } catch (err) {
+        onError(err);
+      }
+    });
+
+    const fail = (err) => {
+      if (failed || stopped) return;
+      failed = true;
+      onError(err ?? new Error('Change stream closed'));
+      stream.close().catch(() => {});
+      if (retries >= maxRetries) {
+        onError(new Error(`Change stream stopped after ${maxRetries} retries`));
+        return;
+      }
+      retries += 1;
+      timer = setTimeout(open, retryDelayMs);
+    };
+    stream.on('error', fail);
+    stream.on('close', () => fail());
+  }
+
+  open();
+
+  return {
+    async stop() {
+      stopped = true;
+      clearTimeout(timer);
+      await current?.close();
+    },
+  };
+}
+Command: npm.cmd test -- server/changeStream.test.js
+
+> lab5@0.0.0 test
+> vitest run server/changeStream.test.js
+
+
+ RUN  v5.1.1 D:/web-lab-5/lab5
+
+ ❯ server/changeStream.test.js (7 tests | 1 failed) 62ms
+   ❯ startMessageStream (7)
+     × scopes inserts to the two contracted chat rooms 30ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+   Start at  20:23:01
+   Duration  805ms (setup 59%, transform 18%, tests 14%, import 7%, worker 2%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  server/changeStream.test.js > startMessageStream > scopes inserts to the two contracted chat rooms
+AssertionError: expected "vi.fn()" to be called with arguments: [ [ { '$match': { …(2) } } ] ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+    [
+      {
+        "$match": {
+-         "fullDocument.roomId": {
+-           "$in": [
+-             "evidence-discussion",
+-             "hen-ho-nhung-khong-yeu",
+-           ],
+-         },
+          "operationType": "insert",
+        },
+      },
+    ],
+  ]
+
+
+Number of calls: 1
+
+ ❯ server/changeStream.test.js:47:31
+     45|   it('scopes inserts to the two contracted chat rooms', () => {
+     46|     start();
+     47|     expect(ChatMessage.watch).toHaveBeenCalledWith([{ $match: {
+       |                               ^
+     48|       operationType: 'insert',
+     49|       'fullDocument.roomId': { $in: ['evidence-discussion', 'hen-ho-nh…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+Exit code: 1
