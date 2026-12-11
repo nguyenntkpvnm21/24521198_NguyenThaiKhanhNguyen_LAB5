@@ -1,4 +1,6 @@
 // Bridges MongoDB inserts to Pusher so every client gets messages in real time.
+import { CHAT_ROOMS } from '../src/lib/chatRooms.js';
+
 export function startMessageStream({
   ChatMessage,
   pusher,
@@ -12,7 +14,10 @@ export function startMessageStream({
   let retries = 0;
 
   function open() {
-    const stream = ChatMessage.watch([{ $match: { operationType: 'insert' } }]);
+    const stream = ChatMessage.watch([{ $match: {
+      operationType: 'insert',
+      'fullDocument.roomId': { $in: CHAT_ROOMS.map(room => room.id) },
+    } }]);
     current = stream;
     let failed = false;
 
