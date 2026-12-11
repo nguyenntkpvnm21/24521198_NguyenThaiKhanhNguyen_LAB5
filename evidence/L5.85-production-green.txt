@@ -1,0 +1,40 @@
+
+> lab5@0.0.0 test
+> vitest run server/production.test.js server/app.test.js server/rooms.test.js server/reelsRead.test.js server/changeStream.test.js src/lib/chatApi.test.js src/lib/reelsApi.test.js src/lib/hw2ReadApi.test.js
+
+
+ RUN  v5.1.1 D:/web-lab-5/lab5
+
+
+ Test Files  8 passed (8)
+      Tests  77 passed (77)
+   Start at  21:17:52
+   Duration  3.44s (environment 33%, import 24%, tests 21%, setup 19%, transform 2%, worker 1%)
+
+
+TEST_EXIT_CODE=0
+
+> lab5@0.0.0 lint
+> oxlint
+
+src/context/AppProvider.test.jsx:11:3: warning react(globals): Cannot reassign variables declared outside of the component/hook help: Variable `dispatchOnlyRenders` is declared outside of the component/hook. Reassigning this value during render is a side effect which can cause unpredictable behavior. If this variable is used in rendering, use useState instead. Otherwise, update it in an effect
+
+
+LINT_EXIT_CODE=0
+
+> lab5@0.0.0 build
+> vite build
+
+vite v8.4.0 building client environment for production...
+transforming...
+✓ 77 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.64 kB │ gzip:   0.40 kB
+dist/assets/index-BVovRu5z.css   11.14 kB │ gzip:   2.42 kB
+dist/assets/index-Cl67AAU_.js   419.61 kB │ gzip: 129.25 kB
+
+✓ built in 560ms
+
+
+BUILD_EXIT_CODE=0

@@ -1,0 +1,46 @@
+{
+  "task": "L5.85 preparation only",
+  "startedAt": "2026-12-11T14:14:50.438Z",
+  "node": "v24.15.0",
+  "checks": [
+    {
+      "name": "no .env exists in launched service working directory",
+      "pass": true,
+      "dependencies": "reuse installed node_modules via junction; no install"
+    },
+    {
+      "name": "production bundle removes localhost API origin and backend secret values",
+      "pass": true,
+      "localApiUrlOccurrences": 0,
+      "anyLocalhostUrlOccurrences": 2,
+      "sdkLiteral": "Firebase Auth IDP_REQUEST_URI only; see L5.85-firebase-localhost-note.json",
+      "privateChecks": [
+        {
+          "name": "MONGODB_URI",
+          "leaked": false
+        },
+        {
+          "name": "PUSHER_SECRET",
+          "leaked": false
+        }
+      ]
+    },
+    {
+      "name": "npm start binds requested PORT on 0.0.0.0 without .env",
+      "pass": true,
+      "command": "npm start",
+      "script": "node server/index.js",
+      "host": "0.0.0.0",
+      "port": 53185,
+      "origin": "http://127.0.0.1:53185"
+    }
+  ],
+  "pass": false,
+  "failure": {
+    "stage": "real production HTTP smoke",
+    "type": "AssertionError",
+    "code": "ERR_ASSERTION",
+    "message": "Details suppressed; inspect assertions locally without exposing credentials"
+  },
+  "finishedAt": "2026-12-11T14:14:54.416Z"
+}

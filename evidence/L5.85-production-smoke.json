@@ -1,0 +1,312 @@
+{
+  "task": "L5.85 preparation only",
+  "startedAt": "2026-12-11T14:18:29.700Z",
+  "node": "v24.15.0",
+  "checks": [
+    {
+      "name": "no .env exists in launched service working directory",
+      "pass": true,
+      "dependencies": "reuse installed node_modules via junction; no install"
+    },
+    {
+      "name": "production bundle removes localhost API origin and backend secret values",
+      "pass": true,
+      "localApiUrlOccurrences": 0,
+      "anyLocalhostUrlOccurrences": 2,
+      "sdkLiteral": "Firebase Auth IDP_REQUEST_URI only; see L5.85-firebase-localhost-note.json",
+      "privateChecks": [
+        {
+          "name": "MONGODB_URI",
+          "leaked": false
+        },
+        {
+          "name": "PUSHER_SECRET",
+          "leaked": false
+        }
+      ]
+    },
+    {
+      "name": "npm start binds requested PORT on 0.0.0.0 without .env",
+      "pass": true,
+      "command": "npm start",
+      "script": "node server/index.js",
+      "host": "0.0.0.0",
+      "port": 53185,
+      "origin": "http://127.0.0.1:53185"
+    },
+    {
+      "name": "real server/dist/API/video/discovery smoke",
+      "pass": true,
+      "fetchChecks": [
+        {
+          "path": "/",
+          "method": "GET",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8"
+        },
+        {
+          "path": "/community/appeal",
+          "method": "GET",
+          "status": 200,
+          "contentType": "text/html; charset=utf-8"
+        },
+        {
+          "path": "/assets/index-Cl67AAU_.js",
+          "method": "GET",
+          "status": 200,
+          "contentType": "text/javascript; charset=utf-8"
+        },
+        {
+          "path": "/assets/index-BVovRu5z.css",
+          "method": "GET",
+          "status": 200,
+          "contentType": "text/css; charset=utf-8"
+        },
+        {
+          "path": "/videos/sample-1.mp4",
+          "method": "GET",
+          "status": 206,
+          "contentType": "video/mp4"
+        },
+        {
+          "path": "/llms.txt",
+          "method": "GET",
+          "status": 200,
+          "contentType": "text/plain; charset=utf-8"
+        },
+        {
+          "path": "/robots.txt",
+          "method": "GET",
+          "status": 200,
+          "contentType": "text/plain; charset=utf-8"
+        },
+        {
+          "path": "/api/v2/does-not-exist",
+          "method": "GET",
+          "status": 404,
+          "contentType": "application/json; charset=utf-8"
+        },
+        {
+          "path": "/assets/missing.js",
+          "method": "GET",
+          "status": 404,
+          "contentType": "application/json; charset=utf-8"
+        },
+        {
+          "path": "/api/v2/reels",
+          "method": "GET",
+          "status": 200,
+          "contentType": "application/json; charset=utf-8"
+        },
+        {
+          "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/telemetry",
+          "method": "GET",
+          "status": 200,
+          "contentType": "application/json; charset=utf-8"
+        },
+        {
+          "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/timeline",
+          "method": "GET",
+          "status": 200,
+          "contentType": "application/json; charset=utf-8"
+        },
+        {
+          "path": "/api/v2/rooms/evidence-discussion/messages",
+          "method": "GET",
+          "status": 200,
+          "contentType": "application/json; charset=utf-8"
+        },
+        {
+          "path": "/api/v2/rooms/hen-ho-nhung-khong-yeu/messages",
+          "method": "GET",
+          "status": 200,
+          "contentType": "application/json; charset=utf-8"
+        },
+        {
+          "path": "/api/v2/rooms/evidence-discussion/messages",
+          "method": "POST",
+          "status": 401,
+          "contentType": "application/json; charset=utf-8"
+        }
+      ],
+      "telemetry": {
+        "status": "ok",
+        "data": {
+          "reelId": "6b0c6bf4e13bdd6437cda036",
+          "simulated": true,
+          "simulationLabel": "SIMULATED DATA - coursework only",
+          "fps": 60,
+          "verticalRecoilDeg": 12.4,
+          "syncOffsetMs": 0,
+          "sampleCount": 3,
+          "stability": {
+            "available": true,
+            "minFps": 58,
+            "maxFps": 60,
+            "meanFps": 59,
+            "rangeFps": 2
+          },
+          "fpsStatus": "NOMINAL"
+        }
+      },
+      "timeline": {
+        "status": "ok",
+        "data": {
+          "reelId": "6b0c6bf4e13bdd6437cda036",
+          "simulated": true,
+          "simulationLabel": "SIMULATED DATA - coursework only",
+          "banAt": "2026-01-01T12:00:05.000Z",
+          "handcamStartAt": "2026-01-01T12:00:00.000Z",
+          "handcamEndAt": "2026-01-01T12:00:10.000Z",
+          "deltaFromStartMs": 5000,
+          "relation": "WITHIN_HANDCAM"
+        }
+      },
+      "authenticatedWrite": "NOT VERIFIED; only missing-token POST rejection, no token logged"
+    },
+    {
+      "name": "real Chrome loads production UI and API on the same Node origin",
+      "pass": true,
+      "browserInfo": {
+        "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+        "origin": "http://127.0.0.1:53185",
+        "heading": "Evidence dashboard (sample data)",
+        "room": true
+      },
+      "requests": [
+        {
+          "origin": "http://127.0.0.1:53185",
+          "path": "/api/v2/reels",
+          "method": "GET"
+        },
+        {
+          "origin": "http://127.0.0.1:53185",
+          "path": "/api/v2/rooms/evidence-discussion/messages",
+          "method": "GET"
+        }
+      ],
+      "statuses": [
+        {
+          "path": "/api/v2/reels",
+          "status": 200
+        },
+        {
+          "path": "/api/v2/rooms/evidence-discussion/messages",
+          "status": 200
+        }
+      ]
+    },
+    {
+      "name": "database counts and sample endorsements unchanged",
+      "pass": true,
+      "reelId": "6b0c6bf4e13bdd6437cda036",
+      "before": {
+        "reels": 3,
+        "endorsements": 1,
+        "signatures": 1,
+        "chatMessages": 12
+      },
+      "after": {
+        "reels": 3,
+        "endorsements": 1,
+        "signatures": 1,
+        "chatMessages": 12
+      },
+      "writes": "none; missing-token POST rejected before insert"
+    }
+  ],
+  "httpRequests": [
+    {
+      "path": "/",
+      "method": "GET",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/community/appeal",
+      "method": "GET",
+      "status": 200,
+      "contentType": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/assets/index-Cl67AAU_.js",
+      "method": "GET",
+      "status": 200,
+      "contentType": "text/javascript; charset=utf-8"
+    },
+    {
+      "path": "/assets/index-BVovRu5z.css",
+      "method": "GET",
+      "status": 200,
+      "contentType": "text/css; charset=utf-8"
+    },
+    {
+      "path": "/videos/sample-1.mp4",
+      "method": "GET",
+      "status": 206,
+      "contentType": "video/mp4"
+    },
+    {
+      "path": "/llms.txt",
+      "method": "GET",
+      "status": 200,
+      "contentType": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/robots.txt",
+      "method": "GET",
+      "status": 200,
+      "contentType": "text/plain; charset=utf-8"
+    },
+    {
+      "path": "/api/v2/does-not-exist",
+      "method": "GET",
+      "status": 404,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "path": "/assets/missing.js",
+      "method": "GET",
+      "status": 404,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "path": "/api/v2/reels",
+      "method": "GET",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/telemetry",
+      "method": "GET",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/timeline",
+      "method": "GET",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "path": "/api/v2/rooms/evidence-discussion/messages",
+      "method": "GET",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "path": "/api/v2/rooms/hen-ho-nhung-khong-yeu/messages",
+      "method": "GET",
+      "status": 200,
+      "contentType": "application/json; charset=utf-8"
+    },
+    {
+      "path": "/api/v2/rooms/evidence-discussion/messages",
+      "method": "POST",
+      "status": 401,
+      "contentType": "application/json; charset=utf-8"
+    }
+  ],
+  "pass": true,
+  "finishedAt": "2026-12-11T14:18:37.741Z"
+}

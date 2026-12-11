@@ -1,0 +1,16 @@
+{
+  "library": "@firebase/auth 1.13.11",
+  "source": "node_modules/@firebase/auth/dist/esm/index-CI-XZ6Oy.js",
+  "meaning": "SDK OAuth credential requestUri body constant; not the application API origin or a fetch target. Do not rewrite Firebase auth internals.",
+  "initialScan": "L5.85-production-initial-scan.json",
+  "checkCorrection": "Verify zero localhost application API origins and observe actual browser API destinations; report SDK literal separately instead of claiming the entire SDK bundle has no localhost strings.",
+  "constants": [
+    "const IDP_REQUEST_URI$1 = 'http://localhost';",
+    "const IDP_REQUEST_URI = 'http://localhost';"
+  ],
+  "usages": [
+    "            requestUri: IDP_REQUEST_URI$1,",
+    "            requestUri: IDP_REQUEST_URI,"
+  ],
+  "bundleLiteralOccurrences": 2
+}

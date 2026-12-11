@@ -121,3 +121,14 @@ Process note (not classified as an AI failure): because of the deadline the Home
 - **Root cause:** A fixed `aria-label` overrode the changing visible button text without including that text, breaking label-in-name for voice/input accessibility.
 - **Fix:** Use visible text `Toggle chat rooms`, matching the existing accessible name. Keep `aria-expanded` as the state announcement and leave toggle/room/focus/realtime behavior unchanged.
 - **Verification:** 62/62 related tests across 9 files, lint and build pass. Actual browser breakpoint/375px/320px/keyboard/contrast checks were repeated for the corrected label and passed. A fresh [Lighthouse report](evidence/L5.84-lighthouse-report.json) at `2026-12-11T13:55:00.559Z` has score 100, no runtime error/run warnings and no failed audits; [summary](evidence/L5.84-lighthouse-summary.json), [screenshot](evidence/L5.84-lighthouse-accessibility.png). No full suite, auth workaround or real message send was used for this fix.
+
+## #06: Production SPA fallback failed under a hidden build parent
+
+- **Phase / task:** Homework 3, L5.85 Render production preparation.
+- **Tool:** Codex in the project workspace.
+- **Prompt (opening sentence, verbatim):** "Thực hiện phần chuẩn bị production của L5.85 cho Render."
+- **Failure observed:** The first implementation used `res.sendFile(resolve(distDir, 'index.html'))`. In the actual isolated production checkout under `.hw2-demo.local`, `/` returned 200 but `/community/appeal` returned JSON 500. A temporary fixture without a hidden parent had passed, so it had not covered this path-dependent regression.
+- **Evidence captured BEFORE fixing:** [Actual npm-start/HTTP failure](evidence/L5.85-spa-before-fix.json), [original app source](evidence/L5.85-spa-before-fix.txt), then [focused regression red](evidence/L5.85-spa-red.txt): 1 failed / 7 passed, `expected 500 to be 200`, with the actual `send` NotFoundError stack. This is distinct from the planned initial missing-production-behavior red baseline.
+- **Root cause:** An absolute sendFile path without a trusted root let Express/send's dotfile policy inspect the hidden ancestor and reject the otherwise public `index.html`. The generic error handler safely returned JSON 500, but SPA navigation failed.
+- **Fix:** Send the fixed filename `index.html` with `{ root: resolve(distDir) }`, preserving default dotfile protection for requests. The fixture now includes `.release/dist` under its temporary root; no API/auth/bridge behavior was rewritten.
+- **Verification:** 77 related tests across 8 files pass; lint/build exit 0. [Actual production smoke](evidence/L5.85-production-smoke.json) runs `npm start` in a copy without `.env`, serves root/deep link/assets/discovery/video correctly, preserves JSON API/401/404, and observes real Chrome API requests on the Node origin. MongoDB counts/endorsements stay unchanged. No hosting/deploy, valid authenticated write, full suite or >=20-message claim is made.

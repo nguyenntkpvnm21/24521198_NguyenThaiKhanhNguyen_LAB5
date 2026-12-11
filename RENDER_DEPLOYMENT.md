@@ -47,6 +47,8 @@ Chỉ nhập giá trị vào Render Environment/Secret Files khi thực hiện d
 
 Không đưa `MONGODB_URI`, `PUSHER_SECRET`, nội dung service-account hoặc Firebase ID token vào biến `VITE_*`, repo, ảnh/log. Robots là crawler policy, không thay authorization. Không dùng `seed` trong build/start/pre-deploy command.
 
+Phân biệt scan chuỗi với địa chỉ network: SDK `@firebase/auth` 1.13.11 có các hằng `IDP_REQUEST_URI = 'http://localhost'` dùng làm `requestUri` trong OAuth credential body. Bundle vẫn có hai lần xuất hiện của literal SDK này; không phải origin API ứng dụng hay URL fetch localhost. Không sửa SDK/auth để xóa các hằng đó. Kiểm chứng production phải xác nhận không còn origin API local từ `.env` và quan sát URL API thực trong Network, không tuyên bố toàn bộ SDK không chứa chữ localhost. [Đối chiếu nguồn và lần scan đầu](evidence/L5.85-firebase-localhost-note.json).
+
 ## Khi có URL Render
 
 1. Firebase Authentication → Settings → Authorized domains: thêm **hostname** Render/custom domain, không scheme/path; giữ Google provider đang bật. Đối chiếu [Firebase Google sign-in](https://firebase.google.com/docs/auth/web/google-signin). Nếu đổi custom authDomain, cấu hình auth handler/redirect URI và OAuth domain/origin tương ứng; không đổi mù `authDomain`.
@@ -58,4 +60,17 @@ Không đưa `MONGODB_URI`, `PUSHER_SECRET`, nội dung service-account hoặc F
 
 ## Bằng chứng local
 
-Sẽ ghi red, các kiểm tra liên quan/lint/build và smoke production cùng-origin trước khi chốt phần chuẩn bị. Không chạy full suite hoặc tuyên bố deploy đã đạt ở lượt này.
+Ngày 2026-12-11, Node 24.15.0; **phần chuẩn bị local đạt**, chưa deploy:
+
+| Kiểm tra | Kết quả / bằng chứng |
+| --- | --- |
+| Red trước triển khai | [4 fail / 4 pass](evidence/L5.85-production-red.txt), import/setup thành công; [bundle trước sửa](evidence/L5.85-production-bundle-before.json) có 3 origin API localhost. Commit `16b3dd8` build đạt |
+| Tests liên quan / lint / build | [77/77 trên 8 file; lint/build exit 0](evidence/L5.85-production-green.txt), chỉ warning render-counter cũ; không chạy full suite |
+| Production entry không `.env` | [Smoke thật](evidence/L5.85-production-smoke.json), 21:18:29–21:18:37 UTC+7: copy package/server/shared lib/dist vào thư mục cách ly **không có `.env`**, dùng installed dependencies qua junction, chạy đúng `npm start`. Driver đọc cấu hình local trong bộ nhớ và truyền như hosting process env; entry không load file dotenv. Bind `0.0.0.0:53185`, không giả model/auth/fetch |
+| HTTP thật | Root/deep link/JS/CSS/llms/robots 200; video Range 206; API list/telemetry/timeline/hai lịch sử 200; unknown API/missing asset JSON 404; POST thiếu Bearer JSON 401 |
+| Frontend cùng origin | Chrome 158 trên `http://127.0.0.1:53185`: frontend thật phát GET reels và room history về **cùng origin**, đều 200; không gọi API local port 3001. Scan bundle: 0 origin API localhost, không có giá trị backend `MONGODB_URI`/`PUSHER_SECRET`; hai literal Firebase nội bộ đã ghi riêng |
+| Không reset/ghi dữ liệu | MongoDB primary trước/sau: 3 reels, sample endorsements 1, 1 signature, 12 chat messages; không đổi. Chỉ GET/read counters và POST bị guard từ chối; không gửi token hoặc tin hợp lệ |
+
+Lỗi AI thực tế trong implementation đầu: absolute `sendFile` bị dotfile policy chặn khi build ở thư mục cha ẩn, khiến deep link trả 500 dù `/` trả 200. Đã lưu [HTTP/source trước sửa](evidence/L5.85-spa-before-fix.json), [source](evidence/L5.85-spa-before-fix.txt), [regression red 1 fail / 7 pass](evidence/L5.85-spa-red.txt), rồi sửa sang file `index.html` với trusted `root`; audit #06 ghi rõ. Smoke cuối và các kiểm tra liên quan/lint/build đạt sau sửa. Lần [scan chuỗi đầu](evidence/L5.85-production-initial-scan.json) là diagnostic sai phạm vi do hằng SDK, không phải bằng chứng API còn gọi localhost; [HTTP diagnostic đầu](evidence/L5.85-production-http-initial.json) được giữ, còn log trước sửa đầy đủ và log cuối được tách riêng. Driver copy loại trừ test files để Vitest không thu thập bản sao staging.
+
+Process/tab smoke đã đóng; frontend/backend local trước đó giữ nguyên. Không tạo hosting, deploy, thêm package hoặc chạy full suite. Valid-token POST/login, realtime >=20 tin, proxy/client-IP quota và toàn bộ acceptance **trên URL Render** còn chưa kiểm chứng. Chưa tick L5.85 hoàn tất; cấu hình Render/Firebase/domain chỉ được áp dụng ở lượt deploy sau.

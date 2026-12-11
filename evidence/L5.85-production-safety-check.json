@@ -1,0 +1,13 @@
+{
+  "task": "L5.85 production preparation",
+  "checkedFiles": 237,
+  "secretValueNamesChecked": [
+    "MONGODB_URI",
+    "PUSHER_SECRET"
+  ],
+  "privateKeyMarkerChecked": true,
+  "failures": [],
+  "dependencyEntriesUnchanged": true,
+  "uriReadPreference": "primary (default)",
+  "pass": true
+}

@@ -1,0 +1,20 @@
+{
+  "task": "L5.85 preparation only",
+  "startedAt": "2026-12-11T14:11:11.310Z",
+  "node": "v24.15.0",
+  "checks": [
+    {
+      "name": "no .env exists in launched service working directory",
+      "pass": true,
+      "dependencies": "reuse installed node_modules via junction; no install"
+    }
+  ],
+  "pass": false,
+  "failure": {
+    "stage": "scan compiled client",
+    "type": "AssertionError",
+    "code": "ERR_ASSERTION",
+    "message": "Details suppressed; inspect assertions locally without exposing credentials"
+  },
+  "finishedAt": "2026-12-11T14:11:11.423Z"
+}

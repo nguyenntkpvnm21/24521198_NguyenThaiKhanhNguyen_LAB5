@@ -1,4 +1,5 @@
 import dns from 'node:dns';
+import { fileURLToPath } from 'node:url';
 import { applicationDefault, initializeApp } from 'firebase-admin/app';
 import { getAuth } from 'firebase-admin/auth';
 import mongoose from 'mongoose';
@@ -33,9 +34,11 @@ const app = createApp({
   models: { EvidenceReel, ChatMessage, AppealSignature },
   clientOrigin: process.env.CLIENT_ORIGIN,
   verifyIdToken,
+  distDir: process.env.NODE_ENV === 'production'
+    ? fileURLToPath(new URL('../dist/', import.meta.url)) : undefined,
 });
 
-const port = process.env.PORT || 3001;
-app.listen(port, () => {
-  console.log(`API listening on port ${port}`);
+const port = Number(process.env.PORT || 3001);
+app.listen(port, '0.0.0.0', () => {
+  console.log(`Server listening on 0.0.0.0:${port}`);
 });

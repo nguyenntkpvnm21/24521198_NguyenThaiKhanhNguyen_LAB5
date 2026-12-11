@@ -1,0 +1,61 @@
+
+> lab5@0.0.0 test
+> vitest run server/production.test.js
+
+
+ RUN  v5.1.1 D:/web-lab-5/lab5
+
+npm.cmd : stderr | server/production.test.js > single-service production HTTP boundary > serves the frontend root and
+HTML navigation fallback, including HEAD
+At line:2 char:1
++ npm.cmd test -- server/production.test.js 2>&1 | Tee-Object -FilePath ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (stderr | server... including HEAD:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+
+NotFoundError: Not Found
+    at createHttpError (D:\web-lab-5\lab5\node_modules\send\index.js:861:12)
+    at SendStream.error (D:\web-lab-5\lab5\node_modules\send\index.js:168:31)
+    at SendStream.pipe (D:\web-lab-5\lab5\node_modules\send\index.js:468:14)
+    at sendfile (D:\web-lab-5\lab5\node_modules\express\lib\response.js:1011:8)
+    at ServerResponse.sendFile (D:\web-lab-5\lab5\node_modules\express\lib\response.js:408:3)
+    at D:/web-lab-5/lab5/server/app.js:35:18
+    at Layer.handleRequest (D:\web-lab-5\lab5\node_modules\router\lib\layer.js:169:33)
+    at next (D:\web-lab-5\lab5\node_modules\router\lib\route.js:163:13)
+    at Route.dispatch (D:\web-lab-5\lab5\node_modules\router\lib\route.js:123:3)
+    at handle (D:\web-lab-5\lab5\node_modules\router\index.js:449:11)
+
+ ❯ server/production.test.js (8 tests | 1 failed) 194ms
+   ❯ single-service production HTTP boundary (8)
+     × serves the frontend root and HTML navigation fallback, including HEAD 93ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  server/production.test.js > single-service production HTTP boundary > serves the frontend root and HTML
+navigation fallback, including HEAD
+AssertionError: expected 500 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 500
+
+ ❯ server/production.test.js:55:31
+     53|     for (const path of ['/', '/community/appeal']) {
+     54|       const response = await fetch(`${baseUrl}${path}`, { headers: { A…
+     55|       expect(response.status).toBe(200);
+       |                               ^
+     56|       expect(response.headers.get('content-type')).toContain('text/htm…
+     57|       expect(await response.text()).toBe(html);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  21:17:35
+   Duration  1.35s (import 57%, tests 20%, setup 17%, transform 5%, worker 1%)
+
+
+TEST_EXIT_CODE=1

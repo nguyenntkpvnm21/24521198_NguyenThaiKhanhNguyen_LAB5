@@ -7,14 +7,17 @@ import { createApp } from './app.js';
 
 const html = '<!doctype html><html><body><main>Production shell</main></body></html>';
 let distDir;
+let fixtureRoot;
 let server;
 let baseUrl;
 let failDatabase = false;
 const reels = [{ _id: 'sample-reel', title: 'Sample reel 1' }];
 
 beforeAll(async () => {
-  distDir = await mkdtemp(join(tmpdir(), 'lab5-production-'));
-  await mkdir(join(distDir, 'assets'));
+  fixtureRoot = await mkdtemp(join(tmpdir(), 'lab5-production-'));
+  // Build folders may have a hidden parent (release staging/smoke checkout).
+  distDir = join(fixtureRoot, '.release', 'dist');
+  await mkdir(join(distDir, 'assets'), { recursive: true });
   await mkdir(join(distDir, 'videos'));
   await Promise.all([
     writeFile(join(distDir, 'index.html'), html),
@@ -42,7 +45,7 @@ beforeAll(async () => {
 afterAll(async () => {
   server?.closeAllConnections();
   if (server) await new Promise(resolve => server.close(resolve));
-  await rm(distDir, { recursive: true, force: true });
+  await rm(fixtureRoot, { recursive: true, force: true });
 });
 
 describe('single-service production HTTP boundary', () => {
