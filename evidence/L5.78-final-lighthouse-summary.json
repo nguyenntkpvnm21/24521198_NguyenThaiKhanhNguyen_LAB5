@@ -1,0 +1,16 @@
+{
+  "lighthouseVersion": "13.5.0",
+  "requestedUrl": "http://localhost:5173/",
+  "finalUrl": "http://localhost:5173/",
+  "fetchTime": "2026-12-11T12:33:29.074Z",
+  "gatherMode": "navigation",
+  "formFactor": "mobile",
+  "onlyCategories": [
+    "accessibility"
+  ],
+  "disableStorageReset": true,
+  "score": 1,
+  "runWarnings": [],
+  "failedAudits": [],
+  "source": "Actual Chrome DevTools Lighthouse panel (native devtools_app.html), Navigation/Mobile/Accessibility only; saved actual cached Lighthouse result, not synthesized audit data."
+}

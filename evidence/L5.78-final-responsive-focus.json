@@ -1,0 +1,197 @@
+{
+  "date": "2026-12-11",
+  "url": "http://localhost:5173/",
+  "reelId": "6b0c6bf4e13bdd6437cda036",
+  "method": "Real Chrome CDP device metrics + DOM select change/focus and trusted Enter/Tab keyboard input; unchanged running frontend/backend and real MongoDB. No auth injection, application callback, mock or CSS/DOM layout patch.",
+  "apiResponses": [
+    {
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/telemetry",
+      "httpStatus": 200
+    },
+    {
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/timeline",
+      "httpStatus": 200
+    }
+  ],
+  "viewports": [
+    {
+      "innerWidth": 375,
+      "scrollWidth": 375,
+      "bodyScrollWidth": 375,
+      "panel": {
+        "tag": "SECTION",
+        "label": "",
+        "left": 32,
+        "right": 343.3333435058594,
+        "width": 311.3333435058594,
+        "height": 2099.666748046875,
+        "scrollWidth": 310,
+        "clientWidth": 310
+      },
+      "outside": [],
+      "clippedButtons": [],
+      "textOutside": [],
+      "buttons": [
+        {
+          "tag": "BUTTON",
+          "label": "",
+          "left": 48.66666793823242,
+          "right": 187.0312614440918,
+          "width": 138.36459350585938,
+          "height": 44,
+          "scrollWidth": 137,
+          "clientWidth": 137
+        },
+        {
+          "tag": "BUTTON",
+          "label": "",
+          "left": 48.66666793823242,
+          "right": 207.54166793823242,
+          "width": 158.875,
+          "height": 44,
+          "scrollWidth": 158,
+          "clientWidth": 158
+        },
+        {
+          "tag": "BUTTON",
+          "label": "",
+          "left": 48.66666793823242,
+          "right": 326.6666679382324,
+          "width": 278,
+          "height": 44,
+          "scrollWidth": 277,
+          "clientWidth": 277
+        }
+      ],
+      "telemetryText": "Telemetry and FPS statistics\n\nSIMULATED DATA - coursework only\n\nScalar FPS\n60\nFPS status\nNOMINAL\nVertical recoil\n12.4°\nSync offset\n0 ms\nSample count\n3\nMin FPS\n58\nMax FPS\n60\nMean FPS\n59\nRange FPS\n2\n\nSimulated FPS statistics do not measure frame-interval jitter or authenticate video quality.",
+      "timelineText": "Simulated timeline comparison\n\nSIMULATED DATA - coursework only\n\nRelation\nWITHIN_HANDCAM\nDelta from start\n5000 ms\nBan at (UTC)\n2026-01-01T12:00:05.000Z\nHandcam start (UTC)\n2026-01-01T12:00:00.000Z\nHandcam end (UTC)\n2026-01-01T12:00:10.000Z\n\nFictional event times do not prove anything about real footage or people.",
+      "pass": true
+    },
+    {
+      "innerWidth": 320,
+      "scrollWidth": 320,
+      "bodyScrollWidth": 320,
+      "panel": {
+        "tag": "SECTION",
+        "label": "",
+        "left": 32,
+        "right": 288,
+        "width": 256,
+        "height": 2355.875,
+        "scrollWidth": 255,
+        "clientWidth": 255
+      },
+      "outside": [],
+      "clippedButtons": [],
+      "textOutside": [],
+      "buttons": [
+        {
+          "tag": "BUTTON",
+          "label": "",
+          "left": 48.66666793823242,
+          "right": 187.0312614440918,
+          "width": 138.36459350585938,
+          "height": 44,
+          "scrollWidth": 137,
+          "clientWidth": 137
+        },
+        {
+          "tag": "BUTTON",
+          "label": "",
+          "left": 48.66666793823242,
+          "right": 207.54166793823242,
+          "width": 158.875,
+          "height": 44,
+          "scrollWidth": 158,
+          "clientWidth": 158
+        },
+        {
+          "tag": "BUTTON",
+          "label": "",
+          "left": 48.66666793823242,
+          "right": 271.3333396911621,
+          "width": 222.6666717529297,
+          "height": 44,
+          "scrollWidth": 221,
+          "clientWidth": 221
+        }
+      ],
+      "telemetryText": "Telemetry and FPS statistics\n\nSIMULATED DATA - coursework only\n\nScalar FPS\n60\nFPS status\nNOMINAL\nVertical recoil\n12.4°\nSync offset\n0 ms\nSample count\n3\nMin FPS\n58\nMax FPS\n60\nMean FPS\n59\nRange FPS\n2\n\nSimulated FPS statistics do not measure frame-interval jitter or authenticate video quality.",
+      "timelineText": "Simulated timeline comparison\n\nSIMULATED DATA - coursework only\n\nRelation\nWITHIN_HANDCAM\nDelta from start\n5000 ms\nBan at (UTC)\n2026-01-01T12:00:05.000Z\nHandcam start (UTC)\n2026-01-01T12:00:00.000Z\nHandcam end (UTC)\n2026-01-01T12:00:10.000Z\n\nFictional event times do not prove anything about real footage or people.",
+      "pass": true
+    }
+  ],
+  "browser": "Chrome/158.0.8127.108",
+  "keyboard": {
+    "method": "Focus the reel selector, then send six actual Tab key presses through CDP Input.dispatchKeyEvent; no form submission or consent answer.",
+    "focus": [
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "View telemetry",
+        "focusVisible": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "2.66667px",
+        "left": 48.66666793823242,
+        "right": 187.0312614440918
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "Compare timeline",
+        "focusVisible": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "2.66667px",
+        "left": 48.66666793823242,
+        "right": 207.54166793823242
+      },
+      {
+        "tag": "INPUT",
+        "id": "hw2-title",
+        "text": null,
+        "focusVisible": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "2.66667px",
+        "left": 48.66666793823242,
+        "right": 271.3333396911621
+      },
+      {
+        "tag": "TEXTAREA",
+        "id": "hw2-body",
+        "text": null,
+        "focusVisible": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "2.66667px",
+        "left": 48.66666793823242,
+        "right": 271.3333396911621
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "Request local draft",
+        "focusVisible": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "2.66667px",
+        "left": 48.66666793823242,
+        "right": 271.3333396911621
+      },
+      {
+        "tag": "BUTTON",
+        "id": "",
+        "text": "Sign in with Google",
+        "focusVisible": true,
+        "outlineStyle": "solid",
+        "outlineWidth": "2px",
+        "left": 48,
+        "right": 219.5729217529297
+      }
+    ],
+    "pass": true,
+    "escapeDialog": {
+      "status": "BLOCKED",
+      "reason": "No real consent dialog is reachable while signed out. Google sign-in remains blocked and was not retried. Existing component tests exercise Escape, but do not establish this real-browser check."
+    }
+  },
+  "pass": true,
+  "passScope": "Responsive layout with real API-loaded data and normal-page keyboard Tab focus only. Excludes dialog Escape and authenticated/native draft flows, which remain unverified."
+}

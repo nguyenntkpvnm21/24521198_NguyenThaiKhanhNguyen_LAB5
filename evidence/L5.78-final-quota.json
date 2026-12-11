@@ -1,0 +1,778 @@
+{
+  "date": "2026-12-11",
+  "base": "http://127.0.0.1:3001",
+  "reelId": "6b0c6bf4e13bdd6437cda036",
+  "method": "100 real sequential Node fetch GETs followed by request 101 as a real Chrome top-level GET to the same backend/IP.",
+  "cleanQuota": {
+    "method": "Leave the existing real backend running and make no protected endpoint calls from this verification for 61,000ms. No clock injection, limiter reset, X-Forwarded-For or new app instance.",
+    "quietStart": "2026-12-11T12:20:07.302Z",
+    "requestedQuietMs": 61000,
+    "quietEnd": "2026-12-11T12:21:08.315Z"
+  },
+  "requests": [
+    {
+      "ordinal": 1,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/telemetry",
+      "httpStatus": 200,
+      "elapsedMs": 58
+    },
+    {
+      "ordinal": 2,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/timeline",
+      "httpStatus": 200,
+      "elapsedMs": 112
+    },
+    {
+      "ordinal": 3,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/telemetry",
+      "httpStatus": 200,
+      "elapsedMs": 169
+    },
+    {
+      "ordinal": 4,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/timeline",
+      "httpStatus": 200,
+      "elapsedMs": 237
+    },
+    {
+      "ordinal": 5,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/telemetry",
+      "httpStatus": 200,
+      "elapsedMs": 298
+    },
+    {
+      "ordinal": 6,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/timeline",
+      "httpStatus": 200,
+      "elapsedMs": 352
+    },
+    {
+      "ordinal": 7,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/telemetry",
+      "httpStatus": 200,
+      "elapsedMs": 405
+    },
+    {
+      "ordinal": 8,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/timeline",
+      "httpStatus": 200,
+      "elapsedMs": 463
+    },
+    {
+      "ordinal": 9,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/telemetry",
+      "httpStatus": 200,
+      "elapsedMs": 518
+    },
+    {
+      "ordinal": 10,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/timeline",
+      "httpStatus": 200,
+      "elapsedMs": 574
+    },
+    {
+      "ordinal": 11,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/telemetry",
+      "httpStatus": 200,
+      "elapsedMs": 628
+    },
+    {
+      "ordinal": 12,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/timeline",
+      "httpStatus": 200,
+      "elapsedMs": 681
+    },
+    {
+      "ordinal": 13,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/telemetry",
+      "httpStatus": 200,
+      "elapsedMs": 733
+    },
+    {
+      "ordinal": 14,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/timeline",
+      "httpStatus": 200,
+      "elapsedMs": 790
+    },
+    {
+      "ordinal": 15,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/telemetry",
+      "httpStatus": 200,
+      "elapsedMs": 854
+    },
+    {
+      "ordinal": 16,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/timeline",
+      "httpStatus": 200,
+      "elapsedMs": 908
+    },
+    {
+      "ordinal": 17,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/telemetry",
+      "httpStatus": 200,
+      "elapsedMs": 961
+    },
+    {
+      "ordinal": 18,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/timeline",
+      "httpStatus": 200,
+      "elapsedMs": 1017
+    },
+    {
+      "ordinal": 19,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/telemetry",
+      "httpStatus": 200,
+      "elapsedMs": 1071
+    },
+    {
+      "ordinal": 20,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/timeline",
+      "httpStatus": 200,
+      "elapsedMs": 1124
+    },
+    {
+      "ordinal": 21,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/telemetry",
+      "httpStatus": 200,
+      "elapsedMs": 1178
+    },
+    {
+      "ordinal": 22,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/timeline",
+      "httpStatus": 200,
+      "elapsedMs": 1231
+    },
+    {
+      "ordinal": 23,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/telemetry",
+      "httpStatus": 200,
+      "elapsedMs": 1285
+    },
+    {
+      "ordinal": 24,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/timeline",
+      "httpStatus": 200,
+      "elapsedMs": 1339
+    },
+    {
+      "ordinal": 25,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/telemetry",
+      "httpStatus": 200,
+      "elapsedMs": 1394
+    },
+    {
+      "ordinal": 26,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/timeline",
+      "httpStatus": 200,
+      "elapsedMs": 1449
+    },
+    {
+      "ordinal": 27,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/telemetry",
+      "httpStatus": 200,
+      "elapsedMs": 1505
+    },
+    {
+      "ordinal": 28,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/timeline",
+      "httpStatus": 200,
+      "elapsedMs": 1560
+    },
+    {
+      "ordinal": 29,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/telemetry",
+      "httpStatus": 200,
+      "elapsedMs": 1615
+    },
+    {
+      "ordinal": 30,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/timeline",
+      "httpStatus": 200,
+      "elapsedMs": 1668
+    },
+    {
+      "ordinal": 31,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/telemetry",
+      "httpStatus": 200,
+      "elapsedMs": 1722
+    },
+    {
+      "ordinal": 32,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/timeline",
+      "httpStatus": 200,
+      "elapsedMs": 1775
+    },
+    {
+      "ordinal": 33,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/telemetry",
+      "httpStatus": 200,
+      "elapsedMs": 1832
+    },
+    {
+      "ordinal": 34,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/timeline",
+      "httpStatus": 200,
+      "elapsedMs": 1889
+    },
+    {
+      "ordinal": 35,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/telemetry",
+      "httpStatus": 200,
+      "elapsedMs": 1945
+    },
+    {
+      "ordinal": 36,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/timeline",
+      "httpStatus": 200,
+      "elapsedMs": 1999
+    },
+    {
+      "ordinal": 37,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/telemetry",
+      "httpStatus": 200,
+      "elapsedMs": 2053
+    },
+    {
+      "ordinal": 38,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/timeline",
+      "httpStatus": 200,
+      "elapsedMs": 2108
+    },
+    {
+      "ordinal": 39,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/telemetry",
+      "httpStatus": 200,
+      "elapsedMs": 2161
+    },
+    {
+      "ordinal": 40,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/timeline",
+      "httpStatus": 200,
+      "elapsedMs": 2218
+    },
+    {
+      "ordinal": 41,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/telemetry",
+      "httpStatus": 200,
+      "elapsedMs": 2286
+    },
+    {
+      "ordinal": 42,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/timeline",
+      "httpStatus": 200,
+      "elapsedMs": 2348
+    },
+    {
+      "ordinal": 43,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/telemetry",
+      "httpStatus": 200,
+      "elapsedMs": 2405
+    },
+    {
+      "ordinal": 44,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/timeline",
+      "httpStatus": 200,
+      "elapsedMs": 2471
+    },
+    {
+      "ordinal": 45,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/telemetry",
+      "httpStatus": 200,
+      "elapsedMs": 2529
+    },
+    {
+      "ordinal": 46,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/timeline",
+      "httpStatus": 200,
+      "elapsedMs": 2588
+    },
+    {
+      "ordinal": 47,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/telemetry",
+      "httpStatus": 200,
+      "elapsedMs": 2643
+    },
+    {
+      "ordinal": 48,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/timeline",
+      "httpStatus": 200,
+      "elapsedMs": 2702
+    },
+    {
+      "ordinal": 49,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/telemetry",
+      "httpStatus": 200,
+      "elapsedMs": 2763
+    },
+    {
+      "ordinal": 50,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/timeline",
+      "httpStatus": 200,
+      "elapsedMs": 2816
+    },
+    {
+      "ordinal": 51,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/telemetry",
+      "httpStatus": 200,
+      "elapsedMs": 2873
+    },
+    {
+      "ordinal": 52,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/timeline",
+      "httpStatus": 200,
+      "elapsedMs": 2926
+    },
+    {
+      "ordinal": 53,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/telemetry",
+      "httpStatus": 200,
+      "elapsedMs": 2979
+    },
+    {
+      "ordinal": 54,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/timeline",
+      "httpStatus": 200,
+      "elapsedMs": 3033
+    },
+    {
+      "ordinal": 55,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/telemetry",
+      "httpStatus": 200,
+      "elapsedMs": 3086
+    },
+    {
+      "ordinal": 56,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/timeline",
+      "httpStatus": 200,
+      "elapsedMs": 3141
+    },
+    {
+      "ordinal": 57,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/telemetry",
+      "httpStatus": 200,
+      "elapsedMs": 3193
+    },
+    {
+      "ordinal": 58,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/timeline",
+      "httpStatus": 200,
+      "elapsedMs": 3248
+    },
+    {
+      "ordinal": 59,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/telemetry",
+      "httpStatus": 200,
+      "elapsedMs": 3303
+    },
+    {
+      "ordinal": 60,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/timeline",
+      "httpStatus": 200,
+      "elapsedMs": 3358
+    },
+    {
+      "ordinal": 61,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/telemetry",
+      "httpStatus": 200,
+      "elapsedMs": 3411
+    },
+    {
+      "ordinal": 62,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/timeline",
+      "httpStatus": 200,
+      "elapsedMs": 3464
+    },
+    {
+      "ordinal": 63,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/telemetry",
+      "httpStatus": 200,
+      "elapsedMs": 3518
+    },
+    {
+      "ordinal": 64,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/timeline",
+      "httpStatus": 200,
+      "elapsedMs": 3572
+    },
+    {
+      "ordinal": 65,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/telemetry",
+      "httpStatus": 200,
+      "elapsedMs": 3629
+    },
+    {
+      "ordinal": 66,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/timeline",
+      "httpStatus": 200,
+      "elapsedMs": 3687
+    },
+    {
+      "ordinal": 67,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/telemetry",
+      "httpStatus": 200,
+      "elapsedMs": 3740
+    },
+    {
+      "ordinal": 68,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/timeline",
+      "httpStatus": 200,
+      "elapsedMs": 3793
+    },
+    {
+      "ordinal": 69,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/telemetry",
+      "httpStatus": 200,
+      "elapsedMs": 3847
+    },
+    {
+      "ordinal": 70,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/timeline",
+      "httpStatus": 200,
+      "elapsedMs": 3901
+    },
+    {
+      "ordinal": 71,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/telemetry",
+      "httpStatus": 200,
+      "elapsedMs": 3957
+    },
+    {
+      "ordinal": 72,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/timeline",
+      "httpStatus": 200,
+      "elapsedMs": 4011
+    },
+    {
+      "ordinal": 73,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/telemetry",
+      "httpStatus": 200,
+      "elapsedMs": 4067
+    },
+    {
+      "ordinal": 74,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/timeline",
+      "httpStatus": 200,
+      "elapsedMs": 4120
+    },
+    {
+      "ordinal": 75,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/telemetry",
+      "httpStatus": 200,
+      "elapsedMs": 4172
+    },
+    {
+      "ordinal": 76,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/timeline",
+      "httpStatus": 200,
+      "elapsedMs": 4224
+    },
+    {
+      "ordinal": 77,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/telemetry",
+      "httpStatus": 200,
+      "elapsedMs": 4278
+    },
+    {
+      "ordinal": 78,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/timeline",
+      "httpStatus": 200,
+      "elapsedMs": 4332
+    },
+    {
+      "ordinal": 79,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/telemetry",
+      "httpStatus": 200,
+      "elapsedMs": 4385
+    },
+    {
+      "ordinal": 80,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/timeline",
+      "httpStatus": 200,
+      "elapsedMs": 4440
+    },
+    {
+      "ordinal": 81,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/telemetry",
+      "httpStatus": 200,
+      "elapsedMs": 4493
+    },
+    {
+      "ordinal": 82,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/timeline",
+      "httpStatus": 200,
+      "elapsedMs": 4547
+    },
+    {
+      "ordinal": 83,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/telemetry",
+      "httpStatus": 200,
+      "elapsedMs": 4600
+    },
+    {
+      "ordinal": 84,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/timeline",
+      "httpStatus": 200,
+      "elapsedMs": 4654
+    },
+    {
+      "ordinal": 85,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/telemetry",
+      "httpStatus": 200,
+      "elapsedMs": 4707
+    },
+    {
+      "ordinal": 86,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/timeline",
+      "httpStatus": 200,
+      "elapsedMs": 4760
+    },
+    {
+      "ordinal": 87,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/telemetry",
+      "httpStatus": 200,
+      "elapsedMs": 4820
+    },
+    {
+      "ordinal": 88,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/timeline",
+      "httpStatus": 200,
+      "elapsedMs": 4875
+    },
+    {
+      "ordinal": 89,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/telemetry",
+      "httpStatus": 200,
+      "elapsedMs": 4928
+    },
+    {
+      "ordinal": 90,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/timeline",
+      "httpStatus": 200,
+      "elapsedMs": 4986
+    },
+    {
+      "ordinal": 91,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/telemetry",
+      "httpStatus": 200,
+      "elapsedMs": 5039
+    },
+    {
+      "ordinal": 92,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/timeline",
+      "httpStatus": 200,
+      "elapsedMs": 5092
+    },
+    {
+      "ordinal": 93,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/telemetry",
+      "httpStatus": 200,
+      "elapsedMs": 5145
+    },
+    {
+      "ordinal": 94,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/timeline",
+      "httpStatus": 200,
+      "elapsedMs": 5197
+    },
+    {
+      "ordinal": 95,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/telemetry",
+      "httpStatus": 200,
+      "elapsedMs": 5250
+    },
+    {
+      "ordinal": 96,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/timeline",
+      "httpStatus": 200,
+      "elapsedMs": 5303
+    },
+    {
+      "ordinal": 97,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/telemetry",
+      "httpStatus": 200,
+      "elapsedMs": 5355
+    },
+    {
+      "ordinal": 98,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/timeline",
+      "httpStatus": 200,
+      "elapsedMs": 5408
+    },
+    {
+      "ordinal": 99,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/telemetry",
+      "httpStatus": 200,
+      "elapsedMs": 5462
+    },
+    {
+      "ordinal": 100,
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/timeline",
+      "httpStatus": 200,
+      "elapsedMs": 5516
+    }
+  ],
+  "telemetry": {
+    "status": "ok",
+    "data": {
+      "reelId": "6b0c6bf4e13bdd6437cda036",
+      "simulated": true,
+      "simulationLabel": "SIMULATED DATA - coursework only",
+      "fps": 60,
+      "verticalRecoilDeg": 12.4,
+      "syncOffsetMs": 0,
+      "sampleCount": 3,
+      "stability": {
+        "available": true,
+        "minFps": 58,
+        "maxFps": 60,
+        "meanFps": 59,
+        "rangeFps": 2
+      },
+      "fpsStatus": "NOMINAL"
+    }
+  },
+  "timeline": {
+    "status": "ok",
+    "data": {
+      "reelId": "6b0c6bf4e13bdd6437cda036",
+      "simulated": true,
+      "simulationLabel": "SIMULATED DATA - coursework only",
+      "banAt": "2026-01-01T12:00:05.000Z",
+      "handcamStartAt": "2026-01-01T12:00:00.000Z",
+      "handcamEndAt": "2026-01-01T12:00:10.000Z",
+      "deltaFromStartMs": 5000,
+      "relation": "WITHIN_HANDCAM"
+    }
+  },
+  "request101": {
+    "ordinal": 101,
+    "method": "GET",
+    "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/telemetry",
+    "httpStatus": 429,
+    "headers": {
+      "Access-Control-Allow-Origin": "http://localhost:5173",
+      "Access-Control-Expose-Headers": "Retry-After",
+      "Content-Type": "application/json; charset=utf-8",
+      "Retry-After": "55"
+    },
+    "body": {
+      "status": "error",
+      "error": {
+        "code": "RATE_LIMITED",
+        "message": "Too many read requests",
+        "retryAfterMs": 54474
+      }
+    }
+  },
+  "batchDurationMs": 6037,
+  "summary": {
+    "admitted": 100,
+    "telemetry": 50,
+    "timeline": 50,
+    "rejectedOrdinal": 101,
+    "status": 429,
+    "retryAfterMs": 54474,
+    "retryAfterSeconds": 55,
+    "pass": true
+  }
+}

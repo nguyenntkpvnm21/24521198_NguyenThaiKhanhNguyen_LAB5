@@ -1,0 +1,14 @@
+
+> lab5@0.0.0 build
+> vite build
+
+vite v8.4.0 building client environment for production...
+transforming...
+✓ 76 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.64 kB │ gzip:   0.40 kB
+dist/assets/index--He5e0_f.css    9.94 kB │ gzip:   2.18 kB
+dist/assets/index-DfpCqnDY.js   414.70 kB │ gzip: 127.76 kB
+
+✓ built in 278ms

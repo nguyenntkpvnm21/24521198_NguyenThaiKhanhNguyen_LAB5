@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-11",
+  "url": "http://localhost:5173/",
+  "reelId": "6b0c6bf4e13bdd6437cda036",
+  "method": "Real Chrome CDP device metrics + DOM select change and trusted mouse/Tab keyboard input; unchanged running frontend/backend and real MongoDB. No auth injection, application callback, mock or CSS/DOM layout patch.",
+  "apiResponses": [],
+  "viewports": [],
+  "browser": "Chrome/158.0.8127.108",
+  "failure": "CDP timed out: Input.dispatchMouseEvent"
+}
