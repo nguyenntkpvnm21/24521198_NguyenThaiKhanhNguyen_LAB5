@@ -1,0 +1,462 @@
+L5.51 model-only red-test evidence; implementation baseline: 47f9bcb
+Command: npm.cmd test -- server/models/EvidenceReel.test.js
+Only document construction/validation; no MongoDB connection or database writes.
+
+> lab5@0.0.0 test
+> vitest run server/models/EvidenceReel.test.js
+
+
+ RUN  v5.1.1 D:/web-lab-5/lab5
+
+ ❯ server/models/EvidenceReel.test.js (65 tests | 57 failed) 42ms
+   ❯ EvidenceReel fpsSamples (34)
+     × retains the supplied samples and their exact shape without changing scalar fps 5ms
+     × accepts an explicit empty series without manufacturing samples 1ms
+     × accepts a single sample at timestamp zero with zero fps 1ms
+     × accepts equal FPS values at distinct timestamps 1ms
+     × rejects timestampMs containing NaN 0ms
+     × rejects timestampMs containing positive infinity 0ms
+     × rejects timestampMs containing negative infinity 0ms
+     × rejects timestampMs containing a negative number 0ms
+     × rejects timestampMs containing a numeric string 0ms
+     × rejects timestampMs containing null 0ms
+     × rejects timestampMs containing a missing value 0ms
+     × rejects timestampMs containing a boolean 0ms
+     × rejects fps containing NaN 0ms
+     × rejects fps containing positive infinity 0ms
+     × rejects fps containing negative infinity 0ms
+     × rejects fps containing a negative number 0ms
+     × rejects fps containing a numeric string 0ms
+     × rejects fps containing null 0ms
+     × rejects fps containing a missing value 0ms
+     × rejects fps containing a boolean 0ms
+     × rejects null as the sample container 0ms
+     × rejects an object as the sample container 0ms
+     × rejects a string as the sample container 0ms
+     × rejects a number as the sample container 0ms
+     × rejects null as an element instead of dropping it 0ms
+     × rejects undefined as an element instead of dropping it 0ms
+     × rejects a number as an element instead of dropping it 1ms
+     × rejects a string as an element instead of dropping it 0ms
+     × rejects an array as an element instead of dropping it 0ms
+     × rejects an empty object as an element instead of dropping it 0ms
+     × rejects a sparse series rather than silently skipping the hole 0ms
+     × rejects repeated timestamp 0 even when FPS values differ 0ms
+     × rejects repeated timestamp 0.5 even when FPS values differ 0ms
+     × validates duplicates introduced after document creation 1ms
+   ❯ EvidenceReel simulatedTimeline (23)
+     × defaults to null on a legacy reel 0ms
+     × accepts explicit null 0ms
+     × retains all three valid timestamps as dates without extra fields 1ms
+     × rejects banAt containing a missing value 0ms
+     × rejects banAt containing null 0ms
+     × rejects banAt containing an invalid string 0ms
+     × rejects banAt containing an invalid Date 0ms
+     × rejects banAt containing infinity 0ms
+     × rejects handcamStartAt containing a missing value 0ms
+     × rejects handcamStartAt containing null 0ms
+     × rejects handcamStartAt containing an invalid string 0ms
+     × rejects handcamStartAt containing an invalid Date 0ms
+     × rejects handcamStartAt containing infinity 0ms
+     × rejects handcamEndAt containing a missing value 1ms
+     × rejects handcamEndAt containing null 0ms
+     × rejects handcamEndAt containing an invalid string 0ms
+     × rejects handcamEndAt containing an invalid Date 0ms
+     × rejects handcamEndAt containing infinity 0ms
+     × rejects an empty timeline with all required dates missing 0ms
+     × rejects handcamStartAt after handcamEndAt 0ms
+     × accepts equal handcam start and end timestamps 1ms
+     × does not require simulated banAt 2026-01-01T11:59:00.000Z to fall inside the handcam interval 0ms
+     × does not require simulated banAt 2026-01-01T12:01:00.000Z to fall inside the handcam interval 0ms
+System.Management.Automation.RemoteException
+⎯⎯⎯⎯⎯⎯ Failed Tests 57 ⎯⎯⎯⎯⎯⎯⎯
+System.Management.Automation.RemoteException
+ FAIL  server/models/EvidenceReel.test.js > EvidenceReel fpsSamples > retains the supplied samples and their exact shape without changing scalar fps
+AssertionError: expected undefined to deeply equal [ Array(3) ]
+System.Management.Automation.RemoteException
+- Expected:
+[
+  {
+    "fps": 60,
+    "timestampMs": 1000,
+  },
+  {
+    "fps": 54,
+    "timestampMs": 0,
+  },
+  {
+    "fps": 57,
+    "timestampMs": 500.5,
+  },
+]
+System.Management.Automation.RemoteException
++ Received:
+undefined
+System.Management.Automation.RemoteException
+ ❯ server/models/EvidenceReel.test.js:93:40
+     91|     const reel = makeReel({ fps: 59.8, fpsSamples: samples });
+     92|     await expect(reel.validate()).resolves.toBeUndefined();
+     93|     expect(reel.toObject().fpsSamples).toEqual(before);
+       |                                        ^
+     94|     expect(reel.fps).toBe(59.8);
+     95|     expect(samples).toEqual(before);
+System.Management.Automation.RemoteException
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/19]⎯
+System.Management.Automation.RemoteException
+ FAIL  server/models/EvidenceReel.test.js > EvidenceReel fpsSamples > accepts an explicit empty series without manufacturing samples
+AssertionError: expected undefined to deeply equal []
+System.Management.Automation.RemoteException
+- Expected:
+[]
+System.Management.Automation.RemoteException
++ Received:
+undefined
+System.Management.Automation.RemoteException
+ ❯ server/models/EvidenceReel.test.js:101:40
+     99|     const reel = makeReel({ fpsSamples: [] });
+    100|     expect(reel.validateSync()).toBeUndefined();
+    101|     expect(reel.toObject().fpsSamples).toEqual([]);
+       |                                        ^
+    102|   });
+    103|
+System.Management.Automation.RemoteException
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/19]⎯
+System.Management.Automation.RemoteException
+ FAIL  server/models/EvidenceReel.test.js > EvidenceReel fpsSamples > accepts a single sample at timestamp zero with zero fps
+AssertionError: expected undefined to deeply equal [ { timestampMs: +0, fps: +0 } ]
+System.Management.Automation.RemoteException
+- Expected:
+[
+  {
+    "fps": 0,
+    "timestampMs": 0,
+  },
+]
+System.Management.Automation.RemoteException
++ Received:
+undefined
+System.Management.Automation.RemoteException
+ ❯ server/models/EvidenceReel.test.js:108:40
+    106|     const reel = makeReel({ fpsSamples: samples });
+    107|     expect(reel.validateSync()).toBeUndefined();
+    108|     expect(reel.toObject().fpsSamples).toEqual(samples);
+       |                                        ^
+    109|   });
+    110|
+System.Management.Automation.RemoteException
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/19]⎯
+System.Management.Automation.RemoteException
+ FAIL  server/models/EvidenceReel.test.js > EvidenceReel fpsSamples > accepts equal FPS values at distinct timestamps
+AssertionError: expected undefined to deeply equal [ { timestampMs: +0, fps: 60 }, …(1) ]
+System.Management.Automation.RemoteException
+- Expected:
+[
+  {
+    "fps": 60,
+    "timestampMs": 0,
+  },
+  {
+    "fps": 60,
+    "timestampMs": 10.5,
+  },
+]
+System.Management.Automation.RemoteException
++ Received:
+undefined
+System.Management.Automation.RemoteException
+ ❯ server/models/EvidenceReel.test.js:118:40
+    116|     const reel = makeReel({ fpsSamples: samples });
+    117|     expect(reel.validateSync()).toBeUndefined();
+    118|     expect(reel.toObject().fpsSamples).toEqual(samples);
+       |                                        ^
+    119|   });
+    120|
+System.Management.Automation.RemoteException
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/19]⎯
+System.Management.Automation.RemoteException
+ FAIL  server/models/EvidenceReel.test.js > EvidenceReel fpsSamples > rejects timestampMs containing NaN
+ FAIL  server/models/EvidenceReel.test.js > EvidenceReel fpsSamples > rejects timestampMs containing positive infinity
+ FAIL  server/models/EvidenceReel.test.js > EvidenceReel fpsSamples > rejects timestampMs containing negative infinity
+ FAIL  server/models/EvidenceReel.test.js > EvidenceReel fpsSamples > rejects timestampMs containing a negative number
+ FAIL  server/models/EvidenceReel.test.js > EvidenceReel fpsSamples > rejects timestampMs containing a numeric string
+ FAIL  server/models/EvidenceReel.test.js > EvidenceReel fpsSamples > rejects timestampMs containing null
+ FAIL  server/models/EvidenceReel.test.js > EvidenceReel fpsSamples > rejects timestampMs containing a missing value
+ FAIL  server/models/EvidenceReel.test.js > EvidenceReel fpsSamples > rejects timestampMs containing a boolean
+ FAIL  server/models/EvidenceReel.test.js > EvidenceReel fpsSamples > rejects fps containing NaN
+ FAIL  server/models/EvidenceReel.test.js > EvidenceReel fpsSamples > rejects fps containing positive infinity
+ FAIL  server/models/EvidenceReel.test.js > EvidenceReel fpsSamples > rejects fps containing negative infinity
+ FAIL  server/models/EvidenceReel.test.js > EvidenceReel fpsSamples > rejects fps containing a negative number
+ FAIL  server/models/EvidenceReel.test.js > EvidenceReel fpsSamples > rejects fps containing a numeric string
+ FAIL  server/models/EvidenceReel.test.js > EvidenceReel fpsSamples > rejects fps containing null
+ FAIL  server/models/EvidenceReel.test.js > EvidenceReel fpsSamples > rejects fps containing a missing value
+ FAIL  server/models/EvidenceReel.test.js > EvidenceReel fpsSamples > rejects fps containing a boolean
+AssertionError: expected undefined to be defined
+ ❯ expectInvalid server/models/EvidenceReel.test.js:16:17
+     14| function expectInvalid(reel, path) {
+     15|   const error = reel.validateSync();
+     16|   expect(error).toBeDefined();
+       |                 ^
+     17|   expect(error.name).toBe('ValidationError');
+     18|   expect(
+ ❯ server/models/EvidenceReel.test.js:132:7
+System.Management.Automation.RemoteException
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/19]⎯
+System.Management.Automation.RemoteException
+ FAIL  server/models/EvidenceReel.test.js > EvidenceReel fpsSamples > rejects null as the sample container
+ FAIL  server/models/EvidenceReel.test.js > EvidenceReel fpsSamples > rejects an object as the sample container
+ FAIL  server/models/EvidenceReel.test.js > EvidenceReel fpsSamples > rejects a string as the sample container
+ FAIL  server/models/EvidenceReel.test.js > EvidenceReel fpsSamples > rejects a number as the sample container
+AssertionError: expected undefined to be defined
+ ❯ expectInvalid server/models/EvidenceReel.test.js:16:17
+     14| function expectInvalid(reel, path) {
+     15|   const error = reel.validateSync();
+     16|   expect(error).toBeDefined();
+       |                 ^
+     17|   expect(error.name).toBe('ValidationError');
+     18|   expect(
+ ❯ server/models/EvidenceReel.test.js:145:5
+System.Management.Automation.RemoteException
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/19]⎯
+System.Management.Automation.RemoteException
+ FAIL  server/models/EvidenceReel.test.js > EvidenceReel fpsSamples > rejects null as an element instead of dropping it
+ FAIL  server/models/EvidenceReel.test.js > EvidenceReel fpsSamples > rejects undefined as an element instead of dropping it
+ FAIL  server/models/EvidenceReel.test.js > EvidenceReel fpsSamples > rejects a number as an element instead of dropping it
+ FAIL  server/models/EvidenceReel.test.js > EvidenceReel fpsSamples > rejects a string as an element instead of dropping it
+ FAIL  server/models/EvidenceReel.test.js > EvidenceReel fpsSamples > rejects an array as an element instead of dropping it
+ FAIL  server/models/EvidenceReel.test.js > EvidenceReel fpsSamples > rejects an empty object as an element instead of dropping it
+AssertionError: expected undefined to be defined
+ ❯ expectInvalid server/models/EvidenceReel.test.js:16:17
+     14| function expectInvalid(reel, path) {
+     15|   const error = reel.validateSync();
+     16|   expect(error).toBeDefined();
+       |                 ^
+     17|   expect(error.name).toBe('ValidationError');
+     18|   expect(
+ ❯ server/models/EvidenceReel.test.js:156:5
+System.Management.Automation.RemoteException
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/19]⎯
+System.Management.Automation.RemoteException
+ FAIL  server/models/EvidenceReel.test.js > EvidenceReel fpsSamples > rejects a sparse series rather than silently skipping the hole
+AssertionError: expected undefined to be defined
+ ❯ expectInvalid server/models/EvidenceReel.test.js:16:17
+     14| function expectInvalid(reel, path) {
+     15|   const error = reel.validateSync();
+     16|   expect(error).toBeDefined();
+       |                 ^
+     17|   expect(error.name).toBe('ValidationError');
+     18|   expect(
+ ❯ server/models/EvidenceReel.test.js:172:5
+System.Management.Automation.RemoteException
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/19]⎯
+System.Management.Automation.RemoteException
+ FAIL  server/models/EvidenceReel.test.js > EvidenceReel fpsSamples > rejects repeated timestamp 0 even when FPS values differ
+ FAIL  server/models/EvidenceReel.test.js > EvidenceReel fpsSamples > rejects repeated timestamp 0.5 even when FPS values differ
+AssertionError: expected undefined to be defined
+ ❯ expectInvalid server/models/EvidenceReel.test.js:16:17
+     14| function expectInvalid(reel, path) {
+     15|   const error = reel.validateSync();
+     16|   expect(error).toBeDefined();
+       |                 ^
+     17|   expect(error.name).toBe('ValidationError');
+     18|   expect(
+ ❯ server/models/EvidenceReel.test.js:176:5
+System.Management.Automation.RemoteException
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/19]⎯
+System.Management.Automation.RemoteException
+ FAIL  server/models/EvidenceReel.test.js > EvidenceReel fpsSamples > validates duplicates introduced after document creation
+AssertionError: Target cannot be null or undefined.
+ ❯ server/models/EvidenceReel.test.js:194:29
+    192|       ],
+    193|     });
+    194|     expect(reel.fpsSamples).toHaveLength(2);
+       |                             ^
+    195|     reel.fpsSamples[1].timestampMs = 0;
+    196|     expectInvalid(reel, 'fpsSamples');
+System.Management.Automation.RemoteException
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/19]⎯
+System.Management.Automation.RemoteException
+ FAIL  server/models/EvidenceReel.test.js > EvidenceReel simulatedTimeline > defaults to null on a legacy reel
+AssertionError: expected undefined to be null
+System.Management.Automation.RemoteException
+- Expected:
+null
+System.Management.Automation.RemoteException
++ Received:
+undefined
+System.Management.Automation.RemoteException
+ ❯ server/models/EvidenceReel.test.js:204:36
+    202|     const reel = makeReel();
+    203|     expect(reel.validateSync()).toBeUndefined();
+    204|     expect(reel.simulatedTimeline).toBeNull();
+       |                                    ^
+    205|   });
+    206|
+System.Management.Automation.RemoteException
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/19]⎯
+System.Management.Automation.RemoteException
+ FAIL  server/models/EvidenceReel.test.js > EvidenceReel simulatedTimeline > accepts explicit null
+AssertionError: expected undefined to be null
+System.Management.Automation.RemoteException
+
+ Test Files  1 failed (1)
+      Tests  57 failed | 8 passed (65)
+   Start at  11:42:26
+   Duration  20.18s (import 73%, setup 25%, transform 1%)
+
+- Expected:
+null
+System.Management.Automation.RemoteException
++ Received:
+undefined
+System.Management.Automation.RemoteException
+ ❯ server/models/EvidenceReel.test.js:210:36
+    208|     const reel = makeReel({ simulatedTimeline: null });
+    209|     expect(reel.validateSync()).toBeUndefined();
+    210|     expect(reel.simulatedTimeline).toBeNull();
+       |                                    ^
+    211|   });
+    212|
+System.Management.Automation.RemoteException
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/19]⎯
+System.Management.Automation.RemoteException
+ FAIL  server/models/EvidenceReel.test.js > EvidenceReel simulatedTimeline > retains all three valid timestamps as dates without extra fields
+AssertionError: expected undefined to deeply equal { …(3) }
+System.Management.Automation.RemoteException
+- Expected:
+{
+  "banAt": 2026-01-01T12:00:05.000Z,
+  "handcamEndAt": 2026-01-01T12:00:10.000Z,
+  "handcamStartAt": 2026-01-01T12:00:00.000Z,
+}
+System.Management.Automation.RemoteException
++ Received:
+undefined
+System.Management.Automation.RemoteException
+ ❯ server/models/EvidenceReel.test.js:216:47
+    214|     const reel = makeReel({ simulatedTimeline: timeline });
+    215|     await expect(reel.validate()).resolves.toBeUndefined();
+    216|     expect(reel.toObject().simulatedTimeline).toEqual({
+       |                                               ^
+    217|       banAt: new Date(timeline.banAt),
+    218|       handcamStartAt: new Date(timeline.handcamStartAt),
+System.Management.Automation.RemoteException
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/19]⎯
+System.Management.Automation.RemoteException
+ FAIL  server/models/EvidenceReel.test.js > EvidenceReel simulatedTimeline > rejects banAt containing a missing value
+ FAIL  server/models/EvidenceReel.test.js > EvidenceReel simulatedTimeline > rejects banAt containing null
+ FAIL  server/models/EvidenceReel.test.js > EvidenceReel simulatedTimeline > rejects banAt containing an invalid string
+ FAIL  server/models/EvidenceReel.test.js > EvidenceReel simulatedTimeline > rejects banAt containing an invalid Date
+ FAIL  server/models/EvidenceReel.test.js > EvidenceReel simulatedTimeline > rejects banAt containing infinity
+ FAIL  server/models/EvidenceReel.test.js > EvidenceReel simulatedTimeline > rejects handcamStartAt containing a missing value
+ FAIL  server/models/EvidenceReel.test.js > EvidenceReel simulatedTimeline > rejects handcamStartAt containing null
+ FAIL  server/models/EvidenceReel.test.js > EvidenceReel simulatedTimeline > rejects handcamStartAt containing an invalid string
+ FAIL  server/models/EvidenceReel.test.js > EvidenceReel simulatedTimeline > rejects handcamStartAt containing an invalid Date
+ FAIL  server/models/EvidenceReel.test.js > EvidenceReel simulatedTimeline > rejects handcamStartAt containing infinity
+ FAIL  server/models/EvidenceReel.test.js > EvidenceReel simulatedTimeline > rejects handcamEndAt containing a missing value
+ FAIL  server/models/EvidenceReel.test.js > EvidenceReel simulatedTimeline > rejects handcamEndAt containing null
+ FAIL  server/models/EvidenceReel.test.js > EvidenceReel simulatedTimeline > rejects handcamEndAt containing an invalid string
+ FAIL  server/models/EvidenceReel.test.js > EvidenceReel simulatedTimeline > rejects handcamEndAt containing an invalid Date
+ FAIL  server/models/EvidenceReel.test.js > EvidenceReel simulatedTimeline > rejects handcamEndAt containing infinity
+AssertionError: expected undefined to be defined
+ ❯ expectInvalid server/models/EvidenceReel.test.js:16:17
+     14| function expectInvalid(reel, path) {
+     15|   const error = reel.validateSync();
+     16|   expect(error).toBeDefined();
+       |                 ^
+     17|   expect(error.name).toBe('ValidationError');
+     18|   expect(
+ ❯ server/models/EvidenceReel.test.js:231:7
+System.Management.Automation.RemoteException
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/19]⎯
+System.Management.Automation.RemoteException
+ FAIL  server/models/EvidenceReel.test.js > EvidenceReel simulatedTimeline > rejects an empty timeline with all required dates missing
+AssertionError: expected undefined to be defined
+ ❯ expectInvalid server/models/EvidenceReel.test.js:16:17
+     14| function expectInvalid(reel, path) {
+     15|   const error = reel.validateSync();
+     16|   expect(error).toBeDefined();
+       |                 ^
+     17|   expect(error.name).toBe('ValidationError');
+     18|   expect(
+ ❯ server/models/EvidenceReel.test.js:239:19
+System.Management.Automation.RemoteException
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/19]⎯
+System.Management.Automation.RemoteException
+ FAIL  server/models/EvidenceReel.test.js > EvidenceReel simulatedTimeline > rejects handcamStartAt after handcamEndAt
+AssertionError: expected undefined to be defined
+ ❯ expectInvalid server/models/EvidenceReel.test.js:16:17
+     14| function expectInvalid(reel, path) {
+     15|   const error = reel.validateSync();
+     16|   expect(error).toBeDefined();
+       |                 ^
+     17|   expect(error.name).toBe('ValidationError');
+     18|   expect(
+ ❯ server/models/EvidenceReel.test.js:250:5
+System.Management.Automation.RemoteException
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/19]⎯
+System.Management.Automation.RemoteException
+ FAIL  server/models/EvidenceReel.test.js > EvidenceReel simulatedTimeline > accepts equal handcam start and end timestamps
+AssertionError: expected undefined to match object { …(2) }
+System.Management.Automation.RemoteException
+- Expected:
+{
+  "handcamEndAt": 2026-01-01T12:00:00.000Z,
+  "handcamStartAt": 2026-01-01T12:00:00.000Z,
+}
+System.Management.Automation.RemoteException
++ Received:
+undefined
+System.Management.Automation.RemoteException
+ ❯ server/models/EvidenceReel.test.js:267:47
+    265|     });
+    266|     expect(reel.validateSync()).toBeUndefined();
+    267|     expect(reel.toObject().simulatedTimeline).toMatchObject({
+       |                                               ^
+    268|       handcamStartAt: new Date(timeline.handcamStartAt),
+    269|       handcamEndAt: new Date(timeline.handcamStartAt),
+System.Management.Automation.RemoteException
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/19]⎯
+System.Management.Automation.RemoteException
+ FAIL  server/models/EvidenceReel.test.js > EvidenceReel simulatedTimeline > does not require simulated banAt 2026-01-01T11:59:00.000Z to fall inside the handcam interval
+AssertionError: expected undefined to match object { banAt: 2026-01-01T11:59:00.000Z }
+System.Management.Automation.RemoteException
+- Expected:
+{
+  "banAt": 2026-01-01T11:59:00.000Z,
+}
+System.Management.Automation.RemoteException
++ Received:
+undefined
+System.Management.Automation.RemoteException
+ ❯ server/models/EvidenceReel.test.js:278:49
+    276|       const reel = makeReel({ simulatedTimeline: { ...timeline, banAt …
+    277|       expect(reel.validateSync()).toBeUndefined();
+    278|       expect(reel.toObject().simulatedTimeline).toMatchObject({ banAt:…
+       |                                                 ^
+    279|     },
+    280|   );
+System.Management.Automation.RemoteException
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/19]⎯
+System.Management.Automation.RemoteException
+ FAIL  server/models/EvidenceReel.test.js > EvidenceReel simulatedTimeline > does not require simulated banAt 2026-01-01T12:01:00.000Z to fall inside the handcam interval
+AssertionError: expected undefined to match object { banAt: 2026-01-01T12:01:00.000Z }
+System.Management.Automation.RemoteException
+- Expected:
+{
+  "banAt": 2026-01-01T12:01:00.000Z,
+}
+System.Management.Automation.RemoteException
++ Received:
+undefined
+System.Management.Automation.RemoteException
+ ❯ server/models/EvidenceReel.test.js:278:49
+    276|       const reel = makeReel({ simulatedTimeline: { ...timeline, banAt …
+    277|       expect(reel.validateSync()).toBeUndefined();
+    278|       expect(reel.toObject().simulatedTimeline).toMatchObject({ banAt:…
+       |                                                 ^
+    279|     },
+    280|   );
+System.Management.Automation.RemoteException
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/19]⎯
+System.Management.Automation.RemoteException
+Exit code: 1
