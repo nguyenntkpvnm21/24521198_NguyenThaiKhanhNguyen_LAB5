@@ -1,0 +1,1298 @@
+Command: npm.cmd test -- src/components/ChatRoom.rooms.test.jsx src/components/ChatRoom.test.jsx src/context/appReducer.chat.test.js src/context/appReducer.test.js src/hooks/useRealtimeRoom.test.jsx src/hooks/useAgentTools.test.jsx src/agent/sendSupportMessage.test.js src/components/ConsentDialog.test.jsx src/components/AppShell.draft.test.jsx src/hooks/useAgentTools.read.test.jsx
+
+
+> lab5@0.0.0 test
+> vitest run src/components/ChatRoom.rooms.test.jsx src/components/ChatRoom.test.jsx src/context/appReducer.chat.test.js src/context/appReducer.test.js src/hooks/useRealtimeRoom.test.jsx src/hooks/useAgentTools.test.jsx src/agent/sendSupportMessage.test.js src/components/ConsentDialog.test.jsx src/components/AppShell.draft.test.jsx src/hooks/useAgentTools.read.test.jsx
+
+
+ RUN  v5.1.1 D:/web-lab-5/lab5
+
+ ❯ src/context/appReducer.chat.test.js (6 tests | 2 failed) 70ms
+   ❯ chat state (6)
+     × SET_ROOM changes the room and clears the messages 28ms
+     × rejects unscoped/foreign data and old A actions after a round trip; selecting the same room is a no-op 17ms
+ ❯ src/context/appReducer.test.js (10 tests | 1 failed) 68ms
+   ❯ initialState (1)
+     × matches the state contract 46ms
+ ❯ src/agent/sendSupportMessage.test.js (8 tests | 2 failed) 80ms
+   ❯ sendSupportMessage tool (8)
+     × asks for consent with the trimmed text, then posts with the token 31ms
+     × cancels rather than retargeting if the room changes during approval (HW3 replaces the HW2 behavior) 7ms
+ ❯ src/hooks/useRealtimeRoom.test.jsx (7 tests | 2 failed) 142ms
+   ❯ useRealtimeRoom (7)
+     × dispatches ADD_MESSAGE for each chat-message event 27ms
+     × drops stale callbacks after switch/unmount and rejects a foreign room payload on the current channel 6ms
+ ❯ src/components/ConsentDialog.test.jsx (8 tests | 1 failed) 353ms
+   ❯ ConsentDialog (8)
+     × shows the exact support destination ID/name and simulation label 28ms
+ ❯ src/hooks/useAgentTools.test.jsx (10 tests | 3 failed) 337ms
+   ❯ useAgentTools (10)
+     × previews the frozen destination and closes approval on room change, without token/network or re-registration 33ms
+     × does not revive approval across a batched A -> B -> A transition 21ms
+     × cancels a confirmed support message waiting for token when the room changes 28ms
+ ❯ src/components/ChatRoom.rooms.test.jsx (6 tests | 6 failed) 668ms
+   ❯ two-room chat boundary (6)
+     × uses the two contracted IDs/names, labels simulation and immediately removes A history on B selection 165ms
+     × aborts old history and ignores old/mismatched events while merging B history/live without duplicates 219ms
+     × does not revive the first A history after A -> B -> A or display an old B error 66ms
+     × does not merge mismatched history into B 25ms
+     × cancels a send waiting for A token, then posts B text only to B 60ms
+     × aborts an in-flight A post and ignores its late completion without clearing B draft 126ms
+ ❯ src/components/ChatRoom.test.jsx (7 tests | 1 failed) 1606ms
+   ❯ ChatRoom (7)
+     × posts the draft with the ID token and clears the input 1058ms
+
+ Test Files  8 failed | 2 passed (10)
+      Tests  18 failed | 72 passed (90)
+   Start at  20:08:40
+   Duration  6.28s (environment 65%, setup 13%, tests 10%, transform 9%, import 3%)
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 18 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/agent/sendSupportMessage.test.js > sendSupportMessage tool > asks for consent with the trimmed text, then posts with the token
+AssertionError: expected "vi.fn()" to be called with arguments: [ 'Please review clip 3', { …(2) } ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+    "Please review clip 3",
+-   {
+-     "roomId": "evidence-discussion",
+-     "roomName": "Community Appeal Hub",
+-   },
+  ]
+
+
+Number of calls: 1
+
+ ❯ src/agent/sendSupportMessage.test.js:25:28
+     23|     const { tool, postMessage, requestConsent } = setup();
+     24|     const result = await tool.execute({ text: '  Please review clip 3 …
+     25|     expect(requestConsent).toHaveBeenCalledWith('Please review clip 3'…
+       |                            ^
+     26|       roomId: 'evidence-discussion', roomName: 'Community Appeal Hub',
+     27|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/18]⎯
+
+ FAIL  src/agent/sendSupportMessage.test.js > sendSupportMessage tool > cancels rather than retargeting if the room changes during approval (HW3 replaces the HW2 behavior)
+AssertionError: expected { status: 'sent' } to deeply equal { status: 'cancelled' }
+
+- Expected
++ Received
+
+  {
+-   "status": "cancelled",
++   "status": "sent",
+  }
+
+ ❯ src/agent/sendSupportMessage.test.js:82:51
+     80|       postMessage,
+     81|     });
+     82|     expect(await tool.execute({ text: 'hello' })).toEqual({ status: 'c…
+       |                                                   ^
+     83|     expect(postMessage).not.toHaveBeenCalled();
+     84|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/18]⎯
+
+ FAIL  src/components/ChatRoom.rooms.test.jsx > two-room chat boundary > uses the two contracted IDs/names, labels simulation and immediately removes A history on B selection
+TestingLibraryElementError: Unable to find an element with the text: SIMULATED DATA - coursework only. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-labelledby="chat-heading"
+      class="_chat_c7f0a5"
+    >
+      <h2
+        id="chat-heading"
+      >
+        Evidence discussion
+      </h2>
+      <p>
+        Signed in as unknown user
+      </p>
+      <button
+        type="button"
+      >
+        Sign out
+      </button>
+      <ul
+        aria-label="Chat messages"
+        aria-live="polite"
+        class="_messages_c7f0a5"
+      >
+        <li
+          class="_message_c7f0a5"
+        >
+          <strong>
+            Sample member
+          </strong>
+
+          <span>
+            A history
+          </span>
+        </li>
+      </ul>
+      <form
+        class="_form_c7f0a5"
+      >
+        <label
+          for="chat-input"
+        >
+          Message
+        </label>
+        <input
+          id="chat-input"
+          maxlength="500"
+          type="text"
+          value=""
+        />
+        <button
+          disabled=""
+          type="submit"
+        >
+          Send
+        </button>
+      </form>
+    </section>
+  </div>
+</body>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/ChatRoom.rooms.test.jsx:47:19
+     45|     mount();
+     46|     await screen.findByText('A history');
+     47|     expect(screen.getByText('SIMULATED DATA - coursework only')).toBeT…
+       |                   ^
+     48|     expect(screen.getByRole('button', { name: 'Community Appeal Hub' }…
+     49|     switchTo(B);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/18]⎯
+
+ FAIL  src/components/ChatRoom.rooms.test.jsx > two-room chat boundary > aborts old history and ignores old/mismatched events while merging B history/live without duplicates
+TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "Hen Ho Nhung Khong Yeu"
+
+Here are the accessible roles:
+
+  region:
+
+  Name "Evidence discussion":
+  <section
+    aria-labelledby="chat-heading"
+    class="_chat_c7f0a5"
+  />
+
+  --------------------------------------------------
+  heading:
+
+  Name "Evidence discussion":
+  <h2
+    id="chat-heading"
+  />
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  --------------------------------------------------
+  button:
+
+  Name "Sign out":
+  <button
+    type="button"
+  />
+
+  Name "Send":
+  <button
+    disabled=""
+    type="submit"
+  />
+
+  --------------------------------------------------
+  list:
+
+  Name "Chat messages":
+  <ul
+    aria-label="Chat messages"
+    aria-live="polite"
+    class="_messages_c7f0a5"
+  />
+
+  --------------------------------------------------
+  textbox:
+
+  Name "Message":
+  <input
+    id="chat-input"
+    maxlength="500"
+    type="text"
+    value=""
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-labelledby="chat-heading"
+      class="_chat_c7f0a5"
+    >
+      <h2
+        id="chat-heading"
+      >
+        Evidence discussion
+      </h2>
+      <p>
+        Signed in as unknown user
+      </p>
+      <button
+        type="button"
+      >
+        Sign out
+      </button>
+      <ul
+        aria-label="Chat messages"
+        aria-live="polite"
+        class="_messages_c7f0a5"
+      />
+      <p>
+        No messages yet.
+      </p>
+      <form
+        class="_form_c7f0a5"
+      >
+        <label
+          for="chat-input"
+        >
+          Message
+        </label>
+        <input
+          id="chat-input"
+          maxlength="500"
+          type="text"
+          value=""
+        />
+        <button
+          disabled=""
+          type="submit"
+        >
+          Send
+        </button>
+      </form>
+    </section>
+  </div>
+</body>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ switchTo src/components/ChatRoom.rooms.test.jsx:28:51
+     26| };
+     27| const mount = () => render(<AppProvider><ChatRoom /></AppProvider>);
+     28| const switchTo = (room) => fireEvent.click(screen.getByRole('button', …
+       |                                                   ^
+     29| const send = (text) => {
+     30|   fireEvent.change(screen.getByLabelText('Message'), { target: { value…
+ ❯ src/components/ChatRoom.rooms.test.jsx:64:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/18]⎯
+
+ FAIL  src/components/ChatRoom.rooms.test.jsx > two-room chat boundary > does not revive the first A history after A -> B -> A or display an old B error
+TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "Hen Ho Nhung Khong Yeu"
+
+Here are the accessible roles:
+
+  region:
+
+  Name "Evidence discussion":
+  <section
+    aria-labelledby="chat-heading"
+    class="_chat_c7f0a5"
+  />
+
+  --------------------------------------------------
+  heading:
+
+  Name "Evidence discussion":
+  <h2
+    id="chat-heading"
+  />
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  --------------------------------------------------
+  button:
+
+  Name "Sign out":
+  <button
+    type="button"
+  />
+
+  Name "Send":
+  <button
+    disabled=""
+    type="submit"
+  />
+
+  --------------------------------------------------
+  list:
+
+  Name "Chat messages":
+  <ul
+    aria-label="Chat messages"
+    aria-live="polite"
+    class="_messages_c7f0a5"
+  />
+
+  --------------------------------------------------
+  textbox:
+
+  Name "Message":
+  <input
+    id="chat-input"
+    maxlength="500"
+    type="text"
+    value=""
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-labelledby="chat-heading"
+      class="_chat_c7f0a5"
+    >
+      <h2
+        id="chat-heading"
+      >
+        Evidence discussion
+      </h2>
+      <p>
+        Signed in as unknown user
+      </p>
+      <button
+        type="button"
+      >
+        Sign out
+      </button>
+      <ul
+        aria-label="Chat messages"
+        aria-live="polite"
+        class="_messages_c7f0a5"
+      />
+      <p>
+        No messages yet.
+      </p>
+      <form
+        class="_form_c7f0a5"
+      >
+        <label
+          for="chat-input"
+        >
+          Message
+        </label>
+        <input
+          id="chat-input"
+          maxlength="500"
+          type="text"
+          value=""
+        />
+        <button
+          disabled=""
+          type="submit"
+        >
+          Send
+        </button>
+      </form>
+    </section>
+  </div>
+</body>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ switchTo src/components/ChatRoom.rooms.test.jsx:28:51
+     26| };
+     27| const mount = () => render(<AppProvider><ChatRoom /></AppProvider>);
+     28| const switchTo = (room) => fireEvent.click(screen.getByRole('button', …
+       |                                                   ^
+     29| const send = (text) => {
+     30|   fireEvent.change(screen.getByLabelText('Message'), { target: { value…
+ ❯ src/components/ChatRoom.rooms.test.jsx:88:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/18]⎯
+
+ FAIL  src/components/ChatRoom.rooms.test.jsx > two-room chat boundary > does not merge mismatched history into B
+TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "Hen Ho Nhung Khong Yeu"
+
+Here are the accessible roles:
+
+  region:
+
+  Name "Evidence discussion":
+  <section
+    aria-labelledby="chat-heading"
+    class="_chat_c7f0a5"
+  />
+
+  --------------------------------------------------
+  heading:
+
+  Name "Evidence discussion":
+  <h2
+    id="chat-heading"
+  />
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  --------------------------------------------------
+  button:
+
+  Name "Sign out":
+  <button
+    type="button"
+  />
+
+  Name "Send":
+  <button
+    disabled=""
+    type="submit"
+  />
+
+  --------------------------------------------------
+  list:
+
+  Name "Chat messages":
+  <ul
+    aria-label="Chat messages"
+    aria-live="polite"
+    class="_messages_c7f0a5"
+  />
+
+  --------------------------------------------------
+  textbox:
+
+  Name "Message":
+  <input
+    id="chat-input"
+    maxlength="500"
+    type="text"
+    value=""
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-labelledby="chat-heading"
+      class="_chat_c7f0a5"
+    >
+      <h2
+        id="chat-heading"
+      >
+        Evidence discussion
+      </h2>
+      <p>
+        Signed in as unknown user
+      </p>
+      <button
+        type="button"
+      >
+        Sign out
+      </button>
+      <ul
+        aria-label="Chat messages"
+        aria-live="polite"
+        class="_messages_c7f0a5"
+      />
+      <p>
+        No messages yet.
+      </p>
+      <form
+        class="_form_c7f0a5"
+      >
+        <label
+          for="chat-input"
+        >
+          Message
+        </label>
+        <input
+          id="chat-input"
+          maxlength="500"
+          type="text"
+          value=""
+        />
+        <button
+          disabled=""
+          type="submit"
+        >
+          Send
+        </button>
+      </form>
+    </section>
+  </div>
+</body>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ switchTo src/components/ChatRoom.rooms.test.jsx:28:51
+     26| };
+     27| const mount = () => render(<AppProvider><ChatRoom /></AppProvider>);
+     28| const switchTo = (room) => fireEvent.click(screen.getByRole('button', …
+       |                                                   ^
+     29| const send = (text) => {
+     30|   fireEvent.change(screen.getByLabelText('Message'), { target: { value…
+ ❯ src/components/ChatRoom.rooms.test.jsx:98:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/18]⎯
+
+ FAIL  src/components/ChatRoom.rooms.test.jsx > two-room chat boundary > cancels a send waiting for A token, then posts B text only to B
+TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "Hen Ho Nhung Khong Yeu"
+
+Here are the accessible roles:
+
+  region:
+
+  Name "Evidence discussion":
+  <section
+    aria-labelledby="chat-heading"
+    class="_chat_c7f0a5"
+  />
+
+  --------------------------------------------------
+  heading:
+
+  Name "Evidence discussion":
+  <h2
+    id="chat-heading"
+  />
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  <p />
+
+  --------------------------------------------------
+  button:
+
+  Name "Sign out":
+  <button
+    type="button"
+  />
+
+  Name "Send":
+  <button
+    disabled=""
+    type="submit"
+  />
+
+  --------------------------------------------------
+  list:
+
+  Name "Chat messages":
+  <ul
+    aria-label="Chat messages"
+    aria-live="polite"
+    class="_messages_c7f0a5"
+  />
+
+  --------------------------------------------------
+  listitem:
+
+  Name "":
+  <li
+    class="_message_c7f0a5"
+  />
+
+  --------------------------------------------------
+  strong:
+
+  Name "":
+  <strong />
+
+  --------------------------------------------------
+  textbox:
+
+  Name "Message":
+  <input
+    id="chat-input"
+    maxlength="500"
+    type="text"
+    value="A draft"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-labelledby="chat-heading"
+      class="_chat_c7f0a5"
+    >
+      <h2
+        id="chat-heading"
+      >
+        Evidence discussion
+      </h2>
+      <p>
+        Signed in as unknown user
+      </p>
+      <button
+        type="button"
+      >
+        Sign out
+      </button>
+      <ul
+        aria-label="Chat messages"
+        aria-live="polite"
+        class="_messages_c7f0a5"
+      >
+        <li
+          class="_message_c7f0a5"
+        >
+          <strong>
+            Sample member
+          </strong>
+
+          <span>
+            history-evidence-discussion
+          </span>
+        </li>
+      </ul>
+      <form
+        class="_form_c7f0a5"
+      >
+        <label
+          for="chat-input"
+        >
+          Message
+        </label>
+        <input
+          id="chat-input"
+          maxlength="500"
+          type="text"
+          value="A draft"
+        />
+        <button
+          disabled=""
+          type="submit"
+        >
+          Send
+        </button>
+      </form>
+    </section>
+  </div>
+</body>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ switchTo src/components/ChatRoom.rooms.test.jsx:28:51
+     26| };
+     27| const mount = () => render(<AppProvider><ChatRoom /></AppProvider>);
+     28| const switchTo = (room) => fireEvent.click(screen.getByRole('button', …
+       |                                                   ^
+     29| const send = (text) => {
+     30|   fireEvent.change(screen.getByLabelText('Message'), { target: { value…
+ ❯ src/components/ChatRoom.rooms.test.jsx:107:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/18]⎯
+
+ FAIL  src/components/ChatRoom.rooms.test.jsx > two-room chat boundary > aborts an in-flight A post and ignores its late completion without clearing B draft
+TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "Hen Ho Nhung Khong Yeu"
+
+Here are the accessible roles:
+
+  region:
+
+  Name "Evidence discussion":
+  <section
+    aria-labelledby="chat-heading"
+    class="_chat_c7f0a5"
+  />
+
+  --------------------------------------------------
+  heading:
+
+  Name "Evidence discussion":
+  <h2
+    id="chat-heading"
+  />
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  <p />
+
+  --------------------------------------------------
+  button:
+
+  Name "Sign out":
+  <button
+    type="button"
+  />
+
+  Name "Send":
+  <button
+    disabled=""
+    type="submit"
+  />
+
+  --------------------------------------------------
+  list:
+
+  Name "Chat messages":
+  <ul
+    aria-label="Chat messages"
+    aria-live="polite"
+    class="_messages_c7f0a5"
+  />
+
+  --------------------------------------------------
+  listitem:
+
+  Name "":
+  <li
+    class="_message_c7f0a5"
+  />
+
+  --------------------------------------------------
+  strong:
+
+  Name "":
+  <strong />
+
+  --------------------------------------------------
+  textbox:
+
+  Name "Message":
+  <input
+    id="chat-input"
+    maxlength="500"
+    type="text"
+    value="A text"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-labelledby="chat-heading"
+      class="_chat_c7f0a5"
+    >
+      <h2
+        id="chat-heading"
+      >
+        Evidence discussion
+      </h2>
+      <p>
+        Signed in as unknown user
+      </p>
+      <button
+        type="button"
+      >
+        Sign out
+      </button>
+      <ul
+        aria-label="Chat messages"
+        aria-live="polite"
+        class="_messages_c7f0a5"
+      >
+        <li
+          class="_message_c7f0a5"
+        >
+          <strong>
+            Sample member
+          </strong>
+
+          <span>
+            history-evidence-discussion
+          </span>
+        </li>
+      </ul>
+      <form
+        class="_form_c7f0a5"
+      >
+        <label
+          for="chat-input"
+        >
+          Message
+        </label>
+        <input
+          id="chat-input"
+          maxlength="500"
+          type="text"
+          value="A text"
+        />
+        <button
+          disabled=""
+          type="submit"
+        >
+          Send
+        </button>
+      </form>
+    </section>
+  </div>
+</body>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ switchTo src/components/ChatRoom.rooms.test.jsx:28:51
+     26| };
+     27| const mount = () => render(<AppProvider><ChatRoom /></AppProvider>);
+     28| const switchTo = (room) => fireEvent.click(screen.getByRole('button', …
+       |                                                   ^
+     29| const send = (text) => {
+     30|   fireEvent.change(screen.getByLabelText('Message'), { target: { value…
+ ❯ src/components/ChatRoom.rooms.test.jsx:122:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/18]⎯
+
+ FAIL  src/components/ChatRoom.test.jsx > ChatRoom > posts the draft with the ID token and clears the input
+AssertionError: expected "vi.fn()" to be called with arguments: [ Array(4) ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+    "evidence-discussion",
+    "hello",
+    "tok",
+-   Any<AbortSignal>,
+  ]
+
+
+Number of calls: 1
+
+
+Ignored nodes: comments, script, style
+<html
+  data-theme="dark"
+>
+  <head />
+  <body>
+    <div>
+      <section
+        aria-labelledby="chat-heading"
+        class="_chat_c7f0a5"
+      >
+        <h2
+          id="chat-heading"
+        >
+          Evidence discussion
+        </h2>
+        <p>
+          Signed in as Ann
+        </p>
+        <button
+          type="button"
+        >
+          Sign out
+        </button>
+        <ul
+          aria-label="Chat messages"
+          aria-live="polite"
+          class="_messages_c7f0a5"
+        >
+          <li
+            class="_message_c7f0a5"
+          >
+            <strong>
+              Ann
+            </strong>
+
+            <span>
+              first
+            </span>
+          </li>
+          <li
+            class="_message_c7f0a5"
+          >
+            <strong>
+              Bob
+            </strong>
+
+            <span>
+              second
+            </span>
+          </li>
+        </ul>
+        <form
+          class="_form_c7f0a5"
+        >
+          <label
+            for="chat-input"
+          >
+            Message
+          </label>
+          <input
+            id="chat-input"
+            maxlength="500"
+            type="text"
+            value=""
+          />
+          <button
+            disabled=""
+            type="submit"
+          >
+            Send
+          </button>
+        </form>
+      </section>
+    </div>
+  </body>
+</html>
+ ❯ src/components/ChatRoom.test.jsx:77:27
+     75|     fireEvent.click(screen.getByRole('button', { name: 'Send' }));
+     76|     await waitFor(() =>
+     77|       expect(postMessage).toHaveBeenCalledWith('evidence-discussion', …
+       |                           ^
+     78|     );
+     79|     await waitFor(() => expect(screen.getByLabelText('Message').value)…
+ ❯ runWithExpensiveErrorDiagnosticsDisabled node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/18]⎯
+
+ FAIL  src/components/ConsentDialog.test.jsx > ConsentDialog > shows the exact support destination ID/name and simulation label
+TestingLibraryElementError: Unable to find an element with the text: hen-ho-nhung-khong-yeu. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <dialog
+      aria-describedby="consent-operation"
+      aria-labelledby="consent-heading"
+      class="_dialog_35e7af"
+      open=""
+    >
+      <h2
+        id="consent-heading"
+      >
+        Confirm public message
+      </h2>
+      <p
+        id="consent-operation"
+      >
+        An AI agent wants to post this message to the Evidence discussion room:
+      </p>
+      <blockquote
+        class="_text_35e7af"
+      >
+        sample message
+      </blockquote>
+      <footer
+        class="_actions_35e7af"
+      >
+        <button
+          class="_button_35e7af"
+          type="button"
+        >
+          Cancel
+        </button>
+        <button
+          class="_button_35e7af _confirm_35e7af"
+          type="button"
+        >
+          Post message
+        </button>
+      </footer>
+    </dialog>
+  </div>
+</body>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/ConsentDialog.test.jsx:77:17
+     75|   it('shows the exact support destination ID/name and simulation label…
+     76|     const view = renderDialog({ kind: 'message', text: 'sample message…
+     77|     expect(view.getByText('hen-ho-nhung-khong-yeu')).toBeTruthy();
+       |                 ^
+     78|     expect(view.getByText('Hen Ho Nhung Khong Yeu')).toBeTruthy();
+     79|     expect(view.getByText('SIMULATED DATA - coursework only')).toBeTru…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/18]⎯
+
+ FAIL  src/hooks/useAgentTools.test.jsx > useAgentTools > previews the frozen destination and closes approval on room change, without token/network or re-registration
+AssertionError: expected 'undefined (undefined)' to be 'Community Appeal Hub (evidence-discus…' // Object.is equality
+
+Expected: "Community Appeal Hub (evidence-discussion)"
+Received: "undefined (undefined)"
+
+ ❯ src/hooks/useAgentTools.test.jsx:152:60
+    150|     let pending;
+    151|     act(() => { pending = findTool('sendSupportMessage').execute({ tex…
+    152|     expect(view.getByLabelText('destination').textContent).toBe('Commu…
+       |                                                            ^
+    153|     expect(authState.user.getIdToken).not.toHaveBeenCalled();
+    154|     fireEvent.click(view.getByText('room B'));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/18]⎯
+
+ FAIL  src/hooks/useAgentTools.test.jsx > useAgentTools > does not revive approval across a batched A -> B -> A transition
+TestingLibraryElementError: Unable to find an element with the text: no request. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section>
+      <p>
+        old A
+      </p>
+      <output
+        aria-label="destination"
+      >
+        undefined (undefined)
+      </output>
+      <button
+        type="button"
+      >
+        room B
+      </button>
+      <button
+        type="button"
+      >
+        room round trip
+      </button>
+      <button
+        type="button"
+      >
+        approve
+      </button>
+      <button
+        type="button"
+      >
+        deny
+      </button>
+      <button
+        type="button"
+      >
+        next
+      </button>
+      <button
+        type="button"
+      >
+        replace
+      </button>
+    </section>
+  </div>
+</body>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/hooks/useAgentTools.test.jsx:172:17
+    170|     act(() => { pending = findTool('sendSupportMessage').execute({ tex…
+    171|     fireEvent.click(view.getByText('room round trip'));
+    172|     expect(view.getByText('no request')).toBeTruthy();
+       |                 ^
+    173|     expect(await pending).toEqual({ status: 'cancelled' });
+    174|     expect(postSpy).not.toHaveBeenCalled();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/18]⎯
+
+ FAIL  src/hooks/useAgentTools.test.jsx > useAgentTools > cancels a confirmed support message waiting for token when the room changes
+AssertionError: expected undefined to deeply equal { status: 'cancelled' }
+
+- Expected:
+{
+  "status": "cancelled",
+}
+
++ Received:
+undefined
+
+ ❯ src/hooks/useAgentTools.test.jsx:190:20
+    188|     fireEvent.click(view.getByText('room B'));
+    189|     await act(async () => { await Promise.resolve(); });
+    190|     expect(result).toEqual({ status: 'cancelled' });
+       |                    ^
+    191|     await act(async () => resolve('late token'));
+    192|     expect(postSpy).not.toHaveBeenCalled();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/18]⎯
+
+ FAIL  src/hooks/useRealtimeRoom.test.jsx > useRealtimeRoom > dispatches ADD_MESSAGE for each chat-message event
+AssertionError: expected "vi.fn()" to be called with arguments: [ { type: 'ADD_MESSAGE', …(2) } ]
+
+Received:
+
+  1st vi.fn() call:
+
+@@ -1,11 +1,7 @@
+  [
+    {
+-     "meta": {
+-       "roomGeneration": 0,
+-       "roomId": "r1",
+-     },
+      "payload": {
+        "_id": "m1",
+        "createdAt": "now",
+        "senderName": "Ann",
+        "text": "hi",
+
+
+Number of calls: 1
+
+ ❯ src/hooks/useRealtimeRoom.test.jsx:62:22
+     60|     const payload = { _id: 'm1', text: 'hi', senderName: 'Ann', create…
+     61|     pushers[0].handlers['chat-message'](payload);
+     62|     expect(dispatch).toHaveBeenCalledWith({ type: 'ADD_MESSAGE', paylo…
+       |                      ^
+     63|   });
+     64|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/18]⎯
+
+ FAIL  src/hooks/useRealtimeRoom.test.jsx > useRealtimeRoom > drops stale callbacks after switch/unmount and rejects a foreign room payload on the current channel
+AssertionError: expected "vi.fn()" to not be called at all, but actually been called 2 times
+
+Received:
+
+  1st vi.fn() call:
+
+    Array [
+      Object {
+        "payload": Object {
+          "_id": "old",
+        },
+        "type": "ADD_MESSAGE",
+      },
+    ]
+
+  2nd vi.fn() call:
+
+    Array [
+      Object {
+        "payload": Object {
+          "_id": "foreign",
+          "roomId": "r1",
+        },
+        "type": "ADD_MESSAGE",
+      },
+    ]
+
+
+Number of calls: 2
+
+ ❯ src/hooks/useRealtimeRoom.test.jsx:99:26
+     97|     const current = pushers[1].handlers['chat-message'];
+     98|     current({ _id: 'foreign', roomId: 'r1' });
+     99|     expect(dispatch).not.toHaveBeenCalled();
+       |                          ^
+    100|     current({ _id: 'correct', roomId: 'r2' });
+    101|     expect(dispatch).toHaveBeenCalledWith({ type: 'ADD_MESSAGE', paylo…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/18]⎯
+
+ FAIL  src/context/appReducer.chat.test.js > chat state > SET_ROOM changes the room and clears the messages
+AssertionError: expected undefined to be 1 // Object.is equality
+
+- Expected:
+1
+
++ Received:
+undefined
+
+ ❯ src/context/appReducer.chat.test.js:22:33
+     20|     const next = appReducer(state, { type: 'SET_ROOM', payload: 'hen-h…
+     21|     expect(next.activeRoom).toBe('hen-ho-nhung-khong-yeu');
+     22|     expect(next.roomGeneration).toBe(1);
+       |                                 ^
+     23|     expect(next.messages).toEqual([]);
+     24|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/18]⎯
+
+ FAIL  src/context/appReducer.chat.test.js > chat state > rejects unscoped/foreign data and old A actions after a round trip; selecting the same room is a no-op
+AssertionError: expected { theme: 'dark', …(9) } to be { theme: 'dark', …(9) } // Object.is equality
+
+If it should pass with deep equality, replace "toBe" with "toStrictEqual"
+
+Expected: { theme: 'dark', …(9) }
+Received: serializes to the same string
+
+
+Compared values have no visual difference.
+
+ ❯ src/context/appReducer.chat.test.js:52:80
+     50|   it('rejects unscoped/foreign data and old A actions after a round tr…
+     51|     const state = Object.freeze({ ...initialState, messages: Object.fr…
+     52|     expect(appReducer(state, { type: 'SET_ROOM', payload: state.active…
+       |                                                                                ^
+     53|     expect(appReducer(state, { type: 'SET_ROOM', payload: 'unknown' })…
+     54|     for (const action of [
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/18]⎯
+
+ FAIL  src/context/appReducer.test.js > initialState > matches the state contract
+AssertionError: expected { theme: 'dark', …(9) } to deeply equal { theme: 'dark', …(10) }
+
+- Expected
++ Received
+
+@@ -6,8 +6,7 @@
+    "evidenceList": [],
+    "filterStage": "",
+    "filterTag": "",
+    "messages": [],
+    "pageSize": 6,
+-   "roomGeneration": 0,
+    "theme": "dark",
+  }
+
+ ❯ src/context/appReducer.test.js:6:26
+      4| describe('initialState', () => {
+      5|   it('matches the state contract', () => {
+      6|     expect(initialState).toEqual({
+       |                          ^
+      7|       theme: 'dark',
+      8|       activeTab: 'reels',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/18]⎯
+
+
+Exit code: 1

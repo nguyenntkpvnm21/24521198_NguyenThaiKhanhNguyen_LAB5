@@ -34,6 +34,12 @@ function Harness() {
   return (
     <section>
       <p>{consentRequest ? consentRequest.text : 'no request'}</p>
+      <output aria-label="destination">{consentRequest ? `${consentRequest.roomName} (${consentRequest.roomId})` : ''}</output>
+      <button type="button" onClick={() => dispatch({ type: 'SET_ROOM', payload: 'hen-ho-nhung-khong-yeu' })}>room B</button>
+      <button type="button" onClick={() => {
+        dispatch({ type: 'SET_ROOM', payload: 'hen-ho-nhung-khong-yeu' });
+        dispatch({ type: 'SET_ROOM', payload: 'evidence-discussion' });
+      }}>room round trip</button>
       <button type="button" onClick={() => answerConsent(true)}>
         approve
       </button>
@@ -135,6 +141,54 @@ describe('useAgentTools', () => {
     });
     view.unmount();
     expect(await pending).toEqual({ status: 'cancelled' });
+    expect(postSpy).not.toHaveBeenCalled();
+  });
+
+  it('previews the frozen destination and closes approval on room change, without token/network or re-registration', async () => {
+    authState.user.getIdToken = vi.fn(async () => 'token');
+    const view = renderHarness();
+    let pending;
+    act(() => { pending = findTool('sendSupportMessage').execute({ text: 'sample A' }); });
+    expect(view.getByLabelText('destination').textContent).toBe('Community Appeal Hub (evidence-discussion)');
+    expect(authState.user.getIdToken).not.toHaveBeenCalled();
+    fireEvent.click(view.getByText('room B'));
+    expect(view.getByText('no request')).toBeTruthy();
+    fireEvent.click(view.getByText('approve'));
+    expect(await pending).toEqual({ status: 'cancelled' });
+    expect(postSpy).not.toHaveBeenCalled();
+    expect(registerSpy).toHaveBeenCalledTimes(1);
+    act(() => { pending = findTool('sendSupportMessage').execute({ text: 'sample B' }); });
+    expect(view.getByLabelText('destination').textContent).toBe('Hen Ho Nhung Khong Yeu (hen-ho-nhung-khong-yeu)');
+    fireEvent.click(view.getByText('approve'));
+    expect(await pending).toEqual({ status: 'sent' });
+    expect(postSpy).toHaveBeenCalledWith('hen-ho-nhung-khong-yeu', 'sample B', 'token', expect.any(AbortSignal));
+  });
+
+  it('does not revive approval across a batched A -> B -> A transition', async () => {
+    const view = renderHarness();
+    let pending;
+    act(() => { pending = findTool('sendSupportMessage').execute({ text: 'old A' }); });
+    fireEvent.click(view.getByText('room round trip'));
+    expect(view.getByText('no request')).toBeTruthy();
+    expect(await pending).toEqual({ status: 'cancelled' });
+    expect(postSpy).not.toHaveBeenCalled();
+  });
+
+  it('cancels a confirmed support message waiting for token when the room changes', async () => {
+    let resolve;
+    authState.user.getIdToken = vi.fn(() => new Promise(done => { resolve = done; }));
+    const view = renderHarness();
+    let pending;
+    act(() => { pending = findTool('sendSupportMessage').execute({ text: 'waiting A' }); });
+    fireEvent.click(view.getByText('approve'));
+    await act(async () => { await Promise.resolve(); });
+    expect(authState.user.getIdToken).toHaveBeenCalled();
+    let result;
+    pending.then(value => { result = value; });
+    fireEvent.click(view.getByText('room B'));
+    await act(async () => { await Promise.resolve(); });
+    expect(result).toEqual({ status: 'cancelled' });
+    await act(async () => resolve('late token'));
     expect(postSpy).not.toHaveBeenCalled();
   });
 });

@@ -71,4 +71,11 @@ describe('ConsentDialog', () => {
     const labels = [...container.querySelectorAll('button')].map((button) => button.textContent);
     expect(labels).toEqual(['Cancel', 'Post message']);
   });
+
+  it('shows the exact support destination ID/name and simulation label', () => {
+    const view = renderDialog({ kind: 'message', text: 'sample message', roomId: 'hen-ho-nhung-khong-yeu', roomName: 'Hen Ho Nhung Khong Yeu' });
+    expect(view.getByText('hen-ho-nhung-khong-yeu')).toBeTruthy();
+    expect(view.getByText('Hen Ho Nhung Khong Yeu')).toBeTruthy();
+    expect(view.getByText('SIMULATED DATA - coursework only')).toBeTruthy();
+  });
 });

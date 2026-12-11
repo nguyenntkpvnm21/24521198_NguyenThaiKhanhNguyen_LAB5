@@ -27,7 +27,7 @@ function Harness() {
     <p>{consentRequest ? 'consent pending' : 'no consent'}</p>
     <output>{JSON.stringify(state)}</output>
     <button type="button" onClick={() => {
-      dispatch({ type: 'ADD_MESSAGE', payload: { _id: 'm1', text: 'untrusted chat' } });
+      dispatch({ type: 'ADD_MESSAGE', payload: { _id: 'm1', text: 'untrusted chat' }, meta: { roomId: 'evidence-discussion', roomGeneration: 0 } });
       dispatch({ type: 'SET_FILTER_TAG', payload: 'player-a' });
       dispatch({ type: 'SET_PAGE', payload: 2 });
     }}>change state</button>

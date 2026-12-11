@@ -12,6 +12,7 @@ describe('initialState', () => {
       currentPage: 1,
       pageSize: 6,
       activeRoom: 'evidence-discussion',
+      roomGeneration: 0,
       messages: [],
       appealDraft: null,
     });

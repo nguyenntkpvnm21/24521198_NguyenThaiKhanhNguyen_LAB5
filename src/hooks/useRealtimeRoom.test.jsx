@@ -1,6 +1,6 @@
 import { renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { AppDispatchContext } from '../context/appContexts.js';
+import { AppDispatchContext, AppStateContext } from '../context/appContexts.js';
 import useRealtimeRoom from './useRealtimeRoom.js';
 
 const { pushers } = vi.hoisted(() => ({ pushers: [] }));
@@ -28,7 +28,9 @@ vi.mock('pusher-js', () => {
 
 let dispatch;
 const wrapper = ({ children }) => (
-  <AppDispatchContext.Provider value={dispatch}>{children}</AppDispatchContext.Provider>
+  <AppStateContext.Provider value={{ roomGeneration: 0 }}>
+    <AppDispatchContext.Provider value={dispatch}>{children}</AppDispatchContext.Provider>
+  </AppStateContext.Provider>
 );
 const setup = (roomId) =>
   renderHook(({ id }) => useRealtimeRoom(id), { wrapper, initialProps: { id: roomId } });
@@ -57,7 +59,7 @@ describe('useRealtimeRoom', () => {
     setup('r1');
     const payload = { _id: 'm1', text: 'hi', senderName: 'Ann', createdAt: 'now' };
     pushers[0].handlers['chat-message'](payload);
-    expect(dispatch).toHaveBeenCalledWith({ type: 'ADD_MESSAGE', payload });
+    expect(dispatch).toHaveBeenCalledWith({ type: 'ADD_MESSAGE', payload, meta: { roomId: 'r1', roomGeneration: 0 } });
   });
 
   it('does not open a new connection when it re-renders with the same room', () => {
@@ -85,5 +87,19 @@ describe('useRealtimeRoom', () => {
   it('opens nothing without a room id', () => {
     setup('');
     expect(pushers).toHaveLength(0);
+  });
+
+  it('drops stale callbacks after switch/unmount and rejects a foreign room payload on the current channel', () => {
+    const view = setup('r1');
+    const old = pushers[0].handlers['chat-message'];
+    view.rerender({ id: 'r2' });
+    old({ _id: 'old' });
+    const current = pushers[1].handlers['chat-message'];
+    current({ _id: 'foreign', roomId: 'r1' });
+    expect(dispatch).not.toHaveBeenCalled();
+    current({ _id: 'correct', roomId: 'r2' });
+    expect(dispatch).toHaveBeenCalledWith({ type: 'ADD_MESSAGE', payload: { _id: 'correct', roomId: 'r2' }, meta: { roomId: 'r2', roomGeneration: 0 } });
+    view.unmount(); dispatch.mockClear(); current({ _id: 'after-unmount' });
+    expect(dispatch).not.toHaveBeenCalled();
   });
 });

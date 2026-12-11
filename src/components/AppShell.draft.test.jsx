@@ -36,10 +36,11 @@ function Probe() {
   return <aside>
     <output aria-label="state">{JSON.stringify(state)}</output>
     <button type="button" onClick={() => {
-      dispatch({ type: 'ADD_MESSAGE', payload: { _id: 'm1', text: 'chat is data' } });
+      dispatch({ type: 'ADD_MESSAGE', payload: { _id: 'm1', text: 'chat is data' }, meta: { roomId: state.activeRoom, roomGeneration: state.roomGeneration } });
       dispatch({ type: 'SET_FILTER_STAGE', payload: 'final' });
       dispatch({ type: 'SET_PAGE', payload: 2 });
     }}>change state</button>
+    <button type="button" onClick={() => dispatch({ type: 'SET_ROOM', payload: 'hen-ho-nhung-khong-yeu' })}>change room</button>
   </aside>;
 }
 
@@ -282,6 +283,16 @@ describe('draftCommunityAppeal from WebMCP to the page', () => {
     const late = response(); waiting.resolve(late); await Promise.resolve();
     expect(late.json).not.toHaveBeenCalled();
     expect(post).not.toHaveBeenCalled();
+  });
+
+  it('keeps room-independent appeal approval when the chat room changes', async () => {
+    mount();
+    const pending = start();
+    fireEvent.click(view.getByText('change room'));
+    expect(view.getByRole('dialog')).toBeTruthy();
+    confirm();
+    expect((await settle(pending)).status).toBe('staged');
+    expect(state().appealDraft.title).toBe(draft.title);
   });
 
   it.each(['before', 'preview', 'fetch'])('execution abort %s stops the invocation', async (phase) => {

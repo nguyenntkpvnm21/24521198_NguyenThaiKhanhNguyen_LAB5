@@ -22,7 +22,9 @@ describe('sendSupportMessage tool', () => {
   it('asks for consent with the trimmed text, then posts with the token', async () => {
     const { tool, postMessage, requestConsent } = setup();
     const result = await tool.execute({ text: '  Please review clip 3  ' });
-    expect(requestConsent).toHaveBeenCalledWith('Please review clip 3');
+    expect(requestConsent).toHaveBeenCalledWith('Please review clip 3', {
+      roomId: 'evidence-discussion', roomName: 'Community Appeal Hub',
+    });
     expect(postMessage).toHaveBeenCalledWith('evidence-discussion', 'Please review clip 3', 'tok', expect.any(AbortSignal));
     expect(result).toEqual({ status: 'sent' });
   });
@@ -68,16 +70,16 @@ describe('sendSupportMessage tool', () => {
     await expect(tool.execute({ text: 'hello' })).rejects.toThrow('Server said no');
   });
 
-  it('preserves the existing behavior of reading the active room after approval', async () => {
+  it('cancels rather than retargeting if the room changes during approval (HW3 replaces the HW2 behavior)', async () => {
     const user = { uid: 'A', getIdToken: async () => 'tok' };
-    let session = { user, roomId: 'before' };
+    let session = { user, roomId: 'evidence-discussion' };
     const postMessage = vi.fn(async () => ({}));
     const tool = createSendSupportMessageTool({
       getSession: () => session,
-      requestConsent: async () => { session = { user, roomId: 'after' }; return true; },
+      requestConsent: async () => { session = { user, roomId: 'hen-ho-nhung-khong-yeu' }; return true; },
       postMessage,
     });
-    expect(await tool.execute({ text: 'hello' })).toEqual({ status: 'sent' });
-    expect(postMessage).toHaveBeenCalledWith('after', 'hello', 'tok', expect.any(AbortSignal));
+    expect(await tool.execute({ text: 'hello' })).toEqual({ status: 'cancelled' });
+    expect(postMessage).not.toHaveBeenCalled();
   });
 });

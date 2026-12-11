@@ -74,7 +74,7 @@ describe('ChatRoom', () => {
     fireEvent.change(screen.getByLabelText('Message'), { target: { value: 'hello' } });
     fireEvent.click(screen.getByRole('button', { name: 'Send' }));
     await waitFor(() =>
-      expect(postMessage).toHaveBeenCalledWith('evidence-discussion', 'hello', 'tok'),
+      expect(postMessage).toHaveBeenCalledWith('evidence-discussion', 'hello', 'tok', expect.any(AbortSignal)),
     );
     await waitFor(() => expect(screen.getByLabelText('Message').value).toBe(''));
   });
