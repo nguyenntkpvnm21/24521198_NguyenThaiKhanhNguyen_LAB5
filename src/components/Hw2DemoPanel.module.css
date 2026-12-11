@@ -1,0 +1,73 @@
+.panel,
+.form,
+.results {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space);
+}
+
+.panel {
+  padding: var(--space);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  border-radius: var(--radius);
+  background: var(--card-bg);
+  overflow-wrap: anywhere;
+}
+
+.panel h2,
+.panel h3,
+.panel p,
+.panel dl {
+  margin: 0;
+}
+
+.panel dd {
+  margin-inline: 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space);
+}
+
+.panel input,
+.panel select,
+.panel textarea,
+.panel button {
+  box-sizing: border-box;
+  min-block-size: 2.75rem;
+  min-inline-size: 2.75rem;
+  max-inline-size: 100%;
+  padding: 0.5rem var(--space);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font: inherit;
+}
+
+.panel input,
+.panel select,
+.panel textarea {
+  inline-size: 100%;
+}
+
+.panel textarea {
+  min-block-size: 7rem;
+  resize: vertical;
+}
+
+.panel button {
+  cursor: pointer;
+}
+
+.panel button:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.panel :focus-visible {
+  outline: 0.1875rem solid var(--accent);
+  outline-offset: 0.125rem;
+}
