@@ -13,11 +13,35 @@ describe('initialState', () => {
       pageSize: 6,
       activeRoom: 'evidence-discussion',
       messages: [],
+      appealDraft: null,
     });
   });
 });
 
 describe('appReducer', () => {
+  it('stages an allowlisted detached draft and preserves unrelated frozen state', () => {
+    const state = Object.freeze({ ...initialState, messages: Object.freeze([]) });
+    const payload = Object.freeze({
+      reelId: 'abcdef0123456789abcdef01', title: 'Review', body: 'Simulated case',
+      ownerUid: 'A', simulated: true, simulationLabel: 'SIMULATED DATA - coursework only', secret: 'omit',
+    });
+    const next = appReducer(state, { type: 'STAGE_APPEAL_DRAFT', payload });
+    const { secret: omitted, ...expected } = payload;
+    expect(omitted).toBe('omit');
+    expect(next).toEqual({ ...state, appealDraft: expected });
+    expect(next.appealDraft).not.toBe(payload);
+    expect(state.appealDraft).toBeNull();
+    expect(next.messages).toBe(state.messages);
+  });
+
+  it('replaces a draft and clears it without changing the prior state', () => {
+    const draft = Object.freeze({ reelId: 'abcdef0123456789abcdef01', title: 'Old', body: 'Old', ownerUid: 'A' });
+    const state = Object.freeze({ ...initialState, appealDraft: draft });
+    const next = appReducer(state, { type: 'STAGE_APPEAL_DRAFT', payload: { ...draft, title: 'New' } });
+    expect(next.appealDraft.title).toBe('New');
+    expect(state.appealDraft.title).toBe('Old');
+    expect(appReducer(state, { type: 'CLEAR_APPEAL_DRAFT' })).toEqual({ ...state, appealDraft: null });
+  });
   it('TOGGLE_THEME flips dark to light', () => {
     const next = appReducer(initialState, { type: 'TOGGLE_THEME' });
     expect(next.theme).toBe('light');

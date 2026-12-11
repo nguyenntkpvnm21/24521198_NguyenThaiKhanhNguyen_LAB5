@@ -1,0 +1,618 @@
+L5.59/L5.65/L5.67/L5.69/L5.71/L5.74 draft RED evidence
+Baseline: 1678a46. Captured on 2026-12-11 before implementation.
+Draft validator, tool and coordinator are importable no-op skeletons. Existing production flow still has four tools and no draft state/UI.
+Fetch, Firebase auth and registration are test doubles. No database or external write.
+Command: npm.cmd test -- src/lib/draftContract.test.js src/agent/consentCoordinator.test.js src/components/AppShell.draft.test.jsx src/hooks/useAuth.test.jsx src/context/appReducer.test.js src/hooks/useAgentTools.test.jsx src/hooks/useAgentTools.read.test.jsx src/App.agent.test.jsx
+
+
+> lab5@0.0.0 test
+> vitest run src/lib/draftContract.test.js src/agent/consentCoordinator.test.js src/components/AppShell.draft.test.jsx src/hooks/useAuth.test.jsx src/context/appReducer.test.js src/hooks/useAgentTools.test.jsx src/hooks/useAgentTools.read.test.jsx src/App.agent.test.jsx
+
+
+ RUN  v5.1.1 D:/web-lab-5/lab5
+
+ ❯ src/agent/consentCoordinator.test.js (3 tests | 3 failed) 17ms
+   ❯ shared page consent coordinator (3)
+     × accepts only the current invocation ID, then ignores double or late answers 9ms
+     × keeps ownership after Confirm and cancels an action that ignores its signal 2ms
+     × checks session generation again in the Confirm event before starting any action 2ms
+ ❯ src/hooks/useAuth.test.jsx (1 test | 1 failed) 34ms
+   ❯ auth session generation (1)
+     × retains logout/login transitions even when React batches the same UID into one render 32ms
+ ❯ src/context/appReducer.test.js (10 tests | 3 failed) 29ms
+   ❯ initialState (1)
+     × matches the state contract 19ms
+   ❯ appReducer (9)
+     × stages an allowlisted detached draft and preserves unrelated frozen state 3ms
+     × replaces a draft and clears it without changing the prior state 2ms
+ ❯ src/lib/draftContract.test.js (3 tests | 2 failed) 27ms
+   ❯ draft contract boundary (3)
+     × declares exactly schema D and a mutating local-draft tool 19ms
+     × normalizes and freezes a detached snapshot using raw Unicode code-point bounds 3ms
+ ❯ src/hooks/useAgentTools.read.test.jsx (4 tests | 1 failed) 86ms
+   ❯ HW2 read tools through the real WebMCP adapter and hook (4)
+     × registers five tools once and keeps registration stable across messages, filter and page updates 46ms
+ ❯ src/hooks/useAgentTools.test.jsx (7 tests | 2 failed) 95ms
+   ❯ useAgentTools (7)
+     × registers all five tools once on mount 44ms
+     × shows the message and posts only after the human approves 7ms
+ ❯ src/App.agent.test.jsx (3 tests | 1 failed) 102ms
+   ❯ App agent tools (3)
+     × registers all five WebMCP tools once on mount 68ms
+ ❯ src/components/AppShell.draft.test.jsx (22 tests | 22 failed) 212ms
+   ❯ draftCommunityAppeal from WebMCP to the page (22)
+     × registers exactly five tools and keeps them stable across state/auth updates 47ms
+     × shows the exact frozen preview, does nothing before consent, then reads once and stages the approved payload 6ms
+     × Cancel cancels without effects and preserves the previous same-user draft 8ms
+     × Escape cancels without effects and preserves the previous same-user draft 5ms
+     × close cancels without effects and preserves the previous same-user draft 7ms
+     × rejects signed out before consent or network 5ms
+     × rejects auth not ready before consent or network 4ms
+     × rejects invalid/extra input without showing consent 4ms
+     × does not stage on REEL_NOT_FOUND and shows a safe error 5ms
+     × does not stage on RATE_LIMITED and shows a safe error 5ms
+     × does not stage on INVALID_RESPONSE and shows a safe error 3ms
+     × does not stage on NETWORK_ERROR and shows a safe error 4ms
+     × cancels on identity change while previewing, hides and clears the old draft 4ms
+     × invalidates a confirmed read when logout/login returns to the same UID, even with a late response 4ms
+     × cancels immediately when auth becomes unready and a later login cannot revive approval 3ms
+     × uses one coordinator for draft and message requests, including a read already in flight 4ms
+     × a draft supersedes a message waiting for a token and prevents the late post 75ms
+     × unmount invalidates preview and detached tool calls cannot restart it 3ms
+     × unmount invalidates fetch and detached tool calls cannot restart it 3ms
+     × execution abort before stops the invocation 3ms
+     × execution abort preview stops the invocation 2ms
+     × execution abort fetch stops the invocation 2ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 35 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/App.agent.test.jsx > App agent tools > registers all five WebMCP tools once on mount
+AssertionError: expected [ 'searchEvidenceClips', …(3) ] to deeply equal [ 'searchEvidenceClips', …(4) ]
+
+- Expected
++ Received
+
+  [
+    "searchEvidenceClips",
+    "sendSupportMessage",
+    "queryEvidenceTelemetry",
+    "compareBanTimeline",
+-   "draftCommunityAppeal",
+  ]
+
+ ❯ src/App.agent.test.jsx:32:19
+     30|     expect(registerSpy).toHaveBeenCalledTimes(1);
+     31|     const names = registerSpy.mock.calls[0][0].map((tool) => tool.name…
+     32|     expect(names).toEqual(['searchEvidenceClips', 'sendSupportMessage'…
+       |                   ^
+     33|   });
+     34|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/26]⎯
+
+ FAIL  src/agent/consentCoordinator.test.js > shared page consent coordinator > accepts only the current invocation ID, then ignores double or late answers
+AssertionError: expected "vi.fn()" to be called at least once
+ ❯ src/agent/consentCoordinator.test.js:17:23
+     15|     const action = vi.fn(async () => ({ status: 'done' }));
+     16|     const first = coordinator.requestConsent({ kind: 'draft' }, {}, ac…
+     17|     expect(onRequest).toHaveBeenCalled();
+       |                       ^
+     18|     const oldId = onRequest.mock.calls[0][0].id;
+     19|     const second = coordinator.requestConsent({ kind: 'message' }, {},…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/26]⎯
+
+ FAIL  src/agent/consentCoordinator.test.js > shared page consent coordinator > keeps ownership after Confirm and cancels an action that ignores its signal
+AssertionError: expected "vi.fn()" to be called at least once
+ ❯ src/agent/consentCoordinator.test.js:37:23
+     35|       return new Promise(() => {});
+     36|     });
+     37|     expect(onRequest).toHaveBeenCalled();
+       |                       ^
+     38|     coordinator.answer(onRequest.mock.calls[0][0].id, true);
+     39|     await Promise.resolve();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/26]⎯
+
+ FAIL  src/agent/consentCoordinator.test.js > shared page consent coordinator > checks session generation again in the Confirm event before starting any action
+AssertionError: expected "vi.fn()" to be called at least once
+ ❯ src/agent/consentCoordinator.test.js:52:23
+     50|     const action = vi.fn();
+     51|     const pending = coordinator.requestConsent({ kind: 'draft' }, {}, …
+     52|     expect(onRequest).toHaveBeenCalled();
+       |                       ^
+     53|     getSession.mockReturnValue({ ...session, generation: 3 });
+     54|     coordinator.answer(onRequest.mock.calls[0][0].id, true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/26]⎯
+
+ FAIL  src/components/AppShell.draft.test.jsx > draftCommunityAppeal from WebMCP to the page > registers exactly five tools and keeps them stable across state/auth updates
+AssertionError: expected [ 'searchEvidenceClips', …(3) ] to deeply equal [ 'searchEvidenceClips', …(4) ]
+
+- Expected
++ Received
+
+  [
+    "searchEvidenceClips",
+    "sendSupportMessage",
+    "queryEvidenceTelemetry",
+    "compareBanTimeline",
+-   "draftCommunityAppeal",
+  ]
+
+ ❯ src/components/AppShell.draft.test.jsx:88:60
+     86|   it('registers exactly five tools and keeps them stable across state/…
+     87|     mount();
+     88|     expect(register.mock.calls.map(([item]) => item.name)).toEqual([
+       |                                                            ^
+     89|       'searchEvidenceClips', 'sendSupportMessage', 'queryEvidenceTelem…
+     90|     ]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/26]⎯
+
+ FAIL  src/components/AppShell.draft.test.jsx > draftCommunityAppeal from WebMCP to the page > shows the exact frozen preview, does nothing before consent, then reads once and stages the approved payload
+AssertionError: registered draftCommunityAppeal: expected undefined to be defined
+ ❯ tool src/components/AppShell.draft.test.jsx:58:41
+     56|   const tool = (name = 'draftCommunityAppeal') => {
+     57|     const found = register.mock.calls.find(([item]) => item.name === n…
+     58|     expect(found, `registered ${name}`).toBeDefined();
+       |                                         ^
+     59|     return found;
+     60|   };
+ ❯ src/components/AppShell.draft.test.jsx:63:27
+ ❯ node_modules/@testing-library/react/dist/act-compat.js:47:24
+ ❯ process.env.NODE_ENV.exports.act node_modules/react/cjs/react.development.js:890:22
+ ❯ Proxy.<anonymous> node_modules/@testing-library/react/dist/act-compat.js:46:25
+ ❯ start src/components/AppShell.draft.test.jsx:63:5
+ ❯ src/components/AppShell.draft.test.jsx:99:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/26]⎯
+
+ FAIL  src/components/AppShell.draft.test.jsx > draftCommunityAppeal from WebMCP to the page > Cancel cancels without effects and preserves the previous same-user draft
+ FAIL  src/components/AppShell.draft.test.jsx > draftCommunityAppeal from WebMCP to the page > Escape cancels without effects and preserves the previous same-user draft
+ FAIL  src/components/AppShell.draft.test.jsx > draftCommunityAppeal from WebMCP to the page > close cancels without effects and preserves the previous same-user draft
+AssertionError: registered draftCommunityAppeal: expected undefined to be defined
+ ❯ tool src/components/AppShell.draft.test.jsx:58:41
+     56|   const tool = (name = 'draftCommunityAppeal') => {
+     57|     const found = register.mock.calls.find(([item]) => item.name === n…
+     58|     expect(found, `registered ${name}`).toBeDefined();
+       |                                         ^
+     59|     return found;
+     60|   };
+ ❯ src/components/AppShell.draft.test.jsx:63:27
+ ❯ node_modules/@testing-library/react/dist/act-compat.js:47:24
+ ❯ process.env.NODE_ENV.exports.act node_modules/react/cjs/react.development.js:890:22
+ ❯ Proxy.<anonymous> node_modules/@testing-library/react/dist/act-compat.js:46:25
+ ❯ start src/components/AppShell.draft.test.jsx:63:5
+ ❯ src/components/AppShell.draft.test.jsx:134:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/26]⎯
+
+ FAIL  src/components/AppShell.draft.test.jsx > draftCommunityAppeal from WebMCP to the page > rejects signed out before consent or network
+ FAIL  src/components/AppShell.draft.test.jsx > draftCommunityAppeal from WebMCP to the page > rejects auth not ready before consent or network
+AssertionError: registered draftCommunityAppeal: expected undefined to be defined
+ ❯ tool src/components/AppShell.draft.test.jsx:58:41
+     56|   const tool = (name = 'draftCommunityAppeal') => {
+     57|     const found = register.mock.calls.find(([item]) => item.name === n…
+     58|     expect(found, `registered ${name}`).toBeDefined();
+       |                                         ^
+     59|     return found;
+     60|   };
+ ❯ src/components/AppShell.draft.test.jsx:63:27
+ ❯ node_modules/@testing-library/react/dist/act-compat.js:47:24
+ ❯ process.env.NODE_ENV.exports.act node_modules/react/cjs/react.development.js:890:22
+ ❯ Proxy.<anonymous> node_modules/@testing-library/react/dist/act-compat.js:46:25
+ ❯ start src/components/AppShell.draft.test.jsx:63:5
+ ❯ src/components/AppShell.draft.test.jsx:147:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/26]⎯
+
+ FAIL  src/components/AppShell.draft.test.jsx > draftCommunityAppeal from WebMCP to the page > rejects invalid/extra input without showing consent
+AssertionError: registered draftCommunityAppeal: expected undefined to be defined
+ ❯ tool src/components/AppShell.draft.test.jsx:58:41
+     56|   const tool = (name = 'draftCommunityAppeal') => {
+     57|     const found = register.mock.calls.find(([item]) => item.name === n…
+     58|     expect(found, `registered ${name}`).toBeDefined();
+       |                                         ^
+     59|     return found;
+     60|   };
+ ❯ src/components/AppShell.draft.test.jsx:63:27
+ ❯ node_modules/@testing-library/react/dist/act-compat.js:47:24
+ ❯ process.env.NODE_ENV.exports.act node_modules/react/cjs/react.development.js:890:22
+ ❯ Proxy.<anonymous> node_modules/@testing-library/react/dist/act-compat.js:46:25
+ ❯ start src/components/AppShell.draft.test.jsx:63:5
+ ❯ src/components/AppShell.draft.test.jsx:156:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/26]⎯
+
+ FAIL  src/components/AppShell.draft.test.jsx > draftCommunityAppeal from WebMCP to the page > does not stage on REEL_NOT_FOUND and shows a safe error
+ FAIL  src/components/AppShell.draft.test.jsx > draftCommunityAppeal from WebMCP to the page > does not stage on RATE_LIMITED and shows a safe error
+ FAIL  src/components/AppShell.draft.test.jsx > draftCommunityAppeal from WebMCP to the page > does not stage on INVALID_RESPONSE and shows a safe error
+ FAIL  src/components/AppShell.draft.test.jsx > draftCommunityAppeal from WebMCP to the page > does not stage on NETWORK_ERROR and shows a safe error
+AssertionError: registered draftCommunityAppeal: expected undefined to be defined
+ ❯ tool src/components/AppShell.draft.test.jsx:58:41
+     56|   const tool = (name = 'draftCommunityAppeal') => {
+     57|     const found = register.mock.calls.find(([item]) => item.name === n…
+     58|     expect(found, `registered ${name}`).toBeDefined();
+       |                                         ^
+     59|     return found;
+     60|   };
+ ❯ src/components/AppShell.draft.test.jsx:63:27
+ ❯ node_modules/@testing-library/react/dist/act-compat.js:47:24
+ ❯ process.env.NODE_ENV.exports.act node_modules/react/cjs/react.development.js:890:22
+ ❯ Proxy.<anonymous> node_modules/@testing-library/react/dist/act-compat.js:46:25
+ ❯ start src/components/AppShell.draft.test.jsx:63:5
+ ❯ src/components/AppShell.draft.test.jsx:169:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/26]⎯
+
+ FAIL  src/components/AppShell.draft.test.jsx > draftCommunityAppeal from WebMCP to the page > cancels on identity change while previewing, hides and clears the old draft
+AssertionError: registered draftCommunityAppeal: expected undefined to be defined
+ ❯ tool src/components/AppShell.draft.test.jsx:58:41
+     56|   const tool = (name = 'draftCommunityAppeal') => {
+     57|     const found = register.mock.calls.find(([item]) => item.name === n…
+     58|     expect(found, `registered ${name}`).toBeDefined();
+       |                                         ^
+     59|     return found;
+     60|   };
+ ❯ src/components/AppShell.draft.test.jsx:63:27
+ ❯ node_modules/@testing-library/react/dist/act-compat.js:47:24
+ ❯ process.env.NODE_ENV.exports.act node_modules/react/cjs/react.development.js:890:22
+ ❯ Proxy.<anonymous> node_modules/@testing-library/react/dist/act-compat.js:46:25
+ ❯ start src/components/AppShell.draft.test.jsx:63:5
+ ❯ src/components/AppShell.draft.test.jsx:181:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/26]⎯
+
+ FAIL  src/components/AppShell.draft.test.jsx > draftCommunityAppeal from WebMCP to the page > invalidates a confirmed read when logout/login returns to the same UID, even with a late response
+AssertionError: registered draftCommunityAppeal: expected undefined to be defined
+ ❯ tool src/components/AppShell.draft.test.jsx:58:41
+     56|   const tool = (name = 'draftCommunityAppeal') => {
+     57|     const found = register.mock.calls.find(([item]) => item.name === n…
+     58|     expect(found, `registered ${name}`).toBeDefined();
+       |                                         ^
+     59|     return found;
+     60|   };
+ ❯ src/components/AppShell.draft.test.jsx:63:27
+ ❯ node_modules/@testing-library/react/dist/act-compat.js:47:24
+ ❯ process.env.NODE_ENV.exports.act node_modules/react/cjs/react.development.js:890:22
+ ❯ Proxy.<anonymous> node_modules/@testing-library/react/dist/act-compat.js:46:25
+ ❯ start src/components/AppShell.draft.test.jsx:63:5
+ ❯ src/components/AppShell.draft.test.jsx:195:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/26]⎯
+
+ FAIL  src/components/AppShell.draft.test.jsx > draftCommunityAppeal from WebMCP to the page > cancels immediately when auth becomes unready and a later login cannot revive approval
+AssertionError: registered draftCommunityAppeal: expected undefined to be defined
+ ❯ tool src/components/AppShell.draft.test.jsx:58:41
+     56|   const tool = (name = 'draftCommunityAppeal') => {
+     57|     const found = register.mock.calls.find(([item]) => item.name === n…
+     58|     expect(found, `registered ${name}`).toBeDefined();
+       |                                         ^
+     59|     return found;
+     60|   };
+ ❯ src/components/AppShell.draft.test.jsx:63:27
+ ❯ node_modules/@testing-library/react/dist/act-compat.js:47:24
+ ❯ process.env.NODE_ENV.exports.act node_modules/react/cjs/react.development.js:890:22
+ ❯ Proxy.<anonymous> node_modules/@testing-library/react/dist/act-compat.js:46:25
+ ❯ start src/components/AppShell.draft.test.jsx:63:5
+ ❯ src/components/AppShell.draft.test.jsx:210:30
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/26]⎯
+
+ FAIL  src/components/AppShell.draft.test.jsx > draftCommunityAppeal from WebMCP to the page > uses one coordinator for draft and message requests, including a read already in flight
+AssertionError: registered draftCommunityAppeal: expected undefined to be defined
+ ❯ tool src/components/AppShell.draft.test.jsx:58:41
+     56|   const tool = (name = 'draftCommunityAppeal') => {
+     57|     const found = register.mock.calls.find(([item]) => item.name === n…
+     58|     expect(found, `registered ${name}`).toBeDefined();
+       |                                         ^
+     59|     return found;
+     60|   };
+ ❯ src/components/AppShell.draft.test.jsx:63:27
+ ❯ node_modules/@testing-library/react/dist/act-compat.js:47:24
+ ❯ process.env.NODE_ENV.exports.act node_modules/react/cjs/react.development.js:890:22
+ ❯ Proxy.<anonymous> node_modules/@testing-library/react/dist/act-compat.js:46:25
+ ❯ start src/components/AppShell.draft.test.jsx:63:5
+ ❯ src/components/AppShell.draft.test.jsx:221:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/26]⎯
+
+ FAIL  src/components/AppShell.draft.test.jsx > draftCommunityAppeal from WebMCP to the page > a draft supersedes a message waiting for a token and prevents the late post
+AssertionError: registered draftCommunityAppeal: expected undefined to be defined
+ ❯ tool src/components/AppShell.draft.test.jsx:58:41
+     56|   const tool = (name = 'draftCommunityAppeal') => {
+     57|     const found = register.mock.calls.find(([item]) => item.name === n…
+     58|     expect(found, `registered ${name}`).toBeDefined();
+       |                                         ^
+     59|     return found;
+     60|   };
+ ❯ src/components/AppShell.draft.test.jsx:63:27
+ ❯ node_modules/@testing-library/react/dist/act-compat.js:47:24
+ ❯ process.env.NODE_ENV.exports.act node_modules/react/cjs/react.development.js:890:22
+ ❯ Proxy.<anonymous> node_modules/@testing-library/react/dist/act-compat.js:46:25
+ ❯ start src/components/AppShell.draft.test.jsx:63:5
+ ❯ src/components/AppShell.draft.test.jsx:242:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/26]⎯
+
+ FAIL  src/components/AppShell.draft.test.jsx > draftCommunityAppeal from WebMCP to the page > unmount invalidates preview and detached tool calls cannot restart it
+ FAIL  src/components/AppShell.draft.test.jsx > draftCommunityAppeal from WebMCP to the page > unmount invalidates fetch and detached tool calls cannot restart it
+AssertionError: registered draftCommunityAppeal: expected undefined to be defined
+ ❯ tool src/components/AppShell.draft.test.jsx:58:41
+     56|   const tool = (name = 'draftCommunityAppeal') => {
+     57|     const found = register.mock.calls.find(([item]) => item.name === n…
+     58|     expect(found, `registered ${name}`).toBeDefined();
+       |                                         ^
+     59|     return found;
+     60|   };
+ ❯ src/components/AppShell.draft.test.jsx:252:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/26]⎯
+
+ FAIL  src/components/AppShell.draft.test.jsx > draftCommunityAppeal from WebMCP to the page > execution abort before stops the invocation
+ FAIL  src/components/AppShell.draft.test.jsx > draftCommunityAppeal from WebMCP to the page > execution abort preview stops the invocation
+ FAIL  src/components/AppShell.draft.test.jsx > draftCommunityAppeal from WebMCP to the page > execution abort fetch stops the invocation
+AssertionError: registered draftCommunityAppeal: expected undefined to be defined
+ ❯ tool src/components/AppShell.draft.test.jsx:58:41
+     56|   const tool = (name = 'draftCommunityAppeal') => {
+     57|     const found = register.mock.calls.find(([item]) => item.name === n…
+     58|     expect(found, `registered ${name}`).toBeDefined();
+       |                                         ^
+     59|     return found;
+     60|   };
+ ❯ src/components/AppShell.draft.test.jsx:63:27
+ ❯ node_modules/@testing-library/react/dist/act-compat.js:47:24
+ ❯ process.env.NODE_ENV.exports.act node_modules/react/cjs/react.development.js:890:22
+ ❯ Proxy.<anonymous> node_modules/@testing-library/react/dist/act-compat.js:46:25
+ ❯ start src/components/AppShell.draft.test.jsx:63:5
+ ❯ src/components/AppShell.draft.test.jsx:272:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/26]⎯
+
+ FAIL  src/hooks/useAgentTools.read.test.jsx > HW2 read tools through the real WebMCP adapter and hook > registers five tools once and keeps registration stable across messages, filter and page updates
+AssertionError: expected [ 'searchEvidenceClips', …(3) ] to deeply equal [ 'searchEvidenceClips', …(4) ]
+
+- Expected
++ Received
+
+  [
+    "searchEvidenceClips",
+    "sendSupportMessage",
+    "queryEvidenceTelemetry",
+    "compareBanTimeline",
+-   "draftCommunityAppeal",
+  ]
+
+ ❯ src/hooks/useAgentTools.read.test.jsx:51:46
+     49|   it('registers five tools once and keeps registration stable across m…
+     50|     const view = mount();
+     51|     expect(tools().map((tool) => tool.name)).toEqual([
+       |                                              ^
+     52|       'searchEvidenceClips', 'sendSupportMessage', 'queryEvidenceTelem…
+     53|     ]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/26]⎯
+
+ FAIL  src/hooks/useAgentTools.test.jsx > useAgentTools > registers all five tools once on mount
+AssertionError: expected [ 'searchEvidenceClips', …(3) ] to deeply equal [ 'searchEvidenceClips', …(4) ]
+
+- Expected
++ Received
+
+  [
+    "searchEvidenceClips",
+    "sendSupportMessage",
+    "queryEvidenceTelemetry",
+    "compareBanTimeline",
+-   "draftCommunityAppeal",
+  ]
+
+ ❯ src/hooks/useAgentTools.test.jsx:77:19
+     75|     expect(registerSpy).toHaveBeenCalledTimes(1);
+     76|     const names = registerSpy.mock.calls[0][0].map((tool) => tool.name…
+     77|     expect(names).toEqual(['searchEvidenceClips', 'sendSupportMessage'…
+       |                   ^
+     78|   });
+     79|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/26]⎯
+
+ FAIL  src/hooks/useAgentTools.test.jsx > useAgentTools > shows the message and posts only after the human approves
+AssertionError: expected "vi.fn()" to be called with arguments: [ 'evidence-discussion', …(3) ]
+
+Received:
+
+  1st vi.fn() call:
+
+  [
+    "evidence-discussion",
+    "Please review clip 3",
+    "token-123",
+-   Any<AbortSignal>,
+  ]
+
+
+Number of calls: 1
+
+ ❯ src/hooks/useAgentTools.test.jsx:106:21
+    104|     fireEvent.click(view.getByText('approve'));
+    105|     expect(await pending).toEqual({ status: 'sent' });
+    106|     expect(postSpy).toHaveBeenCalledWith('evidence-discussion', 'Pleas…
+       |                     ^
+    107|     expect(view.getByText('no request')).toBeTruthy();
+    108|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/26]⎯
+
+ FAIL  src/hooks/useAuth.test.jsx > auth session generation > retains logout/login transitions even when React batches the same UID into one render
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/hooks/useAuth.test.jsx:18:38
+     16|     act(() => observer.callback({ uid: 'A' }));
+     17|     const before = view.result.current.generation;
+     18|     expect(Number.isInteger(before)).toBe(true);
+       |                                      ^
+     19|     act(() => {
+     20|       observer.callback(null);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/26]⎯
+
+ FAIL  src/context/appReducer.test.js > initialState > matches the state contract
+AssertionError: expected { theme: 'dark', …(8) } to deeply equal { theme: 'dark', …(9) }
+
+- Expected
++ Received
+
+@@ -1,9 +1,8 @@
+  {
+    "activeRoom": "evidence-discussion",
+    "activeTab": "reels",
+-   "appealDraft": null,
+    "currentPage": 1,
+    "evidenceList": [],
+    "filterStage": "",
+    "filterTag": "",
+    "messages": [],
+
+ ❯ src/context/appReducer.test.js:6:26
+      4| describe('initialState', () => {
+      5|   it('matches the state contract', () => {
+      6|     expect(initialState).toEqual({
+       |                          ^
+      7|       theme: 'dark',
+      8|       activeTab: 'reels',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/26]⎯
+
+ FAIL  src/context/appReducer.test.js > appReducer > stages an allowlisted detached draft and preserves unrelated frozen state
+AssertionError: expected { theme: 'dark', …(8) } to deeply equal { theme: 'dark', …(9) }
+
+- Expected
++ Received
+
+@@ -1,16 +1,8 @@
+  {
+    "activeRoom": "evidence-discussion",
+    "activeTab": "reels",
+-   "appealDraft": {
+-     "body": "Simulated case",
+-     "ownerUid": "A",
+-     "reelId": "abcdef0123456789abcdef01",
+-     "simulated": true,
+-     "simulationLabel": "SIMULATED DATA - coursework only",
+-     "title": "Review",
+-   },
+    "currentPage": 1,
+    "evidenceList": [],
+    "filterStage": "",
+    "filterTag": "",
+    "messages": [],
+
+ ❯ src/context/appReducer.test.js:31:18
+     29|     const { secret: omitted, ...expected } = payload;
+     30|     expect(omitted).toBe('omit');
+     31|     expect(next).toEqual({ ...state, appealDraft: expected });
+       |                  ^
+     32|     expect(next.appealDraft).not.toBe(payload);
+     33|     expect(state.appealDraft).toBeNull();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/26]⎯
+
+ FAIL  src/context/appReducer.test.js > appReducer > replaces a draft and clears it without changing the prior state
+AssertionError: expected 'Old' to be 'New' // Object.is equality
+
+Expected: "New"
+Received: "Old"
+
+ ❯ src/context/appReducer.test.js:41:36
+     39|     const state = Object.freeze({ ...initialState, appealDraft: draft …
+     40|     const next = appReducer(state, { type: 'STAGE_APPEAL_DRAFT', paylo…
+     41|     expect(next.appealDraft.title).toBe('New');
+       |                                    ^
+     42|     expect(state.appealDraft.title).toBe('Old');
+     43|     expect(appReducer(state, { type: 'CLEAR_APPEAL_DRAFT' })).toEqual(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/26]⎯
+
+ FAIL  src/lib/draftContract.test.js > draft contract boundary > declares exactly schema D and a mutating local-draft tool
+AssertionError: expected {} to deeply equal { type: 'object', …(3) }
+
+- Expected
++ Received
+
+- {
+-   "additionalProperties": false,
+-   "properties": {
+-     "body": {
+-       "maxLength": 4000,
+-       "minLength": 1,
+-       "type": "string",
+-     },
+-     "reelId": {
+-       "pattern": "^[0-9a-fA-F]{24}$",
+-       "type": "string",
+-     },
+-     "title": {
+-       "maxLength": 120,
+-       "minLength": 1,
+-       "type": "string",
+-     },
+-   },
+-   "required": [
+-     "reelId",
+-     "title",
+-     "body",
+-   ],
+-   "type": "object",
+- }
++ {}
+
+ ❯ src/lib/draftContract.test.js:17:32
+     15|       }, required: ['reelId', 'title', 'body'], additionalProperties: …
+     16|     };
+     17|     expect(DRAFT_INPUT_SCHEMA).toEqual(schema);
+       |                                ^
+     18|     expect(createDraftCommunityAppealTool({})).toMatchObject({
+     19|       name: 'draftCommunityAppeal', inputSchema: schema, annotations: …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/26]⎯
+
+ FAIL  src/lib/draftContract.test.js > draft contract boundary > normalizes and freezes a detached snapshot using raw Unicode code-point bounds
+AssertionError: expected null to deeply equal { …(3) }
+
+- Expected:
+{
+  "body": "first
+second",
+  "reelId": "abcdef0123456789abcdef01",
+  "title": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+}
+
++ Received:
+null
+
+ ❯ src/lib/draftContract.test.js:26:22
+     24|     const raw = { reelId: id.toUpperCase(), title: ` ${'😀'.repeat(118…
+     25|     const snapshot = normalizeDraftInput(raw);
+     26|     expect(snapshot).toEqual({ reelId: id, title: '😀'.repeat(118), bo…
+       |                      ^
+     27|     expect(Object.isFrozen(snapshot)).toBe(true);
+     28|     raw.title = 'changed';
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/26]⎯
+
+
+ Test Files  8 failed (8)
+      Tests  35 failed | 18 passed (53)
+   Start at  12:48:26
+   Duration  2.37s (environment 65%, setup 15%, transform 12%, tests 4%, import 3%, worker 1%)
+
+
+Exit code: 1

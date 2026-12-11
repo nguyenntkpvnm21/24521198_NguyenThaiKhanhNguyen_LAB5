@@ -7,7 +7,7 @@ import useAgentTools from './useAgentTools.js';
 const { authState, cleanupSpy, postSpy, registerSpy } = vi.hoisted(() => {
   const cleanupSpy = vi.fn();
   return {
-    authState: { user: null },
+    authState: { user: null, ready: true, generation: 1 },
     cleanupSpy,
     postSpy: vi.fn(async () => ({ _id: 'm1' })),
     registerSpy: vi.fn(() => cleanupSpy),
@@ -67,14 +67,14 @@ describe('useAgentTools', () => {
     registerSpy.mockClear();
     cleanupSpy.mockClear();
     postSpy.mockClear();
-    authState.user = { getIdToken: async () => 'token-123' };
+    authState.user = { uid: 'A', getIdToken: async () => 'token-123' };
   });
 
-  it('registers all four tools once on mount', () => {
+  it('registers all five tools once on mount', () => {
     renderHarness();
     expect(registerSpy).toHaveBeenCalledTimes(1);
     const names = registerSpy.mock.calls[0][0].map((tool) => tool.name);
-    expect(names).toEqual(['searchEvidenceClips', 'sendSupportMessage', 'queryEvidenceTelemetry', 'compareBanTimeline']);
+    expect(names).toEqual(['searchEvidenceClips', 'sendSupportMessage', 'queryEvidenceTelemetry', 'compareBanTimeline', 'draftCommunityAppeal']);
   });
 
   it('runs the cleanup on unmount', () => {
@@ -103,7 +103,7 @@ describe('useAgentTools', () => {
     expect(postSpy).not.toHaveBeenCalled();
     fireEvent.click(view.getByText('approve'));
     expect(await pending).toEqual({ status: 'sent' });
-    expect(postSpy).toHaveBeenCalledWith('evidence-discussion', 'Please review clip 3', 'token-123');
+    expect(postSpy).toHaveBeenCalledWith('evidence-discussion', 'Please review clip 3', 'token-123', expect.any(AbortSignal));
     expect(view.getByText('no request')).toBeTruthy();
   });
 

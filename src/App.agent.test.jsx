@@ -25,11 +25,11 @@ describe('App agent tools', () => {
     vi.stubGlobal('fetch', () => new Promise(() => {}));
   });
 
-  it('registers all four WebMCP tools once on mount', () => {
+  it('registers all five WebMCP tools once on mount', () => {
     render(<App />);
     expect(registerSpy).toHaveBeenCalledTimes(1);
     const names = registerSpy.mock.calls[0][0].map((tool) => tool.name);
-    expect(names).toEqual(['searchEvidenceClips', 'sendSupportMessage', 'queryEvidenceTelemetry', 'compareBanTimeline']);
+    expect(names).toEqual(['searchEvidenceClips', 'sendSupportMessage', 'queryEvidenceTelemetry', 'compareBanTimeline', 'draftCommunityAppeal']);
   });
 
   it('removes the tools when the app unmounts', () => {

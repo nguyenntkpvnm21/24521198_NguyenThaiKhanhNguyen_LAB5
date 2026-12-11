@@ -46,20 +46,20 @@ describe('HW2 read tools through the real WebMCP adapter and hook', () => {
   });
   afterEach(() => { delete document.modelContext; });
 
-  it('registers four tools once and keeps registration stable across messages, filter and page updates', () => {
+  it('registers five tools once and keeps registration stable across messages, filter and page updates', () => {
     const view = mount();
     expect(tools().map((tool) => tool.name)).toEqual([
-      'searchEvidenceClips', 'sendSupportMessage', 'queryEvidenceTelemetry', 'compareBanTimeline',
+      'searchEvidenceClips', 'sendSupportMessage', 'queryEvidenceTelemetry', 'compareBanTimeline', 'draftCommunityAppeal',
     ]);
     fireEvent.click(view.getByText('change state'));
-    expect(register).toHaveBeenCalledTimes(4);
+    expect(register).toHaveBeenCalledTimes(5);
     expect(new Set(register.mock.calls.map(([, options]) => options.signal)).size).toBe(1);
   });
 
   it('reads MongoDB IDs while signed out without consent, state writes, chat or endorse', async () => {
     const view = mount();
     const before = view.container.querySelector('output').textContent;
-    const reads = tools().slice(2);
+    const reads = tools().slice(2, 4);
     expect(reads).toHaveLength(2);
     expect(await reads[0].execute({ reelId: id.toUpperCase() })).toEqual(telemetry);
     expect(await reads[1].execute({ reelId: id })).toEqual(timeline);
@@ -74,7 +74,7 @@ describe('HW2 read tools through the real WebMCP adapter and hook', () => {
     const late = [];
     fetch.mockImplementation(() => new Promise((resolve) => { late.push(resolve); }));
     const view = mount();
-    const reads = tools().slice(2);
+    const reads = tools().slice(2, 4);
     expect(reads).toHaveLength(2);
     const pending = reads.map((tool) => tool.execute({ reelId: id }));
     const executionSignals = fetch.mock.calls.map(([, options]) => options.signal);
