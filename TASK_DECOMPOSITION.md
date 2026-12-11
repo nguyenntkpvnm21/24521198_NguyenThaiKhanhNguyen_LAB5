@@ -215,6 +215,8 @@ HW3 final/deploy follow-up 2026-12-11: report/evidence commit **`a10556c`** buil
 
 HW3 submission packaging: người dùng yêu cầu tag rồi PDF sau khi main đã push. Annotated tag **`lab5-hw3-done`** được push, peeled commit **`00bcb9a820c288a5d0238efdca68b61f4df859a9`**; không di chuyển tag. Sau đó commit **`5f6f031`** (build đạt) thêm [PDF](reports/HW3_Report_24521198.pdf), [nguồn HTML](reports/HW3_Report_24521198.html), [checks](reports/HW3_Report_24521198.checks.json) và cập nhật liên kết tài liệu. PDF 4 trang, 6 screenshot gốc, repo/prompt/deploy/tag là hyperlink bấm được, tiếng Việt được render và kiểm tra hình ảnh qua Windows.Data.Pdf. Link prompt giữ đúng URL người dùng cung cấp; không tóm tắt nội dung share chưa đọc. PDF nằm trên main sau tag; WBS dùng docs commit riêng sau build, không chạy lại suite vì không thay source.
 
+Submission report content change theo yêu cầu mới: giữ nguyên các tên `reports/HW3_Report_24521198.pdf`, `.html`, `.checks.json`, link repo và link prompt; **ghi đè tại chỗ chữ/ảnh sang HW2**, không tạo report file mới. Commit **`e0f3173`** build đạt: PDF 4 trang, 5 ảnh HW2 gốc (native five-tool discovery, quota 429, panel 375/320px, Lighthouse 100), dùng đúng kết quả mốc HW2 457 tests/51 files. Ảnh mobile trích phần đầu trong bố cục PDF để dễ đọc, source PNG không sửa; checks/4 trang render đã kiểm tra. Consent USER CONFIRMED, native draft/dialog NOT VERIFIED giữ nguyên. Các liên kết tài liệu hiện có được ghi chú rõ; bản PDF HW3 trước thay đổi vẫn xem được tại commit `cb4268a` trong Git history, không tạo bản sao local. Không sửa app/package/audit/data hoặc di chuyển tag HW2/HW3. WBS dùng docs commit riêng sau build; không chạy lại suite cho thay đổi tài liệu.
+
 ## Ex 0.1 contract
 ```js
 /**
