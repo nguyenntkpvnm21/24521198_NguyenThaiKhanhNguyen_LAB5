@@ -1,0 +1,50 @@
+[
+  {
+    "file": "evidence/L5.83-live-WS-A-frames.png",
+    "at": "2026-12-11T13:35:34.401Z",
+    "tab": "A",
+    "selectedRequestId": "34516.7",
+    "tabs": [
+      "headers-component",
+      "payload",
+      "web-socket-frames",
+      "initiator",
+      "timing"
+    ],
+    "selectedTab": "web-socket-frames",
+    "scope": "Observed stable A socket; Messages shows actual transport/subscription frames, not a 20-chat-message run."
+  },
+  {
+    "file": "evidence/L5.83-live-HTTP-401.png",
+    "at": "2026-12-11T13:37:24.137Z",
+    "statuses": [
+      401,
+      401,
+      401,
+      401
+    ],
+    "requestIds": [
+      "34516.12",
+      "34516.13",
+      "34516.14",
+      "34516.15"
+    ],
+    "selectedTab": "Network request table, details closed",
+    "scope": "Actual four POST 401 rows only; response messages are in live-auth.json. No request headers or Authorization values displayed."
+  },
+  {
+    "file": "evidence/L5.83-live-WS-B-frames.png",
+    "at": "2026-12-11T13:35:37.320Z",
+    "tab": "B",
+    "selectedRequestId": "29756.19",
+    "tabs": [
+      "headers-component",
+      "payload",
+      "web-socket-frames",
+      "initiator",
+      "timing"
+    ],
+    "selectedTab": "web-socket-frames",
+    "scope": "Current B socket after returning from A; the preceding A row is closed. Original B subscription is preserved in raw CDP log but was not retained in this native DevTools Network model."
+  }
+]

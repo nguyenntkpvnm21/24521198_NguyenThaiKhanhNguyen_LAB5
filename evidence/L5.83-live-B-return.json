@@ -1,0 +1,49 @@
+{
+  "start": "2026-12-11T13:33:05.142Z",
+  "purpose": "Additional real B -> A -> B room-switch evidence and native Network frame screenshot; not a 20-message run.",
+  "sockets": [
+    {
+      "requestId": "29756.16",
+      "kind": "pusher",
+      "host": "ws-ap1.pusher.com",
+      "createdAt": "2026-12-11T13:27:39.413Z",
+      "open": false,
+      "frames": [],
+      "handshakeStatus": 101,
+      "socketId": "44056.13157463",
+      "closedAt": "2026-12-11T13:33:05.356Z"
+    },
+    {
+      "requestId": "29756.19",
+      "createdAt": "2026-12-11T13:33:05.176Z",
+      "open": true,
+      "frames": [
+        {
+          "event": "pusher:connection_established",
+          "direction": "received",
+          "socketId": "44082.13226596"
+        },
+        {
+          "event": "pusher:subscribe",
+          "direction": "sent",
+          "channel": "room-hen-ho-nhung-khong-yeu"
+        },
+        {
+          "event": "pusher_internal:subscription_succeeded",
+          "direction": "received",
+          "channel": "room-hen-ho-nhung-khong-yeu"
+        }
+      ],
+      "handshakeStatus": 101,
+      "socketId": "44082.13226596"
+    }
+  ],
+  "maxActivePusher": 2,
+  "activeAtEnd": 1,
+  "end": "2026-12-11T13:33:10.190Z",
+  "room": {
+    "room": "Hen Ho Nhung Khong Yeu",
+    "messages": 0
+  },
+  "countingCaveat": "maxActivePusher here counts handshakes until Network.webSocketClosed, including a closing transport. The recorded peak 2 is overlapping unfinished Network requests, not a native readyState OPEN measurement. See L5.83-native-websocket-states.json for actual readyState samples. No 20-message claim."
+}

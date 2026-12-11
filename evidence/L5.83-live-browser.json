@@ -1,0 +1,242 @@
+{
+  "date": "2026-12-11",
+  "frontend": "http://localhost:5173/",
+  "backend": "http://127.0.0.1:3001",
+  "frontendMode": "Real production dist via vite preview on the configured origin; no Vite HMR socket.",
+  "monitoring": "CDP Network enabled on about:blank before each page navigation; no request headers, credentials or arbitrary chat bodies saved.",
+  "start": "2026-12-11T13:27:12.652Z",
+  "runMarker": "[SIMULATED HW3 L5.83 2026-12-11T13:27:12.654Z]",
+  "tabs": [
+    {
+      "name": "A",
+      "targetId": "BC5962DA28AEFCC72D994813F8833FE0",
+      "selectedRoom": "evidence-discussion",
+      "sockets": [
+        {
+          "requestId": "34516.7",
+          "kind": "pusher",
+          "host": "ws-ap1.pusher.com",
+          "createdAt": "2026-12-11T13:27:13.231Z",
+          "open": true,
+          "frames": [
+            {
+              "at": "2026-12-11T13:27:13.444Z",
+              "direction": "received",
+              "event": "pusher:connection_established",
+              "socketId": "44170.13145862"
+            },
+            {
+              "at": "2026-12-11T13:27:13.445Z",
+              "direction": "sent",
+              "event": "pusher:subscribe",
+              "channel": "room-evidence-discussion"
+            },
+            {
+              "at": "2026-12-11T13:27:13.497Z",
+              "direction": "received",
+              "event": "pusher_internal:subscription_succeeded",
+              "channel": "room-evidence-discussion"
+            }
+          ],
+          "handshakeStatus": 101,
+          "socketId": "44170.13145862"
+        }
+      ],
+      "http": [
+        {
+          "requestId": "34516.8",
+          "path": "/api/v2/rooms/evidence-discussion/messages",
+          "status": 200,
+          "at": "2026-12-11T13:27:13.655Z"
+        },
+        {
+          "requestId": "34516.11",
+          "path": "/api/v2/rooms/evidence-discussion/messages",
+          "status": 200,
+          "at": "2026-12-11T13:27:42.475Z"
+        }
+      ],
+      "maxActivePusher": 1,
+      "initialState": {
+        "signedIn": false,
+        "signInVisible": true,
+        "activeRoom": [
+          "Community Appeal Hub"
+        ],
+        "messageCount": 12,
+        "simulationLabel": true,
+        "demoTexts": []
+      },
+      "beforeSwitchState": {
+        "signedIn": false,
+        "signInVisible": true,
+        "activeRoom": [
+          "Community Appeal Hub"
+        ],
+        "messageCount": 12,
+        "simulationLabel": true,
+        "demoTexts": []
+      },
+      "activeBeforeSwitch": 1,
+      "activeAtEnd": 1
+    },
+    {
+      "name": "B",
+      "targetId": "1A57F9FEAAA84FEE8F198704EC74E7FC",
+      "selectedRoom": "hen-ho-nhung-khong-yeu",
+      "sockets": [
+        {
+          "requestId": "29756.7",
+          "kind": "pusher",
+          "host": "ws-ap1.pusher.com",
+          "createdAt": "2026-12-11T13:27:13.845Z",
+          "open": false,
+          "frames": [],
+          "frameError": true,
+          "closedAt": "2026-12-11T13:27:13.871Z"
+        },
+        {
+          "requestId": "29756.9",
+          "kind": "pusher",
+          "host": "ws-ap1.pusher.com",
+          "createdAt": "2026-12-11T13:27:13.869Z",
+          "open": false,
+          "frames": [
+            {
+              "at": "2026-12-11T13:27:14.108Z",
+              "direction": "received",
+              "event": "pusher:connection_established",
+              "socketId": "44053.13190997"
+            },
+            {
+              "at": "2026-12-11T13:27:14.134Z",
+              "direction": "sent",
+              "event": "pusher:subscribe",
+              "channel": "room-hen-ho-nhung-khong-yeu"
+            },
+            {
+              "at": "2026-12-11T13:27:14.173Z",
+              "direction": "received",
+              "event": "pusher_internal:subscription_succeeded",
+              "channel": "room-hen-ho-nhung-khong-yeu"
+            }
+          ],
+          "handshakeStatus": 101,
+          "socketId": "44053.13190997",
+          "closedAt": "2026-12-11T13:27:39.440Z"
+        },
+        {
+          "requestId": "29756.16",
+          "kind": "pusher",
+          "host": "ws-ap1.pusher.com",
+          "createdAt": "2026-12-11T13:27:39.413Z",
+          "open": true,
+          "frames": [
+            {
+              "at": "2026-12-11T13:27:39.551Z",
+              "direction": "received",
+              "event": "pusher:connection_established",
+              "socketId": "44056.13157463"
+            },
+            {
+              "at": "2026-12-11T13:27:39.551Z",
+              "direction": "sent",
+              "event": "pusher:subscribe",
+              "channel": "room-evidence-discussion"
+            },
+            {
+              "at": "2026-12-11T13:27:39.596Z",
+              "direction": "received",
+              "event": "pusher_internal:subscription_succeeded",
+              "channel": "room-evidence-discussion"
+            }
+          ],
+          "handshakeStatus": 101,
+          "socketId": "44056.13157463"
+        }
+      ],
+      "http": [
+        {
+          "requestId": "29756.10",
+          "path": "/api/v2/rooms/hen-ho-nhung-khong-yeu/messages",
+          "status": 200,
+          "at": "2026-12-11T13:27:14.233Z"
+        },
+        {
+          "requestId": "29756.17",
+          "path": "/api/v2/rooms/evidence-discussion/messages",
+          "status": 200,
+          "at": "2026-12-11T13:27:39.467Z"
+        },
+        {
+          "requestId": "29756.18",
+          "path": "/api/v2/rooms/hen-ho-nhung-khong-yeu/messages",
+          "status": 200,
+          "at": "2026-12-11T13:27:42.531Z"
+        }
+      ],
+      "maxActivePusher": 1,
+      "initialState": {
+        "signedIn": false,
+        "signInVisible": true,
+        "activeRoom": [
+          "Hen Ho Nhung Khong Yeu"
+        ],
+        "messageCount": 0,
+        "simulationLabel": true,
+        "demoTexts": []
+      },
+      "beforeSwitchState": {
+        "signedIn": false,
+        "signInVisible": true,
+        "activeRoom": [
+          "Hen Ho Nhung Khong Yeu"
+        ],
+        "messageCount": 0,
+        "simulationLabel": true,
+        "demoTexts": []
+      },
+      "activeBeforeSwitch": 1,
+      "afterSwitchState": {
+        "signedIn": false,
+        "signInVisible": true,
+        "activeRoom": [
+          "Community Appeal Hub"
+        ],
+        "messageCount": 12,
+        "simulationLabel": true,
+        "demoTexts": []
+      },
+      "activeAtEnd": 1
+    }
+  ],
+  "sent": [],
+  "authenticatedSessionAccess": {
+    "existingOrdinaryChrome": {
+      "running": true,
+      "remoteDebuggingPort": false,
+      "access": "NOT ACCESSIBLE through available tools; not restarted, modified or inspected for credentials."
+    },
+    "loginRetried": false,
+    "controlledProfileSignedIn": false
+  },
+  "browser": "Chrome/158.0.8127.108",
+  "observationStart": "2026-12-11T13:27:19.091Z",
+  "blocked": "Authenticated ordinary Chrome has no CDP endpoint; available controlled profile is signed out. No Google retry, auth injection, direct MongoDB insert, mock or synthetic Pusher event was used. Zero numbered messages sent.",
+  "switchStart": "2026-12-11T13:27:39.399Z",
+  "realHistory": {
+    "roomACount": 12,
+    "roomBCount": 0,
+    "overlapIds": [],
+    "afterSwitchADemoCount": 0
+  },
+  "end": "2026-12-11T13:27:42.704Z",
+  "result": {
+    "steadyStateSocketObservation": "PASS for observed interval only",
+    "numberedMessagesSent": 0,
+    "twentyMessageRun": "BLOCKED / NOT VERIFIED",
+    "crossRoomDeliveryOfTwenty": "NOT VERIFIED",
+    "sameRoomHistoryRead": "Observed actual history after tab B selected A; if no demo messages were sent, does not prove 20-message history."
+  },
+  "socketCountingDefinition": "CDP handshake-to-Network.webSocketClosed lifetimes, not native readyState OPEN. Steady interval observations only; actual readyState sampling is recorded separately in L5.83-native-websocket-states.json. Closing requests must not be counted as OPEN solely because the Network close event has not arrived."
+}

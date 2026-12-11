@@ -1,0 +1,257 @@
+{
+  "start": "2026-12-11T13:36:18.021Z",
+  "method": "Read actual native WebSocket instances with CDP Runtime.queryObjects(WebSocket.prototype), then readyState via callFunctionOn. No constructor wrapper, injected socket, mock or source change. Counts are time samples, not proof of an unauthenticated 20-message run.",
+  "states": {
+    "0": "CONNECTING",
+    "1": "OPEN",
+    "2": "CLOSING",
+    "3": "CLOSED"
+  },
+  "samples": [
+    {
+      "at": "2026-12-11T13:36:18.193Z",
+      "phase": "before-switch",
+      "tabs": [
+        {
+          "tab": "A",
+          "open": 1,
+          "connecting": 0,
+          "closing": 0,
+          "closed": 0
+        },
+        {
+          "tab": "B",
+          "open": 1,
+          "connecting": 0,
+          "closing": 0,
+          "closed": 0
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T13:36:18.507Z",
+      "phase": "before-switch",
+      "tabs": [
+        {
+          "tab": "A",
+          "open": 1,
+          "connecting": 0,
+          "closing": 0,
+          "closed": 0
+        },
+        {
+          "tab": "B",
+          "open": 1,
+          "connecting": 0,
+          "closing": 0,
+          "closed": 0
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T13:36:18.826Z",
+      "phase": "before-switch",
+      "tabs": [
+        {
+          "tab": "A",
+          "open": 1,
+          "connecting": 0,
+          "closing": 0,
+          "closed": 0
+        },
+        {
+          "tab": "B",
+          "open": 1,
+          "connecting": 0,
+          "closing": 0,
+          "closed": 0
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T13:36:19.131Z",
+      "phase": "B-to-A",
+      "tabs": [
+        {
+          "tab": "A",
+          "open": 1,
+          "connecting": 0,
+          "closing": 0,
+          "closed": 0
+        },
+        {
+          "tab": "B",
+          "open": 1,
+          "connecting": 0,
+          "closing": 0,
+          "closed": 1
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T13:36:19.433Z",
+      "phase": "B-to-A",
+      "tabs": [
+        {
+          "tab": "A",
+          "open": 1,
+          "connecting": 0,
+          "closing": 0,
+          "closed": 0
+        },
+        {
+          "tab": "B",
+          "open": 1,
+          "connecting": 0,
+          "closing": 0,
+          "closed": 0
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T13:36:19.723Z",
+      "phase": "B-to-A",
+      "tabs": [
+        {
+          "tab": "A",
+          "open": 1,
+          "connecting": 0,
+          "closing": 0,
+          "closed": 0
+        },
+        {
+          "tab": "B",
+          "open": 1,
+          "connecting": 0,
+          "closing": 0,
+          "closed": 0
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T13:36:20.048Z",
+      "phase": "B-to-A",
+      "tabs": [
+        {
+          "tab": "A",
+          "open": 1,
+          "connecting": 0,
+          "closing": 0,
+          "closed": 0
+        },
+        {
+          "tab": "B",
+          "open": 1,
+          "connecting": 0,
+          "closing": 0,
+          "closed": 0
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T13:36:20.363Z",
+      "phase": "A-to-B",
+      "tabs": [
+        {
+          "tab": "A",
+          "open": 1,
+          "connecting": 0,
+          "closing": 0,
+          "closed": 0
+        },
+        {
+          "tab": "B",
+          "open": 0,
+          "connecting": 1,
+          "closing": 0,
+          "closed": 1
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T13:36:20.658Z",
+      "phase": "A-to-B",
+      "tabs": [
+        {
+          "tab": "A",
+          "open": 1,
+          "connecting": 0,
+          "closing": 0,
+          "closed": 0
+        },
+        {
+          "tab": "B",
+          "open": 1,
+          "connecting": 0,
+          "closing": 0,
+          "closed": 0
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T13:36:20.943Z",
+      "phase": "A-to-B",
+      "tabs": [
+        {
+          "tab": "A",
+          "open": 1,
+          "connecting": 0,
+          "closing": 0,
+          "closed": 0
+        },
+        {
+          "tab": "B",
+          "open": 1,
+          "connecting": 0,
+          "closing": 0,
+          "closed": 0
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T13:36:21.230Z",
+      "phase": "A-to-B",
+      "tabs": [
+        {
+          "tab": "A",
+          "open": 1,
+          "connecting": 0,
+          "closing": 0,
+          "closed": 0
+        },
+        {
+          "tab": "B",
+          "open": 1,
+          "connecting": 0,
+          "closing": 0,
+          "closed": 0
+        }
+      ]
+    },
+    {
+      "at": "2026-12-11T13:36:21.528Z",
+      "phase": "A-to-B",
+      "tabs": [
+        {
+          "tab": "A",
+          "open": 1,
+          "connecting": 0,
+          "closing": 0,
+          "closed": 0
+        },
+        {
+          "tab": "B",
+          "open": 1,
+          "connecting": 0,
+          "closing": 0,
+          "closed": 0
+        }
+      ]
+    }
+  ],
+  "end": "2026-12-11T13:36:21.661Z",
+  "maxNativeOpen": {
+    "A": 1,
+    "B": 1
+  }
+}

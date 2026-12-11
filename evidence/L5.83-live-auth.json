@@ -1,0 +1,70 @@
+{
+  "date": "2026-12-11",
+  "method": "Real browser HTTP POST to the running Firebase-guarded Express API; actual primary MongoDB countDocuments before/after for each exact unique submitted text. No models/verifier/fetch stubs, no valid token extraction or auth injection.",
+  "start": "2026-12-11T13:28:47.241Z",
+  "checks": [
+    {
+      "roomId": "evidence-discussion",
+      "authorization": "missing",
+      "method": "POST",
+      "path": "/api/v2/rooms/evidence-discussion/messages",
+      "text": "[SIMULATED HW3 L5.83 2026-12-11T13:27:12.654Z] auth-missing-evidence-discussion",
+      "beforeCount": 0,
+      "httpStatus": 401,
+      "error": "Missing bearer token",
+      "afterCount": 0,
+      "pass": true,
+      "at": "2026-12-11T13:28:48.646Z"
+    },
+    {
+      "roomId": "evidence-discussion",
+      "authorization": "invalid",
+      "method": "POST",
+      "path": "/api/v2/rooms/evidence-discussion/messages",
+      "text": "[SIMULATED HW3 L5.83 2026-12-11T13:27:12.654Z] auth-invalid-evidence-discussion",
+      "beforeCount": 0,
+      "httpStatus": 401,
+      "error": "Invalid or expired token",
+      "afterCount": 0,
+      "pass": true,
+      "at": "2026-12-11T13:28:48.827Z"
+    },
+    {
+      "roomId": "hen-ho-nhung-khong-yeu",
+      "authorization": "missing",
+      "method": "POST",
+      "path": "/api/v2/rooms/hen-ho-nhung-khong-yeu/messages",
+      "text": "[SIMULATED HW3 L5.83 2026-12-11T13:27:12.654Z] auth-missing-hen-ho-nhung-khong-yeu",
+      "beforeCount": 0,
+      "httpStatus": 401,
+      "error": "Missing bearer token",
+      "afterCount": 0,
+      "pass": true,
+      "at": "2026-12-11T13:28:48.980Z"
+    },
+    {
+      "roomId": "hen-ho-nhung-khong-yeu",
+      "authorization": "invalid",
+      "method": "POST",
+      "path": "/api/v2/rooms/hen-ho-nhung-khong-yeu/messages",
+      "text": "[SIMULATED HW3 L5.83 2026-12-11T13:27:12.654Z] auth-invalid-hen-ho-nhung-khong-yeu",
+      "beforeCount": 0,
+      "httpStatus": 401,
+      "error": "Invalid or expired token",
+      "afterCount": 0,
+      "pass": true,
+      "at": "2026-12-11T13:28:49.130Z"
+    }
+  ],
+  "actualDatabaseConnected": true,
+  "roomCountsBefore": {
+    "evidence-discussion": 12,
+    "hen-ho-nhung-khong-yeu": 0
+  },
+  "roomCountsAfter": {
+    "evidence-discussion": 12,
+    "hen-ho-nhung-khong-yeu": 0
+  },
+  "pass": true,
+  "end": "2026-12-11T13:28:49.201Z"
+}
