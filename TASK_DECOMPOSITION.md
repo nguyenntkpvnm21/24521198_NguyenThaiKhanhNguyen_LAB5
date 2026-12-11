@@ -72,7 +72,7 @@
 
 ## Homework 2: Agentic evidence and local appeal copilot
 
-Contract: [HW2_CONTRACT.md](HW2_CONTRACT.md). L5.50, L5.51 and L5.52 are complete: the model, telemetry DTO/statistics, and timeline DTO/service slices below satisfy the simulated reel data boundary. Tasks from L5.53 onward remain open; no route, limiter, fixture updater, tool, or UI task is completed by this boundary work.
+Contract: [HW2_CONTRACT.md](HW2_CONTRACT.md). L5.50-L5.52 and L5.55-L5.58 are complete: the simulated model/DTO boundary and the two read APIs with a shared server quota are verified below. Fixture work L5.53/L5.54 and all tasks from L5.59 onward remain open; no seed, tool, UI, or discovery-file work is completed by the read API task.
 
 Execution rule: one numbered item per subsequent prompt. Complete a red-test item and capture the expected failure before its separate implementation item. Keep atomic commits, build every commit, and commit CSS before JSX imports it. Recheck current WebMCP documentation and target-browser capabilities before the lifecycle implementation/native demo. Do not push or tag without a later explicit request.
 
@@ -87,10 +87,15 @@ Execution rule: one numbered item per subsequent prompt. Complete a red-test ite
   - [x] Timeline DTO/service slice: implement pure `toTimelineDto` in `server/services/timelineDto.js`; normalize MongoDB IDs, project only contract fields, serialize persisted Dates as ISO UTC, calculate delta/relation with inclusive boundaries, return DATA_UNAVAILABLE for missing simulation and a safe INTERNAL_ERROR for malformed stored data. Verification: all 18 new tests and the full 352/352 tests across 40 files pass; lint/build pass. No query/write, network request, current-time access, data generation, contract/model/telemetry/package/audit change, route, limiter, seed, tool, or UI was added in this slice. Together with the completed model and telemetry slices this completes L5.51/L5.52 only.
 - [ ] L5.53 Add failing tests for an opt-in, repeatable simulated FPS-sample/timeline fixture updater that targets existing MongoDB reels, stores fixed data without random or scalar-generated series, and preserves scalar telemetry/endorsements/signatures
 - [ ] L5.54 Implement the additive fixture updater from L5.53; do not reset/reseed live collections as part of implementation
-- [ ] L5.55 Add failing tests for the shared server-side rolling read quota (100 combined reads/IP/60 seconds, concurrency, boundary expiry, Retry-After, bucket cleanup)
-- [ ] L5.56 Implement the single-process shared limiter from L5.55 with an injected test clock
-- [ ] L5.57 Add failing route tests for GET /api/v2/reels/:id/telemetry and GET /api/v2/reels/:id/timeline (available/insufficient-sample DTO branches, corrupt-series 500 without partial fallback, shared quota, CORS Retry-After exposure, 400/404/429/500, legacy regressions)
-- [ ] L5.58 Implement the two simulated read routes from L5.57 through the existing reels router and shared limiter
+- [x] L5.55 Add failing tests for the shared server-side rolling read quota (100 combined reads/IP/60 seconds, concurrency, boundary expiry, Retry-After, bucket cleanup)
+- [x] L5.56 Implement the single-process shared limiter from L5.55 with an injected test clock
+- [x] L5.57 Add failing route tests for GET /api/v2/reels/:id/telemetry and GET /api/v2/reels/:id/timeline (available/insufficient-sample DTO branches, corrupt-series 500 without partial fallback, shared quota, CORS Retry-After exposure, 400/404/429/500, legacy regressions)
+- [x] L5.58 Implement the two simulated read routes from L5.57 through the existing reels router and shared limiter
+
+Read API evidence for L5.55-L5.58: [captured pre-implementation output](evidence/L5.55-L5.57-read-api-red.txt) shows 23 failed tests with successful import/setup. `server/lib/readQuota.test.js` now passes all 5 clock-driven limiter tests; `server/reelsRead.test.js` passes all 18 model-stub HTTP tests, including 50+50 mixed reads, a held-database 101-request concurrency check, exact expiry, separate peer IPs/app instances, ignored forwarding-header spoofing, charged 404/500 results, and uncharged legacy list/endorse/chat calls. No MongoDB connection or write was used.
+
+Implementation: one `createReadQuota({ now })` instance per `createApp`, shared only by the two new read routes; synchronous reservation before `findById(...).lean()`, lazy expiry cleanup without a timer, DTO reuse, safe error envelopes, and Retry-After exposed via CORS. Default trust proxy is unchanged. Verification: all 375 tests across 42 files pass, lint/build pass with only the existing render-counter warning. Contract, models, DTO services, seed, packages, audit, tool/UI, and discovery files were unchanged; no push was performed.
+
 - [ ] L5.59 Add failing tests for the shared HW2 client boundary (R/D schemas and runtime guards, sampleCount/stability branch consistency, finite statistics and range invariants, response validation, safe error mapping, cancellation)
 - [ ] L5.60 Implement the shared client boundary from L5.59 without adding a validation package
 - [ ] L5.61 Add failing tests for queryEvidenceTelemetry (read-only metadata, MongoDB reelId, correct endpoint, preserved scalar fields, fixed-sample descriptive statistics, insufficient-sample branch, corrupt-data errors without fabrication, abort)
