@@ -1,0 +1,461 @@
+L5.55/L5.57 HW2 shared read quota and API red-test evidence; baseline: 26020cc
+Command: npm.cmd test -- server/lib/readQuota.test.js server/reelsRead.test.js
+A limiter contract skeleton is exported; the existing app has no HW2 read routes yet.
+Tests use fixed clocks, model/query stubs, and local HTTP requests only; no MongoDB connection or writes.
+
+
+> lab5@0.0.0 test
+> vitest run server/lib/readQuota.test.js server/reelsRead.test.js
+
+
+ RUN  v5.1.1 D:/web-lab-5/lab5
+
+ ❯ server/lib/readQuota.test.js (5 tests | 5 failed) 25ms
+   ❯ shared HW2 read quota (5)
+     × reserves 100 slots synchronously and rejects request 101 17ms
+     × expires at exactly 60000ms and rejected requests do not extend the window 1ms
+     × uses a rolling window and expires only the oldest slots 1ms
+     × keeps different IP budgets independent 1ms
+     × lazily removes expired IP buckets while retaining active buckets 2ms
+ ❯ server/reelsRead.test.js (18 tests | 18 failed) 2769ms
+   ❯ HW2 read API DTOs and errors (11)
+     × returns public telemetry with the exact DTO and normalizes the lookup ID 65ms
+     × returns legacy telemetry with insufficient samples and the sync offset default 8ms
+     × returns the public timeline DTO with ISO UTC dates and no extra fields 6ms
+     × rejects invalid IDs before reading the clock, charging quota, or querying 6ms
+     × returns REEL_NOT_FOUND for a missing reel on telemetry 12ms
+     × returns REEL_NOT_FOUND for a missing reel on timeline 13ms
+     × distinguishes a missing timeline from a missing reel 7ms
+     × returns the safe service error for corrupt telemetry data 4ms
+     × returns the safe service error for corrupt timeline data 6ms
+     × returns a safe envelope when the telemetry lookup fails 5ms
+     × returns a safe envelope when the timeline lookup fails 6ms
+   ❯ HW2 shared quota integration (7)
+     × admits 50 telemetry + 50 timeline reads, then rejects without a DB call and exposes Retry-After 240ms
+     × admits reads again at exactly the 60000ms expiry 79ms
+     × isolates actual peer IPs without trusting X-Forwarded-For 107ms
+     × owns a separate quota per createApp instance 79ms
+     × reserves slots before awaiting the database under concurrent requests 2025ms
+     × charges admitted 404/500 results without refunding their slots 7ms
+     × keeps list, authenticated endorse, and chat outside the HW2 read quota 80ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 23 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  server/reelsRead.test.js > HW2 read API DTOs and errors > returns public telemetry with the exact DTO and normalizes the lookup ID
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ server/reelsRead.test.js:97:27
+     95|   it('returns public telemetry with the exact DTO and normalizes the l…
+     96|     const result = await read('telemetry', reelId.toUpperCase());
+     97|     expect(result.status).toBe(200);
+       |                           ^
+     98|     expect(models.EvidenceReel.findById).toHaveBeenCalledWith(reelId);
+     99|     expect(result.body).toEqual({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/20]⎯
+
+ FAIL  server/reelsRead.test.js > HW2 read API DTOs and errors > returns legacy telemetry with insufficient samples and the sync offset default
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ server/reelsRead.test.js:114:27
+    112|     delete reel.syncOffsetMs;
+    113|     const result = await read('telemetry');
+    114|     expect(result.status).toBe(200);
+       |                           ^
+    115|     expect(result.body.data).toMatchObject({
+    116|       syncOffsetMs: 0, sampleCount: 0,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/20]⎯
+
+ FAIL  server/reelsRead.test.js > HW2 read API DTOs and errors > returns the public timeline DTO with ISO UTC dates and no extra fields
+AssertionError: expected 404 to be 200 // Object.is equality
+
+- Expected
++ Received
+
+- 200
++ 404
+
+ ❯ server/reelsRead.test.js:123:27
+    121|   it('returns the public timeline DTO with ISO UTC dates and no extra …
+    122|     const result = await read('timeline');
+    123|     expect(result.status).toBe(200);
+       |                           ^
+    124|     expect(result.body).toEqual({
+    125|       status: 'ok',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/20]⎯
+
+ FAIL  server/reelsRead.test.js > HW2 read API DTOs and errors > rejects invalid IDs before reading the clock, charging quota, or querying
+AssertionError: expected 404 to be 400 // Object.is equality
+
+- Expected
++ Received
+
+- 400
++ 404
+
+ ❯ server/reelsRead.test.js:139:29
+    137|     for (const kind of ['telemetry', 'timeline']) {
+    138|       const result = await read(kind, 'clip-01');
+    139|       expect(result.status).toBe(400);
+       |                             ^
+    140|       expect(result.body).toEqual({
+    141|         status: 'error', error: { code: 'INVALID_INPUT', message: 'Inv…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/20]⎯
+
+ FAIL  server/reelsRead.test.js > HW2 read API DTOs and errors > returns REEL_NOT_FOUND for a missing reel on telemetry
+ FAIL  server/reelsRead.test.js > HW2 read API DTOs and errors > returns REEL_NOT_FOUND for a missing reel on timeline
+AssertionError: expected { error: 'Not found' } to deeply equal { status: 'error', error: { …(2) } }
+
+- Expected
++ Received
+
+  {
+-   "error": {
+-     "code": "REEL_NOT_FOUND",
+-     "message": "Reel not found",
+-   },
+-   "status": "error",
++   "error": "Not found",
+  }
+
+ ❯ server/reelsRead.test.js:153:25
+    151|     const result = await read(kind);
+    152|     expect(result.status).toBe(404);
+    153|     expect(result.body).toEqual({
+       |                         ^
+    154|       status: 'error', error: { code: 'REEL_NOT_FOUND', message: 'Reel…
+    155|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/20]⎯
+
+ FAIL  server/reelsRead.test.js > HW2 read API DTOs and errors > distinguishes a missing timeline from a missing reel
+AssertionError: expected { error: 'Not found' } to deeply equal { status: 'error', error: { …(2) } }
+
+- Expected
++ Received
+
+  {
+-   "error": {
+-     "code": "DATA_UNAVAILABLE",
+-     "message": "Simulated timeline data is unavailable",
+-   },
+-   "status": "error",
++   "error": "Not found",
+  }
+
+ ❯ server/reelsRead.test.js:162:25
+    160|     const result = await read('timeline');
+    161|     expect(result.status).toBe(404);
+    162|     expect(result.body).toEqual({
+       |                         ^
+    163|       status: 'error',
+    164|       error: { code: 'DATA_UNAVAILABLE', message: 'Simulated timeline …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/20]⎯
+
+ FAIL  server/reelsRead.test.js > HW2 read API DTOs and errors > returns the safe service error for corrupt telemetry data
+ FAIL  server/reelsRead.test.js > HW2 read API DTOs and errors > returns the safe service error for corrupt timeline data
+AssertionError: expected 404 to be 500 // Object.is equality
+
+- Expected
++ Received
+
+- 500
++ 404
+
+ ❯ server/reelsRead.test.js:172:27
+    170|     else reel.simulatedTimeline.handcamEndAt = new Date('invalid');
+    171|     const result = await read(kind);
+    172|     expect(result.status).toBe(500);
+       |                           ^
+    173|     expect(result.body).toEqual({
+    174|       status: 'error', error: { code: 'INTERNAL_ERROR', message: `Inva…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/20]⎯
+
+ FAIL  server/reelsRead.test.js > HW2 read API DTOs and errors > returns a safe envelope when the telemetry lookup fails
+ FAIL  server/reelsRead.test.js > HW2 read API DTOs and errors > returns a safe envelope when the timeline lookup fails
+AssertionError: expected 404 to be 500 // Object.is equality
+
+- Expected
++ Received
+
+- 500
++ 404
+
+ ❯ server/reelsRead.test.js:181:27
+    179|     readReel.mockRejectedValue(new Error('private database diagnostic'…
+    180|     const result = await read(kind);
+    181|     expect(result.status).toBe(500);
+       |                           ^
+    182|     expect(result.body).toEqual({
+    183|       status: 'error', error: { code: 'INTERNAL_ERROR', message: 'Coul…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/20]⎯
+
+ FAIL  server/reelsRead.test.js > HW2 shared quota integration > admits 50 telemetry + 50 timeline reads, then rejects without a DB call and exposes Retry-After
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ server/reelsRead.test.js:191:63
+    189|   it('admits 50 telemetry + 50 timeline reads, then rejects without a …
+    190|     const admitted = await fillQuota();
+    191|     expect(admitted.every((result) => result.status === 200)).toBe(tru…
+       |                                                               ^
+    192|     expect(models.EvidenceReel.findById).toHaveBeenCalledTimes(100);
+    193|     now = 1250;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/20]⎯
+
+ FAIL  server/reelsRead.test.js > HW2 shared quota integration > admits reads again at exactly the 60000ms expiry
+AssertionError: expected 404 to be 429 // Object.is equality
+
+- Expected
++ Received
+
+- 429
++ 404
+
+ ❯ server/reelsRead.test.js:210:28
+    208|     now = 59999;
+    209|     const blocked = await read('telemetry');
+    210|     expect(blocked.status).toBe(429);
+       |                            ^
+    211|     expect(blocked.body.error.retryAfterMs).toBe(1);
+    212|     now = 60000;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/20]⎯
+
+ FAIL  server/reelsRead.test.js > HW2 shared quota integration > isolates actual peer IPs without trusting X-Forwarded-For
+AssertionError: expected 404 to be 429 // Object.is equality
+
+- Expected
++ Received
+
+- 429
++ 404
+
+ ❯ server/reelsRead.test.js:221:105
+    219|     await fillQuota();
+    220|     expect(app.get('trust proxy')).toBe(false);
+    221|     expect((await read('telemetry', reelId, { headers: { 'X-Forwarded-…
+       |                                                                                                         ^
+    222|     expect((await read('timeline', reelId, { host: otherIpBase })).sta…
+    223|     expect(models.EvidenceReel.findById).toHaveBeenCalledTimes(101);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/20]⎯
+
+ FAIL  server/reelsRead.test.js > HW2 shared quota integration > owns a separate quota per createApp instance
+AssertionError: expected 404 to be 429 // Object.is equality
+
+- Expected
++ Received
+
+- 429
++ 404
+
+ ❯ server/reelsRead.test.js:229:46
+    227|     const firstApp = app;
+    228|     await fillQuota();
+    229|     expect((await read('telemetry')).status).toBe(429);
+       |                                              ^
+    230|     app = makeApp();
+    231|     expect((await read('telemetry')).status).toBe(200);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/20]⎯
+
+ FAIL  server/reelsRead.test.js > HW2 shared quota integration > reserves slots before awaiting the database under concurrent requests
+AssertionError: expected undefined to be 429 // Object.is equality
+
+- Expected:
+429
+
++ Received:
+undefined
+
+ ❯ vi.waitFor.timeout server/reelsRead.test.js:249:54
+    247|       }));
+    248|     try {
+    249|       await vi.waitFor(() => expect(blocked?.status).toBe(429), { time…
+       |                                                      ^
+    250|       expect(models.EvidenceReel.findById).toHaveBeenCalledTimes(100);
+    251|     } finally {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/20]⎯
+
+ FAIL  server/reelsRead.test.js > HW2 shared quota integration > charges admitted 404/500 results without refunding their slots
+AssertionError: expected 404 to be 500 // Object.is equality
+
+- Expected
++ Received
+
+- 500
++ 404
+
+ ❯ server/reelsRead.test.js:263:45
+    261|     expect((await read('telemetry')).status).toBe(404);
+    262|     readReel.mockRejectedValueOnce(new Error('private database diagnos…
+    263|     expect((await read('timeline')).status).toBe(500);
+       |                                             ^
+    264|     reel.simulatedTimeline = null;
+    265|     expect((await read('timeline')).status).toBe(404);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/20]⎯
+
+ FAIL  server/reelsRead.test.js > HW2 shared quota integration > keeps list, authenticated endorse, and chat outside the HW2 read quota
+AssertionError: expected 404 to be 429 // Object.is equality
+
+- Expected
++ Received
+
+- 429
++ 404
+
+ ❯ server/reelsRead.test.js:295:46
+    293|     expect(message.status).toBe(201);
+    294|     expect(message.body.text).toBe('hello');
+    295|     expect((await read('telemetry')).status).toBe(429);
+       |                                              ^
+    296|   });
+    297| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/20]⎯
+
+ FAIL  server/lib/readQuota.test.js > shared HW2 read quota > reserves 100 slots synchronously and rejects request 101
+AssertionError: expected undefined to deeply equal { allowed: true }
+
+- Expected:
+{
+  "allowed": true,
+}
+
++ Received:
+undefined
+
+ ❯ reserve server/lib/readQuota.test.js:15:31
+     13| function reserve(count, ip = '192.0.2.1') {
+     14|   for (let index = 0; index < count; index += 1) {
+     15|     expect(quota.reserve(ip)).toEqual({ allowed: true });
+       |                               ^
+     16|   }
+     17| }
+ ❯ server/lib/readQuota.test.js:21:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/20]⎯
+
+ FAIL  server/lib/readQuota.test.js > shared HW2 read quota > expires at exactly 60000ms and rejected requests do not extend the window
+AssertionError: expected undefined to deeply equal { allowed: true }
+
+- Expected:
+{
+  "allowed": true,
+}
+
++ Received:
+undefined
+
+ ❯ reserve server/lib/readQuota.test.js:15:31
+     13| function reserve(count, ip = '192.0.2.1') {
+     14|   for (let index = 0; index < count; index += 1) {
+     15|     expect(quota.reserve(ip)).toEqual({ allowed: true });
+       |                               ^
+     16|   }
+     17| }
+ ❯ server/lib/readQuota.test.js:26:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/20]⎯
+
+ FAIL  server/lib/readQuota.test.js > shared HW2 read quota > uses a rolling window and expires only the oldest slots
+AssertionError: expected undefined to deeply equal { allowed: true }
+
+- Expected:
+{
+  "allowed": true,
+}
+
++ Received:
+undefined
+
+ ❯ reserve server/lib/readQuota.test.js:15:31
+     13| function reserve(count, ip = '192.0.2.1') {
+     14|   for (let index = 0; index < count; index += 1) {
+     15|     expect(quota.reserve(ip)).toEqual({ allowed: true });
+       |                               ^
+     16|   }
+     17| }
+ ❯ server/lib/readQuota.test.js:35:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/20]⎯
+
+ FAIL  server/lib/readQuota.test.js > shared HW2 read quota > keeps different IP budgets independent
+AssertionError: expected undefined to deeply equal { allowed: true }
+
+- Expected:
+{
+  "allowed": true,
+}
+
++ Received:
+undefined
+
+ ❯ reserve server/lib/readQuota.test.js:15:31
+     13| function reserve(count, ip = '192.0.2.1') {
+     14|   for (let index = 0; index < count; index += 1) {
+     15|     expect(quota.reserve(ip)).toEqual({ allowed: true });
+       |                               ^
+     16|   }
+     17| }
+ ❯ server/lib/readQuota.test.js:44:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/20]⎯
+
+ FAIL  server/lib/readQuota.test.js > shared HW2 read quota > lazily removes expired IP buckets while retaining active buckets
+AssertionError: expected undefined to deeply equal { allowed: true }
+
+- Expected:
+{
+  "allowed": true,
+}
+
++ Received:
+undefined
+
+ ❯ reserve server/lib/readQuota.test.js:15:31
+     13| function reserve(count, ip = '192.0.2.1') {
+     14|   for (let index = 0; index < count; index += 1) {
+     15|     expect(quota.reserve(ip)).toEqual({ allowed: true });
+       |                               ^
+     16|   }
+     17| }
+ ❯ server/lib/readQuota.test.js:52:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/20]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  23 failed (23)
+   Start at  12:16:00
+   Duration  3.81s (tests 70%, setup 14%, import 8%, transform 8%)
+
+
+Exit code: 1
