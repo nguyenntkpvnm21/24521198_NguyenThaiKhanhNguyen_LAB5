@@ -1,0 +1,67 @@
+L5.78 real human-web controls check (2026-12-11)
+Frontend: http://localhost:5173/ (actual Vite app). Backend: actual server/index.js on port 3001 with configured MongoDB/Firebase/Pusher.
+Browser: installed Chrome 158.0.8127.108, headless, fresh isolated temporary profile, controlled over local CDP.
+No model/fetch/auth doubles, native shim, experimental WebMCP enablement or index.html edits were used in this browser run.
+The temporary browser was closed afterwards; frontend/backend were left running for the user's manual Google sign-in check.
+Screenshots: L5.78-user-telemetry.png; L5.78-user-timeline.png; L5.78-user-draft-sign-in-required.png.
+
+{
+  "mode": "Real Chrome UI with the running frontend/backend and configured MongoDB. No test doubles, native shim, index.html edits or auth injection.",
+  "environment": {
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "secureContext": true,
+    "nativeModelContextPresent": false
+  },
+  "reelId": "6b0c6bf4e13bdd6437cda036",
+  "telemetryText": "Telemetry and FPS statistics\n\nSIMULATED DATA - coursework only\n\nScalar FPS\n60\nFPS status\nNOMINAL\nVertical recoil\n12.4°\nSync offset\n0 ms\nSample count\n3\nMin FPS\n58\nMax FPS\n60\nMean FPS\n59\nRange FPS\n2\n\nSimulated FPS statistics do not measure frame-interval jitter or authenticate video quality.",
+  "timelineText": "Simulated timeline comparison\n\nSIMULATED DATA - coursework only\n\nRelation\nWITHIN_HANDCAM\nDelta from start\n5000 ms\nBan at (UTC)\n2026-01-01T12:00:05.000Z\nHandcam start (UTC)\n2026-01-01T12:00:00.000Z\nHandcam end (UTC)\n2026-01-01T12:00:10.000Z\n\nFictional event times do not prove anything about real footage or people.",
+  "apiRequests": [
+    {
+      "method": "GET",
+      "path": "/api/v2/reels"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/evidence-discussion/messages"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/reels"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/rooms/evidence-discussion/messages"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/telemetry"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/timeline"
+    }
+  ],
+  "apiResponses": [
+    {
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/telemetry",
+      "httpStatus": 200
+    },
+    {
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/timeline",
+      "httpStatus": 200
+    }
+  ],
+  "draftState": {
+    "signedOut": true,
+    "consentOpen": false,
+    "draftVisible": false,
+    "alert": "Wait for sign-in to finish and sign in before creating a draft."
+  },
+  "draftTelemetryRequests": 0,
+  "exceptions": [],
+  "remaining": "Authenticated consent/Cancel/Confirm and exact post-confirm GET/staged draft still require a real signed-in user session. No successful full five-step or native demo is claimed."
+}
+
+Exit code: 0
+
+LIMITATION: Steps 1/2 were observed through real UI and HTTP 200. The real signed-out guard produced no draft and no invocation telemetry GET. Authenticated preview/Cancel/Confirm/exactly-one-GET/staged display remain unverified in a real user session. Automated auth-double tests do not substitute for this evidence. Native-agent, quota demo, responsive and final acceptance remain unchecked.

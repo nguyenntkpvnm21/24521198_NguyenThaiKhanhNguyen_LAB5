@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import useAuth from '../hooks/useAuth.js';
 import { endorseReel, fetchReels } from '../lib/reelsApi.js';
 import ReelsFeed from './ReelsFeed.jsx';
+import Hw2DemoPanel from './Hw2DemoPanel.jsx';
 
 function noticeFor(error) {
   if (error.status === 409) {
@@ -16,8 +17,8 @@ function noticeFor(error) {
   return { role: 'alert', text: 'Could not save the endorsement.' };
 }
 
-export default function ReelsSection() {
-  const { user } = useAuth();
+export default function ReelsSection({ executeHw2Tool }) {
+  const { user, ready, generation } = useAuth();
   const [state, setState] = useState({ reels: [], status: 'loading' });
   const [notice, setNotice] = useState(null);
 
@@ -68,6 +69,13 @@ export default function ReelsSection() {
     <>
       {notice ? <p role={notice.role}>{notice.text}</p> : null}
       <ReelsFeed reels={state.reels} onEndorse={handleEndorse} />
+      {executeHw2Tool && (
+        <Hw2DemoPanel
+          key={`${user?.uid ?? ''}:${ready}:${generation}`}
+          reels={state.reels}
+          executeTool={executeHw2Tool}
+        />
+      )}
     </>
   );
 }

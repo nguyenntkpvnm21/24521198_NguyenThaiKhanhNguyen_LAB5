@@ -17,6 +17,7 @@ export default function useAgentTools() {
   const [consentRequest, setConsentRequest] = useState(null);
   const [draftError, setDraftError] = useState(null);
   const coordinatorRef = useRef(null);
+  const toolsRef = useRef(null);
   const sessionRef = useRef({
     evidenceList: state.evidenceList, roomId: state.activeRoom, user, ready,
     uid: user?.uid ?? null, authGeneration, generation: 0, getSessionSnapshot,
@@ -69,6 +70,7 @@ export default function useAgentTools() {
         }),
       }),
     ];
+    toolsRef.current = tools;
     const unregister = registerWebMcpTools(tools);
 
     return () => {
@@ -76,6 +78,7 @@ export default function useAgentTools() {
       lifetime.abort();
       unregister();
       if (coordinatorRef.current === coordinator) coordinatorRef.current = null;
+      if (toolsRef.current === tools) toolsRef.current = null;
     };
   }, [dispatch]);
 
@@ -88,8 +91,13 @@ export default function useAgentTools() {
   const ownsDraft = ready === true && user?.uid && state.appealDraft?.ownerUid === user.uid;
   const ownsError = ready === true && user?.uid && draftError?.ownerUid === user.uid
     && draftError.authGeneration === authGeneration;
+  // Human controls use the same instances and approval coordinator as WebMCP.
+  const executeHw2Tool = useCallback((name, input, options) => {
+    const tool = toolsRef.current?.find((item) => item.name === name);
+    return tool ? tool.execute(input, options) : Promise.resolve({ status: 'cancelled', reason: 'UNMOUNTED' });
+  }, []);
   return {
-    consentRequest, answerConsent,
+    consentRequest, answerConsent, executeHw2Tool,
     appealDraft: ownsDraft ? state.appealDraft : null,
     draftError: ownsError ? draftError : null,
   };

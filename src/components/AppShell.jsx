@@ -11,7 +11,7 @@ import ChatRoom from './ChatRoom.jsx';
 
 export default function AppShell() {
   const { theme } = useAppState();
-  const { consentRequest, answerConsent, appealDraft, draftError } = useAgentTools();
+  const { consentRequest, answerConsent, appealDraft, draftError, executeHw2Tool } = useAgentTools();
 
   return (
     <main className={styles.shell}>
@@ -23,7 +23,7 @@ export default function AppShell() {
         {SAMPLE_DATA_NOTICE}
       </p>
       <EvidenceDashboard />
-      <ReelsSection />
+      <ReelsSection executeHw2Tool={executeHw2Tool} />
       <ChatRoom />
       {draftError && (
         <p role="alert">
