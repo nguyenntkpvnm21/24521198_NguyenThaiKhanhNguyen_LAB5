@@ -1,0 +1,171 @@
+{
+  "date": "2026-12-11",
+  "executionMode": "Separate manual-equivalent DevTools Console testing with document.modelContext.getTools/executeTool; not the raw-CDP coding-agent phase.",
+  "rawConsoleCalls": {
+    "results": [
+      {
+        "toolName": "queryEvidenceTelemetry",
+        "executionMode": "Manual-equivalent native API call typed into DevTools Console; separate from raw CDP invokeTool phase",
+        "command": "await (async () => { const toolName = \"queryEvidenceTelemetry\"; const input = { reelId: \"6b0c6bf4e13bdd6437cda036\" }; const tool = (await document.modelContext.getTools()).find(t => t.name === toolName); const output = await document.modelContext.executeTool(tool, input); console.log(\"WEBMCP_MANUAL_READ \" + JSON.stringify({toolName, input, output}, null, 2)); })()",
+        "messages": [
+          "WEBMCP_MANUAL_READ {\n  \"toolName\": \"queryEvidenceTelemetry\",\n  \"input\": {\n    \"reelId\": \"6b0c6bf4e13bdd6437cda036\"\n  },\n  \"output\": \"{\\\"status\\\":\\\"ok\\\",\\\"data\\\":{\\\"reelId\\\":\\\"6b0c6bf4e13bdd6437cda036\\\",\\\"simulated\\\":true,\\\"simulationLabel\\\":\\\"SIMULATED DATA - coursework only\\\",\\\"fps\\\":60,\\\"verticalRecoilDeg\\\":12.4,\\\"syncOffsetMs\\\":0,\\\"sampleCount\\\":3,\\\"stability\\\":{\\\"available\\\":true,\\\"minFps\\\":58,\\\"maxFps\\\":60,\\\"meanFps\\\":59,\\\"rangeFps\\\":2},\\\"fpsStatus\\\":\\\"NOMINAL\\\"}}\"\n}"
+        ]
+      },
+      {
+        "toolName": "compareBanTimeline",
+        "executionMode": "Manual-equivalent native API call typed into DevTools Console; separate from raw CDP invokeTool phase",
+        "command": "await (async () => { const toolName = \"compareBanTimeline\"; const input = { reelId: \"6b0c6bf4e13bdd6437cda036\" }; const tool = (await document.modelContext.getTools()).find(t => t.name === toolName); const output = await document.modelContext.executeTool(tool, input); console.log(\"WEBMCP_MANUAL_READ \" + JSON.stringify({toolName, input, output}, null, 2)); })()",
+        "messages": [
+          "WEBMCP_MANUAL_READ {\n  \"toolName\": \"compareBanTimeline\",\n  \"input\": {\n    \"reelId\": \"6b0c6bf4e13bdd6437cda036\"\n  },\n  \"output\": \"{\\\"status\\\":\\\"ok\\\",\\\"data\\\":{\\\"reelId\\\":\\\"6b0c6bf4e13bdd6437cda036\\\",\\\"simulated\\\":true,\\\"simulationLabel\\\":\\\"SIMULATED DATA - coursework only\\\",\\\"banAt\\\":\\\"2026-01-01T12:00:05.000Z\\\",\\\"handcamStartAt\\\":\\\"2026-01-01T12:00:00.000Z\\\",\\\"handcamEndAt\\\":\\\"2026-01-01T12:00:10.000Z\\\",\\\"deltaFromStartMs\\\":5000,\\\"relation\\\":\\\"WITHIN_HANDCAM\\\"}}\"\n}"
+        ]
+      }
+    ],
+    "events": [
+      {
+        "event": "WebMCP.toolInvoked",
+        "toolName": "queryEvidenceTelemetry",
+        "frameId": "8402FC7FCEACFCC8DD5975D151E6ABFD",
+        "invocationId": "94E7B171EF479BAAD9F4016C48A45927",
+        "input": "{\"reelId\":\"6b0c6bf4e13bdd6437cda036\"}"
+      },
+      {
+        "event": "WebMCP.toolResponded",
+        "invocationId": "94E7B171EF479BAAD9F4016C48A45927",
+        "status": "Completed",
+        "output": {
+          "status": "ok",
+          "data": {
+            "reelId": "6b0c6bf4e13bdd6437cda036",
+            "simulated": true,
+            "simulationLabel": "SIMULATED DATA - coursework only",
+            "fps": 60,
+            "verticalRecoilDeg": 12.4,
+            "syncOffsetMs": 0,
+            "sampleCount": 3,
+            "stability": {
+              "available": true,
+              "minFps": 58,
+              "maxFps": 60,
+              "meanFps": 59,
+              "rangeFps": 2
+            },
+            "fpsStatus": "NOMINAL"
+          }
+        }
+      },
+      {
+        "event": "WebMCP.toolInvoked",
+        "toolName": "compareBanTimeline",
+        "frameId": "8402FC7FCEACFCC8DD5975D151E6ABFD",
+        "invocationId": "D70DF6BD250153AA4AD2BB1F3EA78731",
+        "input": "{\"reelId\":\"6b0c6bf4e13bdd6437cda036\"}"
+      },
+      {
+        "event": "WebMCP.toolResponded",
+        "invocationId": "D70DF6BD250153AA4AD2BB1F3EA78731",
+        "status": "Completed",
+        "output": {
+          "status": "ok",
+          "data": {
+            "reelId": "6b0c6bf4e13bdd6437cda036",
+            "simulated": true,
+            "simulationLabel": "SIMULATED DATA - coursework only",
+            "banAt": "2026-01-01T12:00:05.000Z",
+            "handcamStartAt": "2026-01-01T12:00:00.000Z",
+            "handcamEndAt": "2026-01-01T12:00:10.000Z",
+            "deltaFromStartMs": 5000,
+            "relation": "WITHIN_HANDCAM"
+          }
+        }
+      }
+    ]
+  },
+  "formattedConsoleCalls": {
+    "results": [
+      {
+        "toolName": "queryEvidenceTelemetry",
+        "executionMode": "Manual-equivalent native API call typed into DevTools Console; separate from raw CDP invokeTool phase",
+        "command": "await (async () => { const toolName = \"queryEvidenceTelemetry\"; const input = { reelId: \"6b0c6bf4e13bdd6437cda036\" }; const tool = (await document.modelContext.getTools()).find(t => t.name === toolName); const raw = await document.modelContext.executeTool(tool, input); const output = typeof raw === \"string\" ? JSON.parse(raw) : raw; console.log(\"WEBMCP_MANUAL_READ \" + JSON.stringify({toolName, input, output}, null, 2)); })()",
+        "messages": [
+          "WEBMCP_MANUAL_READ {\n  \"toolName\": \"queryEvidenceTelemetry\",\n  \"input\": {\n    \"reelId\": \"6b0c6bf4e13bdd6437cda036\"\n  },\n  \"output\": {\n    \"status\": \"ok\",\n    \"data\": {\n      \"reelId\": \"6b0c6bf4e13bdd6437cda036\",\n      \"simulated\": true,\n      \"simulationLabel\": \"SIMULATED DATA - coursework only\",\n      \"fps\": 60,\n      \"verticalRecoilDeg\": 12.4,\n      \"syncOffsetMs\": 0,\n      \"sampleCount\": 3,\n      \"stability\": {\n        \"available\": true,\n        \"minFps\": 58,\n        \"maxFps\": 60,\n        \"meanFps\": 59,\n        \"rangeFps\": 2\n      },\n      \"fpsStatus\": \"NOMINAL\"\n    }\n  }\n}"
+        ]
+      },
+      {
+        "toolName": "compareBanTimeline",
+        "executionMode": "Manual-equivalent native API call typed into DevTools Console; separate from raw CDP invokeTool phase",
+        "command": "await (async () => { const toolName = \"compareBanTimeline\"; const input = { reelId: \"6b0c6bf4e13bdd6437cda036\" }; const tool = (await document.modelContext.getTools()).find(t => t.name === toolName); const raw = await document.modelContext.executeTool(tool, input); const output = typeof raw === \"string\" ? JSON.parse(raw) : raw; console.log(\"WEBMCP_MANUAL_READ \" + JSON.stringify({toolName, input, output}, null, 2)); })()",
+        "messages": [
+          "WEBMCP_MANUAL_READ {\n  \"toolName\": \"compareBanTimeline\",\n  \"input\": {\n    \"reelId\": \"6b0c6bf4e13bdd6437cda036\"\n  },\n  \"output\": {\n    \"status\": \"ok\",\n    \"data\": {\n      \"reelId\": \"6b0c6bf4e13bdd6437cda036\",\n      \"simulated\": true,\n      \"simulationLabel\": \"SIMULATED DATA - coursework only\",\n      \"banAt\": \"2026-01-01T12:00:05.000Z\",\n      \"handcamStartAt\": \"2026-01-01T12:00:00.000Z\",\n      \"handcamEndAt\": \"2026-01-01T12:00:10.000Z\",\n      \"deltaFromStartMs\": 5000,\n      \"relation\": \"WITHIN_HANDCAM\"\n    }\n  }\n}"
+        ]
+      }
+    ],
+    "events": [
+      {
+        "event": "WebMCP.toolInvoked",
+        "toolName": "queryEvidenceTelemetry",
+        "frameId": "8402FC7FCEACFCC8DD5975D151E6ABFD",
+        "invocationId": "23FBC562AF9F3586C981E30C22A135BA",
+        "input": "{\"reelId\":\"6b0c6bf4e13bdd6437cda036\"}"
+      },
+      {
+        "event": "WebMCP.toolResponded",
+        "invocationId": "23FBC562AF9F3586C981E30C22A135BA",
+        "status": "Completed",
+        "output": {
+          "status": "ok",
+          "data": {
+            "reelId": "6b0c6bf4e13bdd6437cda036",
+            "simulated": true,
+            "simulationLabel": "SIMULATED DATA - coursework only",
+            "fps": 60,
+            "verticalRecoilDeg": 12.4,
+            "syncOffsetMs": 0,
+            "sampleCount": 3,
+            "stability": {
+              "available": true,
+              "minFps": 58,
+              "maxFps": 60,
+              "meanFps": 59,
+              "rangeFps": 2
+            },
+            "fpsStatus": "NOMINAL"
+          }
+        }
+      },
+      {
+        "event": "WebMCP.toolInvoked",
+        "toolName": "compareBanTimeline",
+        "frameId": "8402FC7FCEACFCC8DD5975D151E6ABFD",
+        "invocationId": "13E24C37428780E152587F2485ED03AC",
+        "input": "{\"reelId\":\"6b0c6bf4e13bdd6437cda036\"}"
+      },
+      {
+        "event": "WebMCP.toolResponded",
+        "invocationId": "13E24C37428780E152587F2485ED03AC",
+        "status": "Completed",
+        "output": {
+          "status": "ok",
+          "data": {
+            "reelId": "6b0c6bf4e13bdd6437cda036",
+            "simulated": true,
+            "simulationLabel": "SIMULATED DATA - coursework only",
+            "banAt": "2026-01-01T12:00:05.000Z",
+            "handcamStartAt": "2026-01-01T12:00:00.000Z",
+            "handcamEndAt": "2026-01-01T12:00:10.000Z",
+            "deltaFromStartMs": 5000,
+            "relation": "WITHIN_HANDCAM"
+          }
+        }
+      }
+    ]
+  },
+  "nativeTransportObservation": "In this Chrome build, executeTool returned serialized JSON strings. The second Console pass used JSON.parse only to format the observed response for screenshots; no application return value or data was changed.",
+  "manualInvocationCount": 4,
+  "rawCdpInvocationCount": 2,
+  "totalReadInvocationsInDevTools": 6,
+  "screenshots": [
+    "L5.78-native-manual-queryEvidenceTelemetry.png",
+    "L5.78-native-manual-compareBanTimeline.png"
+  ],
+  "draftInvoked": false
+}

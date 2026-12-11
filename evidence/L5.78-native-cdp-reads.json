@@ -1,0 +1,199 @@
+{
+  "date": "2026-12-11",
+  "browser": "Google Chrome 158.0.8127.108 (headed, isolated development profile)",
+  "pageUrl": "http://localhost:5173/",
+  "secureContext": true,
+  "flag": {
+    "name": "enable-webmcp-testing",
+    "selectedInActualFlagsUI": "Enabled",
+    "actualRelaunchClicked": true,
+    "nativeApiPresentAfterRelaunch": true
+  },
+  "executionMode": "Codex-initiated native CDP WebMCP.invokeTool. No manual Run tool click, no page callback execution, no Chrome DevTools MCP server, no shim or auth injection.",
+  "note": "The assistant issued raw native CDP protocol calls. Chrome DevTools MCP server/tools were not configured or used. No manual Run tool button was pressed for this phase.",
+  "nativeTools": [
+    {
+      "name": "compareBanTimeline",
+      "frameId": "8402FC7FCEACFCC8DD5975D151E6ABFD",
+      "annotations": {
+        "readOnly": true,
+        "untrustedContent": false,
+        "consequential": false,
+        "debugging": false
+      }
+    },
+    {
+      "name": "draftCommunityAppeal",
+      "frameId": "8402FC7FCEACFCC8DD5975D151E6ABFD",
+      "annotations": {
+        "readOnly": false,
+        "untrustedContent": false,
+        "consequential": false,
+        "debugging": false
+      }
+    },
+    {
+      "name": "queryEvidenceTelemetry",
+      "frameId": "8402FC7FCEACFCC8DD5975D151E6ABFD",
+      "annotations": {
+        "readOnly": true,
+        "untrustedContent": false,
+        "consequential": false,
+        "debugging": false
+      }
+    },
+    {
+      "name": "searchEvidenceClips",
+      "frameId": "8402FC7FCEACFCC8DD5975D151E6ABFD",
+      "annotations": {
+        "readOnly": true,
+        "untrustedContent": false,
+        "consequential": false,
+        "debugging": false
+      }
+    },
+    {
+      "name": "sendSupportMessage",
+      "frameId": "8402FC7FCEACFCC8DD5975D151E6ABFD",
+      "annotations": {
+        "readOnly": false,
+        "untrustedContent": false,
+        "consequential": true,
+        "debugging": false
+      }
+    }
+  ],
+  "calls": [
+    {
+      "toolName": "queryEvidenceTelemetry",
+      "input": {
+        "reelId": "6b0c6bf4e13bdd6437cda036"
+      },
+      "command": "WebMCP.invokeTool",
+      "invocationId": "006E28961120A5BCAFC33BDF1E462ED3",
+      "response": {
+        "invocationId": "006E28961120A5BCAFC33BDF1E462ED3",
+        "status": "Completed",
+        "output": {
+          "status": "ok",
+          "data": {
+            "reelId": "6b0c6bf4e13bdd6437cda036",
+            "simulated": true,
+            "simulationLabel": "SIMULATED DATA - coursework only",
+            "fps": 60,
+            "verticalRecoilDeg": 12.4,
+            "syncOffsetMs": 0,
+            "sampleCount": 3,
+            "stability": {
+              "available": true,
+              "minFps": 58,
+              "maxFps": 60,
+              "meanFps": 59,
+              "rangeFps": 2
+            },
+            "fpsStatus": "NOMINAL"
+          }
+        }
+      }
+    },
+    {
+      "toolName": "compareBanTimeline",
+      "input": {
+        "reelId": "6b0c6bf4e13bdd6437cda036"
+      },
+      "command": "WebMCP.invokeTool",
+      "invocationId": "9CABD3161FD590223DDE08C4A0DD6A2E",
+      "response": {
+        "invocationId": "9CABD3161FD590223DDE08C4A0DD6A2E",
+        "status": "Completed",
+        "output": {
+          "status": "ok",
+          "data": {
+            "reelId": "6b0c6bf4e13bdd6437cda036",
+            "simulated": true,
+            "simulationLabel": "SIMULATED DATA - coursework only",
+            "banAt": "2026-01-01T12:00:05.000Z",
+            "handcamStartAt": "2026-01-01T12:00:00.000Z",
+            "handcamEndAt": "2026-01-01T12:00:10.000Z",
+            "deltaFromStartMs": 5000,
+            "relation": "WITHIN_HANDCAM"
+          }
+        }
+      }
+    }
+  ],
+  "http": [
+    {
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/telemetry",
+      "httpStatus": 200
+    },
+    {
+      "path": "/api/v2/reels/6b0c6bf4e13bdd6437cda036/timeline",
+      "httpStatus": 200
+    }
+  ],
+  "events": [
+    {
+      "event": "WebMCP.toolInvoked",
+      "toolName": "queryEvidenceTelemetry",
+      "frameId": "8402FC7FCEACFCC8DD5975D151E6ABFD",
+      "invocationId": "006E28961120A5BCAFC33BDF1E462ED3",
+      "input": "{\"reelId\":\"6b0c6bf4e13bdd6437cda036\"}"
+    },
+    {
+      "event": "WebMCP.toolResponded",
+      "invocationId": "006E28961120A5BCAFC33BDF1E462ED3",
+      "status": "Completed",
+      "output": {
+        "status": "ok",
+        "data": {
+          "reelId": "6b0c6bf4e13bdd6437cda036",
+          "simulated": true,
+          "simulationLabel": "SIMULATED DATA - coursework only",
+          "fps": 60,
+          "verticalRecoilDeg": 12.4,
+          "syncOffsetMs": 0,
+          "sampleCount": 3,
+          "stability": {
+            "available": true,
+            "minFps": 58,
+            "maxFps": 60,
+            "meanFps": 59,
+            "rangeFps": 2
+          },
+          "fpsStatus": "NOMINAL"
+        }
+      }
+    },
+    {
+      "event": "WebMCP.toolInvoked",
+      "toolName": "compareBanTimeline",
+      "frameId": "8402FC7FCEACFCC8DD5975D151E6ABFD",
+      "invocationId": "9CABD3161FD590223DDE08C4A0DD6A2E",
+      "input": "{\"reelId\":\"6b0c6bf4e13bdd6437cda036\"}"
+    },
+    {
+      "event": "WebMCP.toolResponded",
+      "invocationId": "9CABD3161FD590223DDE08C4A0DD6A2E",
+      "status": "Completed",
+      "output": {
+        "status": "ok",
+        "data": {
+          "reelId": "6b0c6bf4e13bdd6437cda036",
+          "simulated": true,
+          "simulationLabel": "SIMULATED DATA - coursework only",
+          "banAt": "2026-01-01T12:00:05.000Z",
+          "handcamStartAt": "2026-01-01T12:00:00.000Z",
+          "handcamEndAt": "2026-01-01T12:00:10.000Z",
+          "deltaFromStartMs": 5000,
+          "relation": "WITHIN_HANDCAM"
+        }
+      }
+    }
+  ],
+  "draftInvoked": false,
+  "draftReason": "User requested: Chỉ làm tool đọc; tôi sẽ đăng nhập sau",
+  "nativeShim": false,
+  "indexHtmlEdited": false,
+  "appSourceEdited": false
+}
