@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { useAppDispatch, useAppState } from '../context/appContexts.js';
 import useAuth from '../hooks/useAuth.js';
 import useRealtimeRoom from '../hooks/useRealtimeRoom.js';
@@ -100,7 +100,7 @@ function RoomConversation({ roomId, roomGeneration }) {
             Sign in with Google
           </button>
         ))}
-      <ul aria-label="Chat messages" aria-live="polite" className={styles.messages}>
+      <ul aria-label="Chat messages" aria-live="polite" tabIndex={0} className={styles.messages}>
         {messages.map((m) => (
           <li key={m._id} className={styles.message}>
             <strong>{m.senderName}</strong> <span>{m.text}</span>
@@ -134,19 +134,76 @@ function RoomConversation({ roomId, roomGeneration }) {
 export default function ChatRoom() {
   const { activeRoom, roomGeneration } = useAppState();
   const dispatch = useAppDispatch();
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const drawerId = useId();
+  const workspaceRef = useRef(null);
+  const drawerRef = useRef(null);
+  const toggleRef = useRef(null);
+  const lastFocus = useRef(null);
+  const closeDrawer = useCallback(() => {
+    setDrawerOpen(false);
+    const button = toggleRef.current;
+    if (button && getComputedStyle(button).display !== 'none') button.focus();
+  }, []);
+
+  useEffect(() => {
+    if (!drawerOpen) return undefined;
+    const escape = (event) => {
+      if (event.key === 'Escape' && drawerRef.current?.contains(event.target)
+        && getComputedStyle(toggleRef.current).display !== 'none') {
+        event.preventDefault(); closeDrawer();
+      }
+    };
+    document.addEventListener('keydown', escape);
+    return () => document.removeEventListener('keydown', escape);
+  }, [drawerOpen, closeDrawer]);
+
+  // CSS determines layout. Observe only to recover focus when a breakpoint
+  // hides the currently focused control; no viewport-derived React state.
+  useEffect(() => {
+    if (typeof ResizeObserver === 'undefined') return undefined;
+    let wasNarrow;
+    const observer = new ResizeObserver(([entry]) => {
+      const narrow = entry.contentRect.width <= 600;
+      if (wasNarrow !== undefined && narrow !== wasNarrow) {
+        const focused = document.activeElement === document.body ? lastFocus.current : document.activeElement;
+        if (!narrow && focused === toggleRef.current) {
+          drawerRef.current?.querySelector('[aria-pressed="true"]')?.focus();
+        } else if (narrow && drawerRef.current?.contains(focused)
+          && getComputedStyle(drawerRef.current).display === 'none') {
+          toggleRef.current?.focus();
+        }
+      }
+      wasNarrow = narrow;
+    });
+    observer.observe(workspaceRef.current);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <section aria-labelledby="chat-heading" className={styles.chat}>
-      <h2 id="chat-heading">Evidence discussion</h2>
-      <p role="note">{SIMULATION_LABEL}</p>
-      <nav aria-label="Chat rooms">
-        {CHAT_ROOMS.map(room => (
-          <button key={room.id} type="button" aria-pressed={activeRoom === room.id}
-            onClick={() => dispatch({ type: 'SET_ROOM', payload: room.id })}>{room.name}</button>
-        ))}
-      </nav>
-      <p>Active room: {getChatRoom(activeRoom)?.name} ({activeRoom})</p>
-      {/* Reset the conversation lifetime, including a batched A -> B -> A. */}
-      <RoomConversation key={roomGeneration} roomId={activeRoom} roomGeneration={roomGeneration} />
+    <section ref={workspaceRef} aria-labelledby="chat-heading" className={styles.workspace}
+      onFocusCapture={(event) => { lastFocus.current = event.target; }}>
+      <header className={styles.workspaceHeader}>
+        <h2 id="chat-heading">Evidence discussion</h2>
+        <p role="note">{SIMULATION_LABEL}</p>
+      </header>
+      <section aria-label="Chat workspace" className={styles.chat}>
+        <button ref={toggleRef} className={styles.drawerToggle} type="button" aria-label="Toggle chat rooms"
+          aria-expanded={drawerOpen} aria-controls={drawerId} onClick={() => setDrawerOpen(open => !open)}>
+          Toggle chat rooms
+        </button>
+        <nav ref={drawerRef} id={drawerId} aria-label="Chat rooms" data-open={drawerOpen} className={styles.drawer}>
+          {CHAT_ROOMS.map(room => (
+            <button key={room.id} type="button" aria-pressed={activeRoom === room.id}
+              onClick={() => { dispatch({ type: 'SET_ROOM', payload: room.id }); closeDrawer(); }}>{room.name}</button>
+          ))}
+        </nav>
+        <section aria-label="Active conversation" className={styles.conversation}>
+          <p>Active room: {getChatRoom(activeRoom)?.name} ({activeRoom})</p>
+          {/* Reset the conversation lifetime, including a batched A -> B -> A. */}
+          <RoomConversation key={roomGeneration} roomId={activeRoom} roomGeneration={roomGeneration} />
+        </section>
+      </section>
     </section>
   );
 }

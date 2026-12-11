@@ -1,0 +1,38 @@
+Command: npm.cmd test -- src/components/ChatRoom.drawer.test.jsx
+
+> lab5@0.0.0 test
+> vitest run src/components/ChatRoom.drawer.test.jsx
+
+
+ RUN  v5.1.1 D:/web-lab-5/lab5
+
+ ❯ src/components/ChatRoom.drawer.test.jsx (4 tests | 1 failed) 283ms
+   ❯ chat drawer interaction (layout is verified in real Chrome separately) (4)
+     × includes the visible toggle label in its accessible name, both closed and open 26ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  20:53:57
+   Duration  2.11s (environment 60%, tests 15%, setup 14%, transform 7%, import 4%)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/ChatRoom.drawer.test.jsx > chat drawer interaction (layout is verified in real Chrome separately) > includes the visible toggle label in its accessible name, both closed and open
+AssertionError: expected 'toggle chat rooms' to contain 'show rooms'
+
+Expected: "show rooms"
+Received: "toggle chat rooms"
+
+ ❯ src/components/ChatRoom.drawer.test.jsx:59:61
+     57|     mount();
+     58|     const button = toggle();
+     59|     expect(button.getAttribute('aria-label').toLowerCase()).toContain(…
+       |                                                             ^
+     60|     fireEvent.click(button);
+     61|     expect(button.getAttribute('aria-label').toLowerCase()).toContain(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+Exit code: 1

@@ -1,0 +1,1032 @@
+{
+  "date": "2026-12-11",
+  "url": "http://localhost:5173/",
+  "start": "2026-12-11T13:54:51.534Z",
+  "mode": "Real Chrome, current production build, actual API history/Pusher; no jsdom dimensions, auth injection, mock or message insertion.",
+  "api": [
+    {
+      "path": "/api/v2/rooms/evidence-discussion/messages",
+      "status": 200
+    },
+    {
+      "path": "/api/v2/rooms/hen-ho-nhung-khong-yeu/messages",
+      "status": 200
+    },
+    {
+      "path": "/api/v2/rooms/evidence-discussion/messages",
+      "status": 200
+    }
+  ],
+  "breakpoints": [
+    {
+      "requestedContainerWidth": 599,
+      "method": "Temporary width-only inline-size override in real Chrome at viewport 1280; stylesheet/query unchanged.",
+      "viewport": 1280,
+      "scrollWidth": 1280,
+      "bodyScrollWidth": 1280,
+      "containerWidth": 599,
+      "containerRectWidth": 599,
+      "containerName": "chatWorkspace",
+      "containerType": "inline-size",
+      "toggleDisplay": "flex",
+      "expanded": "false",
+      "controlsId": "_r_0_",
+      "navId": "_r_0_",
+      "navDisplay": "none",
+      "columns": "567px",
+      "activeRoom": "Community Appeal Hub",
+      "outside": [],
+      "hiddenText": [],
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "name": "Toggle chat rooms",
+          "width": 164.27084350585938,
+          "height": 44,
+          "clipped": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Sign in with Google",
+          "width": 171.5729217529297,
+          "height": 44,
+          "clipped": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "chat-input",
+          "width": 567,
+          "height": 44,
+          "clipped": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Send",
+          "width": 68.67708587646484,
+          "height": 44,
+          "clipped": false
+        }
+      ],
+      "messageCount": 12,
+      "history": {
+        "scrollHeight": 603,
+        "clientHeight": 320,
+        "scrollTop": 0
+      },
+      "active": {
+        "tag": "BODY",
+        "label": null,
+        "text": null,
+        "focusVisible": false,
+        "outline": "none"
+      }
+    },
+    {
+      "requestedContainerWidth": 600,
+      "method": "Temporary width-only inline-size override in real Chrome at viewport 1280; stylesheet/query unchanged.",
+      "viewport": 1280,
+      "scrollWidth": 1280,
+      "bodyScrollWidth": 1280,
+      "containerWidth": 600,
+      "containerRectWidth": 600,
+      "containerName": "chatWorkspace",
+      "containerType": "inline-size",
+      "toggleDisplay": "flex",
+      "expanded": "false",
+      "controlsId": "_r_0_",
+      "navId": "_r_0_",
+      "navDisplay": "none",
+      "columns": "568px",
+      "activeRoom": "Community Appeal Hub",
+      "outside": [],
+      "hiddenText": [],
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "name": "Toggle chat rooms",
+          "width": 164.27084350585938,
+          "height": 44,
+          "clipped": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Sign in with Google",
+          "width": 171.5729217529297,
+          "height": 44,
+          "clipped": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "chat-input",
+          "width": 568,
+          "height": 44,
+          "clipped": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Send",
+          "width": 68.67708587646484,
+          "height": 44,
+          "clipped": false
+        }
+      ],
+      "messageCount": 12,
+      "history": {
+        "scrollHeight": 603,
+        "clientHeight": 320,
+        "scrollTop": 0
+      },
+      "active": {
+        "tag": "BODY",
+        "label": null,
+        "text": null,
+        "focusVisible": false,
+        "outline": "none"
+      }
+    },
+    {
+      "requestedContainerWidth": 601,
+      "method": "Temporary width-only inline-size override in real Chrome at viewport 1280; stylesheet/query unchanged.",
+      "viewport": 1280,
+      "scrollWidth": 1280,
+      "bodyScrollWidth": 1280,
+      "containerWidth": 601,
+      "containerRectWidth": 601,
+      "containerName": "chatWorkspace",
+      "containerType": "inline-size",
+      "toggleDisplay": "none",
+      "expanded": "false",
+      "controlsId": "_r_0_",
+      "navId": "_r_0_",
+      "navDisplay": "grid",
+      "columns": "224px 329px",
+      "activeRoom": "Community Appeal Hub",
+      "outside": [],
+      "hiddenText": [],
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "name": "Community Appeal Hub",
+          "width": 224,
+          "height": 44,
+          "clipped": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Hen Ho Nhung Khong Yeu",
+          "width": 224,
+          "height": 44,
+          "clipped": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Sign in with Google",
+          "width": 171.5729217529297,
+          "height": 44,
+          "clipped": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "chat-input",
+          "width": 329,
+          "height": 44,
+          "clipped": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Send",
+          "width": 68.67708587646484,
+          "height": 44,
+          "clipped": false
+        }
+      ],
+      "messageCount": 12,
+      "history": {
+        "scrollHeight": 654,
+        "clientHeight": 320,
+        "scrollTop": 0
+      },
+      "active": {
+        "tag": "BODY",
+        "label": null,
+        "text": null,
+        "focusVisible": false,
+        "outline": "none"
+      }
+    }
+  ],
+  "viewports": [
+    {
+      "viewport": 375,
+      "scrollWidth": 375,
+      "bodyScrollWidth": 375,
+      "containerWidth": 311.333,
+      "containerRectWidth": 311.3333435058594,
+      "containerName": "chatWorkspace",
+      "containerType": "inline-size",
+      "toggleDisplay": "flex",
+      "expanded": "true",
+      "controlsId": "_r_0_",
+      "navId": "_r_0_",
+      "navDisplay": "grid",
+      "columns": "279.333px",
+      "activeRoom": "Community Appeal Hub",
+      "outside": [],
+      "hiddenText": [],
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "name": "Toggle chat rooms",
+          "width": 164.27084350585938,
+          "height": 44,
+          "clipped": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Community Appeal Hub",
+          "width": 279.3333435058594,
+          "height": 44,
+          "clipped": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Hen Ho Nhung Khong Yeu",
+          "width": 279.3333435058594,
+          "height": 44,
+          "clipped": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Sign in with Google",
+          "width": 171.5729217529297,
+          "height": 44,
+          "clipped": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "chat-input",
+          "width": 279.3333435058594,
+          "height": 44,
+          "clipped": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Send",
+          "width": 68.67708587646484,
+          "height": 44,
+          "clipped": false
+        }
+      ],
+      "messageCount": 12,
+      "history": {
+        "scrollHeight": 654,
+        "clientHeight": 320,
+        "scrollTop": 0
+      },
+      "active": {
+        "tag": "BUTTON",
+        "label": "Toggle chat rooms",
+        "text": "Toggle chat rooms",
+        "focusVisible": true,
+        "outline": "solid"
+      }
+    },
+    {
+      "viewport": 320,
+      "scrollWidth": 320,
+      "bodyScrollWidth": 320,
+      "containerWidth": 256,
+      "containerRectWidth": 256,
+      "containerName": "chatWorkspace",
+      "containerType": "inline-size",
+      "toggleDisplay": "flex",
+      "expanded": "true",
+      "controlsId": "_r_0_",
+      "navId": "_r_0_",
+      "navDisplay": "grid",
+      "columns": "224px",
+      "activeRoom": "Community Appeal Hub",
+      "outside": [],
+      "hiddenText": [],
+      "controls": [
+        {
+          "tag": "BUTTON",
+          "name": "Toggle chat rooms",
+          "width": 164.27084350585938,
+          "height": 44,
+          "clipped": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Community Appeal Hub",
+          "width": 224,
+          "height": 44,
+          "clipped": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Hen Ho Nhung Khong Yeu",
+          "width": 224,
+          "height": 44,
+          "clipped": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Sign in with Google",
+          "width": 171.5729217529297,
+          "height": 44,
+          "clipped": false
+        },
+        {
+          "tag": "INPUT",
+          "name": "chat-input",
+          "width": 224,
+          "height": 44,
+          "clipped": false
+        },
+        {
+          "tag": "BUTTON",
+          "name": "Send",
+          "width": 68.67708587646484,
+          "height": 44,
+          "clipped": false
+        }
+      ],
+      "messageCount": 12,
+      "history": {
+        "scrollHeight": 936,
+        "clientHeight": 320,
+        "scrollTop": 448
+      },
+      "active": {
+        "tag": "UL",
+        "label": "Chat messages",
+        "text": null,
+        "focusVisible": true,
+        "outline": "solid"
+      }
+    }
+  ],
+  "keyboard": [
+    {
+      "step": "Space opens drawer",
+      "state": {
+        "viewport": 375,
+        "scrollWidth": 375,
+        "bodyScrollWidth": 375,
+        "containerWidth": 311.333,
+        "containerRectWidth": 311.3333435058594,
+        "containerName": "chatWorkspace",
+        "containerType": "inline-size",
+        "toggleDisplay": "flex",
+        "expanded": "true",
+        "controlsId": "_r_0_",
+        "navId": "_r_0_",
+        "navDisplay": "grid",
+        "columns": "279.333px",
+        "activeRoom": "Community Appeal Hub",
+        "outside": [],
+        "hiddenText": [],
+        "controls": [
+          {
+            "tag": "BUTTON",
+            "name": "Toggle chat rooms",
+            "width": 164.27084350585938,
+            "height": 44,
+            "clipped": false
+          },
+          {
+            "tag": "BUTTON",
+            "name": "Community Appeal Hub",
+            "width": 279.3333435058594,
+            "height": 44,
+            "clipped": false
+          },
+          {
+            "tag": "BUTTON",
+            "name": "Hen Ho Nhung Khong Yeu",
+            "width": 279.3333435058594,
+            "height": 44,
+            "clipped": false
+          },
+          {
+            "tag": "BUTTON",
+            "name": "Sign in with Google",
+            "width": 171.5729217529297,
+            "height": 44,
+            "clipped": false
+          },
+          {
+            "tag": "INPUT",
+            "name": "chat-input",
+            "width": 279.3333435058594,
+            "height": 44,
+            "clipped": false
+          },
+          {
+            "tag": "BUTTON",
+            "name": "Send",
+            "width": 68.67708587646484,
+            "height": 44,
+            "clipped": false
+          }
+        ],
+        "messageCount": 12,
+        "history": {
+          "scrollHeight": 654,
+          "clientHeight": 320,
+          "scrollTop": 0
+        },
+        "active": {
+          "tag": "BUTTON",
+          "label": "Toggle chat rooms",
+          "text": "Toggle chat rooms",
+          "focusVisible": true,
+          "outline": "solid"
+        }
+      }
+    },
+    {
+      "step": "Tab enters first room",
+      "state": {
+        "viewport": 375,
+        "scrollWidth": 375,
+        "bodyScrollWidth": 375,
+        "containerWidth": 311.333,
+        "containerRectWidth": 311.3333435058594,
+        "containerName": "chatWorkspace",
+        "containerType": "inline-size",
+        "toggleDisplay": "flex",
+        "expanded": "true",
+        "controlsId": "_r_0_",
+        "navId": "_r_0_",
+        "navDisplay": "grid",
+        "columns": "279.333px",
+        "activeRoom": "Community Appeal Hub",
+        "outside": [],
+        "hiddenText": [],
+        "controls": [
+          {
+            "tag": "BUTTON",
+            "name": "Toggle chat rooms",
+            "width": 164.27084350585938,
+            "height": 44,
+            "clipped": false
+          },
+          {
+            "tag": "BUTTON",
+            "name": "Community Appeal Hub",
+            "width": 279.3333435058594,
+            "height": 44,
+            "clipped": false
+          },
+          {
+            "tag": "BUTTON",
+            "name": "Hen Ho Nhung Khong Yeu",
+            "width": 279.3333435058594,
+            "height": 44,
+            "clipped": false
+          },
+          {
+            "tag": "BUTTON",
+            "name": "Sign in with Google",
+            "width": 171.5729217529297,
+            "height": 44,
+            "clipped": false
+          },
+          {
+            "tag": "INPUT",
+            "name": "chat-input",
+            "width": 279.3333435058594,
+            "height": 44,
+            "clipped": false
+          },
+          {
+            "tag": "BUTTON",
+            "name": "Send",
+            "width": 68.67708587646484,
+            "height": 44,
+            "clipped": false
+          }
+        ],
+        "messageCount": 12,
+        "history": {
+          "scrollHeight": 654,
+          "clientHeight": 320,
+          "scrollTop": 0
+        },
+        "active": {
+          "tag": "BUTTON",
+          "label": null,
+          "text": "Community Appeal Hub",
+          "focusVisible": true,
+          "outline": "solid"
+        }
+      }
+    },
+    {
+      "step": "Tab reaches second room",
+      "state": {
+        "viewport": 375,
+        "scrollWidth": 375,
+        "bodyScrollWidth": 375,
+        "containerWidth": 311.333,
+        "containerRectWidth": 311.3333435058594,
+        "containerName": "chatWorkspace",
+        "containerType": "inline-size",
+        "toggleDisplay": "flex",
+        "expanded": "true",
+        "controlsId": "_r_0_",
+        "navId": "_r_0_",
+        "navDisplay": "grid",
+        "columns": "279.333px",
+        "activeRoom": "Community Appeal Hub",
+        "outside": [],
+        "hiddenText": [],
+        "controls": [
+          {
+            "tag": "BUTTON",
+            "name": "Toggle chat rooms",
+            "width": 164.27084350585938,
+            "height": 44,
+            "clipped": false
+          },
+          {
+            "tag": "BUTTON",
+            "name": "Community Appeal Hub",
+            "width": 279.3333435058594,
+            "height": 44,
+            "clipped": false
+          },
+          {
+            "tag": "BUTTON",
+            "name": "Hen Ho Nhung Khong Yeu",
+            "width": 279.3333435058594,
+            "height": 44,
+            "clipped": false
+          },
+          {
+            "tag": "BUTTON",
+            "name": "Sign in with Google",
+            "width": 171.5729217529297,
+            "height": 44,
+            "clipped": false
+          },
+          {
+            "tag": "INPUT",
+            "name": "chat-input",
+            "width": 279.3333435058594,
+            "height": 44,
+            "clipped": false
+          },
+          {
+            "tag": "BUTTON",
+            "name": "Send",
+            "width": 68.67708587646484,
+            "height": 44,
+            "clipped": false
+          }
+        ],
+        "messageCount": 12,
+        "history": {
+          "scrollHeight": 654,
+          "clientHeight": 320,
+          "scrollTop": 0
+        },
+        "active": {
+          "tag": "BUTTON",
+          "label": null,
+          "text": "Hen Ho Nhung Khong Yeu",
+          "focusVisible": true,
+          "outline": "solid"
+        }
+      }
+    },
+    {
+      "step": "Enter selects B and closes drawer",
+      "state": {
+        "viewport": 375,
+        "scrollWidth": 375,
+        "bodyScrollWidth": 375,
+        "containerWidth": 311.333,
+        "containerRectWidth": 311.3333435058594,
+        "containerName": "chatWorkspace",
+        "containerType": "inline-size",
+        "toggleDisplay": "flex",
+        "expanded": "false",
+        "controlsId": "_r_0_",
+        "navId": "_r_0_",
+        "navDisplay": "none",
+        "columns": "279.333px",
+        "activeRoom": "Hen Ho Nhung Khong Yeu",
+        "outside": [],
+        "hiddenText": [],
+        "controls": [
+          {
+            "tag": "BUTTON",
+            "name": "Toggle chat rooms",
+            "width": 164.27084350585938,
+            "height": 44,
+            "clipped": false
+          },
+          {
+            "tag": "BUTTON",
+            "name": "Sign in with Google",
+            "width": 171.5729217529297,
+            "height": 44,
+            "clipped": false
+          },
+          {
+            "tag": "INPUT",
+            "name": "chat-input",
+            "width": 279.3333435058594,
+            "height": 44,
+            "clipped": false
+          },
+          {
+            "tag": "BUTTON",
+            "name": "Send",
+            "width": 68.67708587646484,
+            "height": 44,
+            "clipped": false
+          }
+        ],
+        "messageCount": 0,
+        "history": {
+          "scrollHeight": 0,
+          "clientHeight": 0,
+          "scrollTop": 0
+        },
+        "active": {
+          "tag": "BUTTON",
+          "label": "Toggle chat rooms",
+          "text": "Toggle chat rooms",
+          "focusVisible": true,
+          "outline": "solid"
+        }
+      }
+    },
+    {
+      "step": "Escape closes and returns focus",
+      "state": {
+        "viewport": 375,
+        "scrollWidth": 375,
+        "bodyScrollWidth": 375,
+        "containerWidth": 311.333,
+        "containerRectWidth": 311.3333435058594,
+        "containerName": "chatWorkspace",
+        "containerType": "inline-size",
+        "toggleDisplay": "flex",
+        "expanded": "false",
+        "controlsId": "_r_0_",
+        "navId": "_r_0_",
+        "navDisplay": "none",
+        "columns": "279.333px",
+        "activeRoom": "Community Appeal Hub",
+        "outside": [],
+        "hiddenText": [],
+        "controls": [
+          {
+            "tag": "BUTTON",
+            "name": "Toggle chat rooms",
+            "width": 164.27084350585938,
+            "height": 44,
+            "clipped": false
+          },
+          {
+            "tag": "BUTTON",
+            "name": "Sign in with Google",
+            "width": 171.5729217529297,
+            "height": 44,
+            "clipped": false
+          },
+          {
+            "tag": "INPUT",
+            "name": "chat-input",
+            "width": 279.3333435058594,
+            "height": 44,
+            "clipped": false
+          },
+          {
+            "tag": "BUTTON",
+            "name": "Send",
+            "width": 68.67708587646484,
+            "height": 44,
+            "clipped": false
+          }
+        ],
+        "messageCount": 12,
+        "history": {
+          "scrollHeight": 654,
+          "clientHeight": 320,
+          "scrollTop": 0
+        },
+        "active": {
+          "tag": "BUTTON",
+          "label": "Toggle chat rooms",
+          "text": "Toggle chat rooms",
+          "focusVisible": true,
+          "outline": "solid"
+        }
+      }
+    },
+    {
+      "step": "Closed drawer is skipped in Tab order",
+      "state": {
+        "viewport": 375,
+        "scrollWidth": 375,
+        "bodyScrollWidth": 375,
+        "containerWidth": 311.333,
+        "containerRectWidth": 311.3333435058594,
+        "containerName": "chatWorkspace",
+        "containerType": "inline-size",
+        "toggleDisplay": "flex",
+        "expanded": "false",
+        "controlsId": "_r_0_",
+        "navId": "_r_0_",
+        "navDisplay": "none",
+        "columns": "279.333px",
+        "activeRoom": "Community Appeal Hub",
+        "outside": [],
+        "hiddenText": [],
+        "controls": [
+          {
+            "tag": "BUTTON",
+            "name": "Toggle chat rooms",
+            "width": 164.27084350585938,
+            "height": 44,
+            "clipped": false
+          },
+          {
+            "tag": "BUTTON",
+            "name": "Sign in with Google",
+            "width": 171.5729217529297,
+            "height": 44,
+            "clipped": false
+          },
+          {
+            "tag": "INPUT",
+            "name": "chat-input",
+            "width": 279.3333435058594,
+            "height": 44,
+            "clipped": false
+          },
+          {
+            "tag": "BUTTON",
+            "name": "Send",
+            "width": 68.67708587646484,
+            "height": 44,
+            "clipped": false
+          }
+        ],
+        "messageCount": 12,
+        "history": {
+          "scrollHeight": 654,
+          "clientHeight": 320,
+          "scrollTop": 0
+        },
+        "active": {
+          "tag": "BUTTON",
+          "label": null,
+          "text": "Sign in with Google",
+          "focusVisible": true,
+          "outline": "solid"
+        }
+      }
+    },
+    {
+      "step": "Resize wide moves focus from hidden toggle to active room",
+      "state": {
+        "viewport": 900,
+        "scrollWidth": 900,
+        "bodyScrollWidth": 900,
+        "containerWidth": 836,
+        "containerRectWidth": 836,
+        "containerName": "chatWorkspace",
+        "containerType": "inline-size",
+        "toggleDisplay": "none",
+        "expanded": "false",
+        "controlsId": "_r_0_",
+        "navId": "_r_0_",
+        "navDisplay": "grid",
+        "columns": "224px 564px",
+        "activeRoom": "Community Appeal Hub",
+        "outside": [],
+        "hiddenText": [],
+        "controls": [
+          {
+            "tag": "BUTTON",
+            "name": "Community Appeal Hub",
+            "width": 224,
+            "height": 44,
+            "clipped": false
+          },
+          {
+            "tag": "BUTTON",
+            "name": "Hen Ho Nhung Khong Yeu",
+            "width": 224,
+            "height": 44,
+            "clipped": false
+          },
+          {
+            "tag": "BUTTON",
+            "name": "Sign in with Google",
+            "width": 171.5729217529297,
+            "height": 44,
+            "clipped": false
+          },
+          {
+            "tag": "INPUT",
+            "name": "chat-input",
+            "width": 564,
+            "height": 44,
+            "clipped": false
+          },
+          {
+            "tag": "BUTTON",
+            "name": "Send",
+            "width": 68.67708587646484,
+            "height": 44,
+            "clipped": false
+          }
+        ],
+        "messageCount": 12,
+        "history": {
+          "scrollHeight": 603,
+          "clientHeight": 320,
+          "scrollTop": 283.3333435058594
+        },
+        "active": {
+          "tag": "BUTTON",
+          "label": null,
+          "text": "Community Appeal Hub",
+          "focusVisible": true,
+          "outline": "solid"
+        }
+      }
+    },
+    {
+      "step": "Resize narrow moves focus from hidden rooms to toggle",
+      "state": {
+        "viewport": 375,
+        "scrollWidth": 375,
+        "bodyScrollWidth": 375,
+        "containerWidth": 311.333,
+        "containerRectWidth": 311.3333435058594,
+        "containerName": "chatWorkspace",
+        "containerType": "inline-size",
+        "toggleDisplay": "flex",
+        "expanded": "false",
+        "controlsId": "_r_0_",
+        "navId": "_r_0_",
+        "navDisplay": "none",
+        "columns": "279.333px",
+        "activeRoom": "Community Appeal Hub",
+        "outside": [],
+        "hiddenText": [],
+        "controls": [
+          {
+            "tag": "BUTTON",
+            "name": "Toggle chat rooms",
+            "width": 164.27084350585938,
+            "height": 44,
+            "clipped": false
+          },
+          {
+            "tag": "BUTTON",
+            "name": "Sign in with Google",
+            "width": 171.5729217529297,
+            "height": 44,
+            "clipped": false
+          },
+          {
+            "tag": "INPUT",
+            "name": "chat-input",
+            "width": 279.3333435058594,
+            "height": 44,
+            "clipped": false
+          },
+          {
+            "tag": "BUTTON",
+            "name": "Send",
+            "width": 68.67708587646484,
+            "height": 44,
+            "clipped": false
+          }
+        ],
+        "messageCount": 12,
+        "history": {
+          "scrollHeight": 654,
+          "clientHeight": 320,
+          "scrollTop": 320
+        },
+        "active": {
+          "tag": "BUTTON",
+          "label": "Toggle chat rooms",
+          "text": "Toggle chat rooms",
+          "focusVisible": true,
+          "outline": "solid"
+        }
+      }
+    }
+  ],
+  "contrast": [
+    {
+      "theme": "dark",
+      "foreground": "rgb(230, 241, 255)",
+      "background": "rgb(15, 27, 45)",
+      "ratio": 15.136678194194413
+    },
+    {
+      "theme": "light",
+      "foreground": "rgb(11, 27, 46)",
+      "background": "rgb(255, 255, 255)",
+      "ratio": 17.348862173820397
+    }
+  ],
+  "browser": "Chrome/158.0.8127.108",
+  "wide": {
+    "viewport": 1280,
+    "scrollWidth": 1280,
+    "bodyScrollWidth": 1280,
+    "containerWidth": 1088,
+    "containerRectWidth": 1088,
+    "containerName": "chatWorkspace",
+    "containerType": "inline-size",
+    "toggleDisplay": "none",
+    "expanded": "false",
+    "controlsId": "_r_0_",
+    "navId": "_r_0_",
+    "navDisplay": "grid",
+    "columns": "224px 816px",
+    "activeRoom": "Community Appeal Hub",
+    "outside": [],
+    "hiddenText": [],
+    "controls": [
+      {
+        "tag": "BUTTON",
+        "name": "Community Appeal Hub",
+        "width": 224,
+        "height": 44,
+        "clipped": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Hen Ho Nhung Khong Yeu",
+        "width": 224,
+        "height": 44,
+        "clipped": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Sign in with Google",
+        "width": 171.5729217529297,
+        "height": 44,
+        "clipped": false
+      },
+      {
+        "tag": "INPUT",
+        "name": "chat-input",
+        "width": 816,
+        "height": 44,
+        "clipped": false
+      },
+      {
+        "tag": "BUTTON",
+        "name": "Send",
+        "width": 68.67708587646484,
+        "height": 44,
+        "clipped": false
+      }
+    ],
+    "messageCount": 12,
+    "history": {
+      "scrollHeight": 603,
+      "clientHeight": 320,
+      "scrollTop": 0
+    },
+    "active": {
+      "tag": "BODY",
+      "label": null,
+      "text": null,
+      "focusVisible": false,
+      "outline": "none"
+    }
+  },
+  "historyScroll": {
+    "scrollHeight": 654,
+    "clientHeight": 320,
+    "scrollTop": 320
+  },
+  "reducedMotion": {
+    "matches": true,
+    "historyScrollBehavior": "auto",
+    "drawerAnimation": "none",
+    "drawerTransition": "0s"
+  },
+  "liveSend": {
+    "status": "NOT VERIFIED in the signed-out controlled browser; unchanged send logic passed related authenticated component tests. No Google retry or test auth injected into Chrome."
+  },
+  "pass": true,
+  "end": "2026-12-11T13:54:55.497Z"
+}

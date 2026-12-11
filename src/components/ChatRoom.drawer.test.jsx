@@ -52,4 +52,12 @@ describe('chat drawer interaction (layout is verified in real Chrome separately)
     expect(toggle().getAttribute('aria-expanded')).toBe('false');
     expect(document.activeElement).toBe(toggle());
   });
+
+  it('includes the visible toggle label in its accessible name, both closed and open', () => {
+    mount();
+    const button = toggle();
+    expect(button.getAttribute('aria-label').toLowerCase()).toContain(button.textContent.trim().toLowerCase());
+    fireEvent.click(button);
+    expect(button.getAttribute('aria-label').toLowerCase()).toContain(button.textContent.trim().toLowerCase());
+  });
 });

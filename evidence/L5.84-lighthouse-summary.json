@@ -1,0 +1,63 @@
+{
+  "lighthouseVersion": "13.5.0",
+  "requestedUrl": "http://localhost:5173/",
+  "finalUrl": "http://localhost:5173/",
+  "fetchTime": "2026-12-11T13:55:00.559Z",
+  "formFactor": "mobile",
+  "gatherMode": "navigation",
+  "score": 1,
+  "runWarnings": [],
+  "runtimeError": null,
+  "failedAudits": [],
+  "settings": [
+    {
+      "name": "Clear storage",
+      "checked": false
+    },
+    {
+      "name": "Enable JS sampling",
+      "checked": false
+    },
+    {
+      "name": "Navigation (default)",
+      "checked": true
+    },
+    {
+      "name": "Timespan",
+      "checked": false
+    },
+    {
+      "name": "Snapshot",
+      "checked": false
+    },
+    {
+      "name": "Mobile",
+      "checked": true
+    },
+    {
+      "name": "Desktop",
+      "checked": false
+    },
+    {
+      "name": "Performance",
+      "checked": false
+    },
+    {
+      "name": "Accessibility",
+      "checked": true
+    },
+    {
+      "name": "Best practices",
+      "checked": false
+    },
+    {
+      "name": "SEO",
+      "checked": false
+    },
+    {
+      "name": "Agentic browsing",
+      "checked": false
+    }
+  ],
+  "source": "Actual integrated Chrome DevTools Lighthouse result for the current HW3 layout, not the HW2 report."
+}

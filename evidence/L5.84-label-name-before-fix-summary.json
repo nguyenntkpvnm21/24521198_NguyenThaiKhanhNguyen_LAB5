@@ -1,0 +1,118 @@
+{
+  "lighthouseVersion": "13.5.0",
+  "requestedUrl": "http://localhost:5173/",
+  "finalUrl": "http://localhost:5173/",
+  "fetchTime": "2026-12-11T13:52:17.733Z",
+  "formFactor": "mobile",
+  "gatherMode": "navigation",
+  "score": 1,
+  "runWarnings": [],
+  "runtimeError": null,
+  "failedAudits": [
+    {
+      "id": "label-content-name-mismatch",
+      "title": "Elements with visible text labels do not have matching accessible names.",
+      "score": 0,
+      "details": {
+        "type": "table",
+        "headings": [
+          {
+            "key": "node",
+            "valueType": "node",
+            "subItemsHeading": {
+              "key": "relatedNode",
+              "valueType": "node"
+            },
+            "label": "Failing Elements"
+          }
+        ],
+        "items": [
+          {
+            "node": {
+              "type": "node",
+              "lhId": "1-0-BUTTON",
+              "path": "1,HTML,1,BODY,0,DIV,0,MAIN,6,SECTION,1,SECTION,0,BUTTON",
+              "selector": "main._shell_11lfb_1 > section._workspace_9a2px_153 > section._chat_9a2px_1 > button._drawerToggle_9a2px_191",
+              "boundingRect": {
+                "top": 3829,
+                "bottom": 3873,
+                "left": 48,
+                "right": 169,
+                "width": 121,
+                "height": 44
+              },
+              "snippet": "<button class=\"_drawerToggle_9a2px_191\" type=\"button\" aria-label=\"Toggle chat rooms\" aria-expanded=\"false\" aria-controls=\"_r_0_\">",
+              "nodeLabel": "Show rooms",
+              "explanation": "Fix any of the following:\n  Text inside the element is not included in the accessible name"
+            }
+          }
+        ],
+        "debugData": {
+          "type": "debugdata",
+          "impact": "serious",
+          "tags": [
+            "cat.semantics",
+            "wcag21a",
+            "wcag253",
+            "EN-301-549",
+            "EN-9.2.5.3",
+            "RGAAv4",
+            "RGAA-6.1.5",
+            "experimental"
+          ]
+        }
+      }
+    }
+  ],
+  "settings": [
+    {
+      "name": "Clear storage",
+      "checked": false
+    },
+    {
+      "name": "Enable JS sampling",
+      "checked": false
+    },
+    {
+      "name": "Navigation (default)",
+      "checked": true
+    },
+    {
+      "name": "Timespan",
+      "checked": false
+    },
+    {
+      "name": "Snapshot",
+      "checked": false
+    },
+    {
+      "name": "Mobile",
+      "checked": true
+    },
+    {
+      "name": "Desktop",
+      "checked": false
+    },
+    {
+      "name": "Performance",
+      "checked": false
+    },
+    {
+      "name": "Accessibility",
+      "checked": true
+    },
+    {
+      "name": "Best practices",
+      "checked": false
+    },
+    {
+      "name": "SEO",
+      "checked": false
+    },
+    {
+      "name": "Agentic browsing",
+      "checked": false
+    }
+  ],
+  "source": "Actual integrated Chrome DevTools Lighthouse result for the current HW3 layout, not the HW2 report."
+}
