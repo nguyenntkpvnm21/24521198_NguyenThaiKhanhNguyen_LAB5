@@ -1,0 +1,63 @@
+L5.78 human web-demo controls RED evidence, 2026-12-11
+Baseline: 0d6788b. Captured before implementation.
+Six automated tests fail because the real AppShell/ReelsSection has no MongoDB reel selector or HW2 human controls. Imports/setup succeeded.
+These isolated unit tests use auth/fetch doubles; they are not real-browser/API demo evidence and do not simulate native WebMCP.
+Command: npm.cmd test -- src/components/AppShell.hw2Demo.test.jsx
+Actual output excerpts (repeated DOM snapshots omitted):
+
+> lab5@0.0.0 test
+> vitest run src/components/AppShell.hw2Demo.test.jsx
+
+
+ RUN  v5.1.1 D:/web-lab-5/lab5
+
+Warning: truncated output (original token count: 15843)
+Total output lines: 1595
+
+ ❯ src/components/AppShell.hw2Demo.test.jsx (6 tests | 6 failed) 6172ms
+   ❯ human HW2 controls through existing tools (isolated automated tests, not a browser demo) (6)
+     × selects an API reel and renders labelled telemetry/stability and timeline without native WebMCP 1083ms
+     × previews the entered payload; Cancel performs no verification GET and creates no draft 1010ms
+     × Confirm makes exactly one telemetry GET and shows the exact local draft; identity changes hide it and reset the form 1024ms
+     × shows a safe 429 with retry timing and does not retry 1009ms
+     × requires actual sign-in for draft requests without a dialog or network attempt 1022ms
+     × cancels a pending read when selection changes and ignores a late response 1014ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/AppShell.hw2Demo.test.jsx > human HW2 controls through existing tools (isolated automated tests, not a browser demo) > selects an API reel and renders labelled telemetry/stability and timeline without native WebMCP
+TestingLibraryElementError: Unable to find role="combobox" and name "MongoDB reel"
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<main[39m
+... repeated DOM snapshots omitted ...
+ FAIL  src/components/AppShell.hw2Demo.test.jsx > human HW2 controls through existing tools (isolated automated tests, not a browser demo) > selects an API reel and renders labelled telemetry/stability and timeline without native WebMCP
+TestingLibraryElementError: Unable to find role="combobox" and name "MongoDB reel"
+ FAIL  src/components/AppShell.hw2Demo.test.jsx > human HW2 controls through existing tools (isolated automated tests, not a browser demo) > previews the entered payload; Cancel performs no verification GET and creates no draft
+TestingLibraryElementError: Unable to find role="combobox" and name "MongoDB reel"
+ FAIL  src/components/AppShell.hw2Demo.test.jsx > human HW2 controls through existing tools (isolated automated tests, not a browser demo) > Confirm makes exactly one telemetry GET and shows the exact local draft; identity changes hide it and reset the form
+TestingLibraryElementError: Unable to find role="combobox" and name "MongoDB reel"
+ FAIL  src/components/AppShell.hw2Demo.test.jsx > human HW2 controls through existing tools (isolated automated tests, not a browser demo) > requires actual sign-in for draft requests without a dialog or network attempt
+TestingLibraryElementError: Unable to find role="combobox" and name "MongoDB reel"
+ FAIL  src/components/AppShell.hw2Demo.test.jsx > human HW2 controls through existing tools (isolated automated tests, not a browser demo) > cancels a pending read when selection changes and ignores a late response
+TestingLibraryElementError: Unable to find role="combobox" and name "MongoDB reel"
+     44|   const mount = () => render(<AppProvider initialOverrides={{ evidence…
+     45|   const choose = async (view) => {
+     46|     const select = await view.findByRole('combobox', { name: 'MongoDB …
+       |                               ^
+     47|     expect(within(select).queryByText(/clip-01/)).toBeNull();
+     48|     fireEvent.change(select, { target: { value: id } });
+ ❯ src/components/AppShell.hw2Demo.test.jsx:124:48
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  6 failed (6)
+   Start at  13:58:16
+   Duration  33.31s (environment 77%, tests 19%, transform 2%, setup 1%)
+
+
+Exit code: 1
