@@ -1,0 +1,57 @@
+HW2 read-tool integration verification (2026-12-11)
+Scope: read-only slices of L5.59/L5.60 and L5.74/L5.75; L5.61-L5.64.
+Pre-implementation red evidence: L5.59-L5.64-read-tools-red.txt.
+All network calls in new tests are mocked; no MongoDB write, native agent demo, or live endpoint assertion.
+WebMCP references rechecked on 2026-12-11:
+- https://developer.chrome.com/docs/ai/webmcp/updates (updated 2026-12-10)
+- https://webmachinelearning.github.io/webmcp/#dictdef-toolexecutecallbackoptions
+- https://webmachinelearning.github.io/webmcp/#dictdef-modelcontextregistertooloptions
+The draft distinguishes execute(input, { signal }) cancellation from registration signal cleanup. The existing document.modelContext adapter remains unchanged. Native browser/version/secure-context support is not measured by these jsdom tests; native demo remains open in L5.78.
+
+Command: npm.cmd test
+
+> lab5@0.0.0 test
+> vitest run
+
+
+ RUN  v5.1.1 D:/web-lab-5/lab5
+
+
+ Test Files  45 passed (45)
+      Tests  410 passed (410)
+   Start at  12:37:55
+   Duration  17.87s (environment 65%, setup 16%, tests 10%, import 8%, transform 1%, worker 1%)
+
+Environment  jsdom was created 45 times · 186.13s total, 65% of tracked time
+             create it once per worker with pool: 'vmThreads' (keeps per-file isolation) or isolate: false (shares it across files)
+             learn more: https://vitest.dev/guide/improving-performance#test-environments
+
+
+Exit code: 0
+
+Command: npm.cmd run lint
+
+> lab5@0.0.0 lint
+> oxlint
+
+src/context/AppProvider.test.jsx:11:3: warning react(globals): Cannot reassign variables declared outside of the component/hook help: Variable `dispatchOnlyRenders` is declared outside of the component/hook. Reassigning this value during render is a side effect which can cause unpredictable behavior. If this variable is used in rendering, use useState instead. Otherwise, update it in an effect
+
+Exit code: 0
+
+Command: npm.cmd run build
+
+> lab5@0.0.0 build
+> vite build
+
+vite v8.4.0 building client environment for production...
+transforming...
+✓ 69 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.64 kB │ gzip:   0.40 kB
+dist/assets/index-DD6jZcrJ.css    8.26 kB │ gzip:   1.95 kB
+dist/assets/index-25TDZg5v.js   402.10 kB │ gzip: 123.81 kB
+
+✓ built in 563ms
+
+Exit code: 0

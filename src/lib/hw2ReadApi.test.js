@@ -129,6 +129,21 @@ describe('HW2 read API client', () => {
     }
   });
 
+  it('accepts all documented timeline relations and inclusive boundary responses', async () => {
+    // Response acceptance only; backend arithmetic has its own focused tests.
+    for (const [banAt, deltaFromStartMs, relation] of [
+      ['2025-12-31T23:59:59.000Z', -1000, 'BEFORE_HANDCAM'],
+      ['2026-01-01T00:00:00.000Z', 0, 'WITHIN_HANDCAM'],
+      ['2026-01-01T00:00:02.000Z', 2000, 'WITHIN_HANDCAM'],
+      ['2026-01-01T00:00:03.000Z', 3000, 'AFTER_HANDCAM'],
+    ]) {
+      const body = timeline();
+      Object.assign(body.data, { banAt, deltaFromStartMs, relation });
+      fetch.mockResolvedValue(reply(body));
+      expect(await fetchReelTimeline(id)).toEqual(body);
+    }
+  });
+
   it('rejects malformed envelopes, HTTP mismatches and invalid rate-limit details', async () => {
     for (const [body, status] of [
       [null, 200], [{ status: 'ok', data: [] }, 200],

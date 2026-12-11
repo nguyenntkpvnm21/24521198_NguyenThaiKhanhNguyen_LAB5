@@ -2,6 +2,8 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { registerWebMcpTools } from '../agent/webmcp.js';
 import { createSearchEvidenceClipsTool } from '../agent/searchEvidenceClips.js';
 import { createSendSupportMessageTool } from '../agent/sendSupportMessage.js';
+import { createQueryEvidenceTelemetryTool } from '../agent/queryEvidenceTelemetry.js';
+import { createCompareBanTimelineTool } from '../agent/compareBanTimeline.js';
 import { postMessage } from '../lib/chatApi.js';
 import { useAppState } from '../context/appContexts.js';
 import useAuth from './useAuth.js';
@@ -19,6 +21,7 @@ export default function useAgentTools() {
   });
 
   useEffect(() => {
+    const lifetime = new AbortController();
     const requestConsent = (text) =>
       new Promise((resolve) => {
         resolverRef.current?.(false);
@@ -33,10 +36,14 @@ export default function useAgentTools() {
         requestConsent,
         postMessage,
       }),
+      createQueryEvidenceTelemetryTool({ lifetimeSignal: lifetime.signal }),
+      createCompareBanTimelineTool({ lifetimeSignal: lifetime.signal }),
     ];
     const unregister = registerWebMcpTools(tools);
 
     return () => {
+      // Unregistering alone does not cancel in-flight executions.
+      lifetime.abort();
       unregister();
       resolverRef.current?.(false);
       resolverRef.current = null;

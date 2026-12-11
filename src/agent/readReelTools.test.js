@@ -49,6 +49,35 @@ describe.each([
     expect(fetch).not.toHaveBeenCalled();
   });
 
+  it('propagates safe 429 backoff and rejects malformed responses without retry', async () => {
+    fetch.mockResolvedValueOnce({ status: 429, json: async () => ({
+      status: 'error', error: { code: 'RATE_LIMITED', message: 'Too many read requests', retryAfterMs: 2500 },
+    }) }).mockResolvedValueOnce({ status: 200, json: async () => ({ secret: 'raw model' }) });
+    const tool = create();
+    expect(await tool.execute({ reelId: id })).toEqual({ status: 'error', error: {
+      code: 'RATE_LIMITED', message: expect.any(String), retryAfterMs: 2500,
+    } });
+    expect(fetch).toHaveBeenCalledTimes(1);
+    expect(await tool.execute({ reelId: id })).toEqual({ status: 'error', error: {
+      code: 'INVALID_RESPONSE', message: expect.any(String),
+    } });
+    expect(fetch).toHaveBeenCalledTimes(2);
+  });
+
+  it('removes execution and lifetime listeners after a completed invocation', async () => {
+    fetch.mockResolvedValue({ status: 404, json: async () => ({
+      status: 'error', error: { code: 'DATA_UNAVAILABLE', message: 'Unavailable' },
+    }) });
+    const lifetime = new AbortController();
+    const execution = new AbortController();
+    const lifetimeRemove = vi.spyOn(lifetime.signal, 'removeEventListener');
+    const executionRemove = vi.spyOn(execution.signal, 'removeEventListener');
+    const result = await create({ lifetimeSignal: lifetime.signal }).execute({ reelId: id }, { signal: execution.signal });
+    expect(result.error.code).toBe('DATA_UNAVAILABLE');
+    expect(lifetimeRemove).toHaveBeenCalledWith('abort', expect.any(Function));
+    expect(executionRemove).toHaveBeenCalledWith('abort', expect.any(Function));
+  });
+
   it('passes execution cancellation to fetch and settles an ignored-abort request', async () => {
     fetch.mockReturnValue(new Promise(() => {}));
     const controller = new AbortController();
