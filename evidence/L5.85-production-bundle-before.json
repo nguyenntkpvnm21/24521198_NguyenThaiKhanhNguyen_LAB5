@@ -1,0 +1,10 @@
+{
+  "phase": "before implementation",
+  "checked": "compiled localhost API origin only; no config values printed",
+  "results": [
+    {
+      "bundle": "index-CZaRS0tp.js",
+      "localApiUrlOccurrences": 3
+    }
+  ]
+}
