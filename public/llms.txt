@@ -24,9 +24,9 @@ The application uses one WebMCP adapter with runtime detection of document.model
 
 - Metadata: annotations.readOnlyHint: false; annotations.consequentialHint: true.
 - Input: { text: string }. Runtime trims the text and requires 1-500 JavaScript UTF-16 code units after trimming; invalid text throws an Error. This retains the legacy validation behavior.
-- Requires a signed-in user and ready page auth. The page previews the exact trimmed text; only the human's "Post message" action approves it. Before approval this invocation requests no token and sends no network request.
-- After approval and session checks, it obtains a Firebase ID token and posts one PUBLIC message to the active discussion room (default room ID: evidence-discussion). It reads the active room after approval. Use this tool instead of bypassing the dialog with a direct POST.
-- Success: { status: "sent" }. Refusal, superseding, execution abort or unmount returns { status: "cancelled" }, without a reason field. Missing sign-in or a changed session returns { status: "error", error: string }. API failures may reject the execution promise. These legacy outputs are not the HW2 envelope.
+- Requires a signed-in user and ready page auth. The page previews the exact trimmed text, snapshotted destination room ID/name and simulation label; only the human's "Post message" action approves it. Before approval this invocation requests no token and sends no network request.
+- After approval and room/session checks, it obtains a Firebase ID token and posts one PUBLIC message only to the previewed room: evidence-discussion (Community Appeal Hub) or hen-ho-nhung-khong-yeu (Hen Ho Nhung Khong Yeu). Changing rooms invalidates approval or pending token work, including A -> B -> A; it never retargets the message. Use this tool instead of bypassing the dialog with a direct POST.
+- Success: { status: "sent" }. Refusal, room change, superseding, execution abort or unmount returns { status: "cancelled" }, without a reason field. Missing sign-in, unsupported room or a changed session returns { status: "error", error: string }. API failures may reject the execution promise. These legacy outputs are not the HW2 envelope. Room changes do not invalidate room-independent local appeal drafts.
 
 ### queryEvidenceTelemetry
 

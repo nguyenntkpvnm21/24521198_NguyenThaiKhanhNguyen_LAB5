@@ -1,0 +1,66 @@
+L5.82 verification: related tests only; full suite deferred.
+
+Command: npm.cmd test -- src/components/ChatRoom.rooms.test.jsx src/components/ChatRoom.test.jsx src/context/appReducer.chat.test.js src/context/appReducer.test.js src/hooks/useRealtimeRoom.test.jsx src/hooks/useAgentTools.test.jsx src/agent/sendSupportMessage.test.js src/components/ConsentDialog.test.jsx src/components/AppShell.draft.test.jsx src/hooks/useAgentTools.read.test.jsx
+
+
+> lab5@0.0.0 test
+> vitest run src/components/ChatRoom.rooms.test.jsx src/components/ChatRoom.test.jsx src/context/appReducer.chat.test.js src/context/appReducer.test.js src/hooks/useRealtimeRoom.test.jsx src/hooks/useAgentTools.test.jsx src/agent/sendSupportMessage.test.js src/components/ConsentDialog.test.jsx src/components/AppShell.draft.test.jsx src/hooks/useAgentTools.read.test.jsx
+
+
+ RUN  v5.1.1 D:/web-lab-5/lab5
+
+
+ Test Files  10 passed (10)
+      Tests  90 passed (90)
+   Start at  20:12:53
+   Duration  5.31s (environment 67%, setup 15%, tests 9%, transform 5%, import 3%)
+
+
+Exit code: 0
+
+Command: npm.cmd test -- src/components/ChatRoom.rooms.test.jsx src/components/ChatRoom.test.jsx src/context/appReducer.chat.test.js src/context/appReducer.test.js src/context/appReducer.stage.test.js src/context/appReducer.sprint1.test.js src/hooks/useRealtimeRoom.test.jsx src/hooks/useAgentTools.test.jsx src/agent/sendSupportMessage.test.js src/agent/consentCoordinator.test.js src/components/ConsentDialog.test.jsx src/components/AppShell.draft.test.jsx src/hooks/useAgentTools.read.test.jsx src/components/AppShell.hw2Demo.test.jsx src/hooks/useAuth.test.jsx src/lib/chatApi.test.js server/rooms.test.js server/changeStream.test.js src/App.test.jsx src/App.agent.test.jsx src/App.render.test.jsx
+
+
+> lab5@0.0.0 test
+> vitest run src/components/ChatRoom.rooms.test.jsx src/components/ChatRoom.test.jsx src/context/appReducer.chat.test.js src/context/appReducer.test.js src/context/appReducer.stage.test.js src/context/appReducer.sprint1.test.js src/hooks/useRealtimeRoom.test.jsx src/hooks/useAgentTools.test.jsx src/agent/sendSupportMessage.test.js src/agent/consentCoordinator.test.js src/components/ConsentDialog.test.jsx src/components/AppShell.draft.test.jsx src/hooks/useAgentTools.read.test.jsx src/components/AppShell.hw2Demo.test.jsx src/hooks/useAuth.test.jsx src/lib/chatApi.test.js server/rooms.test.js server/changeStream.test.js src/App.test.jsx src/App.agent.test.jsx src/App.render.test.jsx
+
+
+ RUN  v5.1.1 D:/web-lab-5/lab5
+
+
+ Test Files  21 passed (21)
+      Tests  135 passed (135)
+   Start at  20:14:14
+   Duration  9.51s (environment 72%, setup 14%, tests 7%, import 3%, transform 3%, worker 1%)
+
+
+Exit code: 0
+
+Command: npm.cmd run lint
+
+
+> lab5@0.0.0 lint
+> oxlint
+
+src/context/AppProvider.test.jsx:11:3: warning react(globals): Cannot reassign variables declared outside of the component/hook help: Variable `dispatchOnlyRenders` is declared outside of the component/hook. Reassigning this value during render is a side effect which can cause unpredictable behavior. If this variable is used in rendering, use useState instead. Otherwise, update it in an effect
+
+Exit code: 0
+
+Command: npm.cmd run build
+
+
+> lab5@0.0.0 build
+> vite build
+
+vite v8.4.0 building client environment for production...
+transforming...
+✓ 77 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.64 kB │ gzip:   0.40 kB
+dist/assets/index--He5e0_f.css    9.94 kB │ gzip:   2.18 kB
+dist/assets/index-BwE9x2wf.js   418.01 kB │ gzip: 128.75 kB
+
+✓ built in 473ms
+
+Exit code: 0

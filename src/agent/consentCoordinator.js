@@ -34,6 +34,11 @@ export function createConsentCoordinator({ getSession, onRequest }) {
       invalidate('SESSION_CHANGED');
       return false;
     }
+    if (flow.roomId !== undefined && (current.roomId !== flow.roomId
+      || (current.roomGeneration ?? 0) !== (flow.session.roomGeneration ?? 0))) {
+      invalidate('ROOM_CHANGED');
+      return false;
+    }
     return true;
   }
 
@@ -44,6 +49,7 @@ export function createConsentCoordinator({ getSession, onRequest }) {
       invalidate('SUPERSEDED');
       const flow = {
         id: ++nextId, session: Object.freeze({ ...session }), uid: session.user?.uid,
+        roomId: request.kind === 'message' ? request.roomId : undefined,
         controller: new AbortController(), previewOpen: true, reason: null,
       };
       const approval = new Promise((resolve) => { flow.approve = resolve; });
@@ -86,6 +92,9 @@ export function createConsentCoordinator({ getSession, onRequest }) {
       flow.approve(true);
     },
     invalidate,
+    invalidateRoom() {
+      if (active?.roomId !== undefined) invalidate('ROOM_CHANGED');
+    },
     dispose() {
       disposed = true;
       invalidate('UNMOUNTED');

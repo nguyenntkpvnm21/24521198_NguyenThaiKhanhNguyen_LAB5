@@ -27,7 +27,7 @@ describe('App shell', () => {
 
   it('shows the sample data notice', () => {
     render(<App />);
-    expect(screen.getByRole('note').textContent).toBe(SAMPLE_DATA_NOTICE);
+    expect(screen.getByText(SAMPLE_DATA_NOTICE).getAttribute('role')).toBe('note');
   });
 
   it('renders the first page of sample clips', () => {

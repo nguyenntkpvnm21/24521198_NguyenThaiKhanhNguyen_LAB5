@@ -20,6 +20,7 @@ export default function useAgentTools() {
   const toolsRef = useRef(null);
   const sessionRef = useRef({
     evidenceList: state.evidenceList, roomId: state.activeRoom, user, ready,
+    roomGeneration: state.roomGeneration,
     uid: user?.uid ?? null, authGeneration, generation: 0, getSessionSnapshot,
   });
 
@@ -30,16 +31,20 @@ export default function useAgentTools() {
     const uid = user?.uid ?? null;
     const changed = previous.uid !== uid || previous.ready !== ready
       || previous.authGeneration !== authGeneration;
+    const roomChanged = previous.roomId !== state.activeRoom || previous.roomGeneration !== state.roomGeneration;
     sessionRef.current = {
       evidenceList: state.evidenceList, roomId: state.activeRoom, user, ready, uid, authGeneration, getSessionSnapshot,
+      roomGeneration: state.roomGeneration,
       generation: previous.generation + (changed ? 1 : 0),
     };
     if (changed) {
       coordinatorRef.current?.invalidate('SESSION_CHANGED');
       dispatch({ type: 'CLEAR_APPEAL_DRAFT' });
       setDraftError(null);
+    } else if (roomChanged) {
+      coordinatorRef.current?.invalidateRoom();
     }
-  }, [user, ready, authGeneration, getSessionSnapshot, state.evidenceList, state.activeRoom, dispatch]);
+  }, [user, ready, authGeneration, getSessionSnapshot, state.evidenceList, state.activeRoom, state.roomGeneration, dispatch]);
 
   useLayoutEffect(() => {
     const lifetime = new AbortController();

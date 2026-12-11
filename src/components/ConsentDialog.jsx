@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import styles from './ConsentDialog.module.css';
+import { SIMULATION_LABEL } from '../lib/draftContract.js';
 
 export default function ConsentDialog({ request = null, onAnswer }) {
   const dialogRef = useRef(null);
@@ -52,7 +53,12 @@ export default function ConsentDialog({ request = null, onAnswer }) {
             </>
           ) : (
             <>
-              <p id="consent-operation">An AI agent wants to post this message to the Evidence discussion room:</p>
+              <p id="consent-operation">An AI agent wants to post this public message to:</p>
+              <dl className={styles.details}>
+                <dt>Room</dt><dd>{request.roomName ?? 'Community Appeal Hub'}</dd>
+                <dt>Room ID</dt><dd>{request.roomId ?? 'evidence-discussion'}</dd>
+              </dl>
+              <p>{SIMULATION_LABEL}</p>
               <blockquote className={styles.text}>{request.text}</blockquote>
             </>
           )}
