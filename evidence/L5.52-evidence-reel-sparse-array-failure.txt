@@ -1,0 +1,34 @@
+L5.52 model-only implementation check, before the sparse-array fix
+Command: npm.cmd test -- server/models/EvidenceReel.test.js server/models/AppealSignature.test.js server/app.test.js
+The implementation rejected null entries after casting, but did not yet reject holes in the raw input array.
+
+Pre-fix diagnostic (document construction and validateSync only):
+Raw array: length 3, own keys ["0", "2"].
+Mongoose-cast array: length 2, own keys ["0", "1"].
+Cast entries: [{"timestampMs":0,"fps":60},{"timestampMs":2,"fps":58}].
+validateSync returned undefined (no validation error).
+Root cause: the document-array caster removes holes before the post-cast validator can inspect them.
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  server/models/EvidenceReel.test.js > EvidenceReel fpsSamples > rejects a sparse series rather than silently skipping the hole
+AssertionError: expected undefined to be defined
+ ❯ expectInvalid server/models/EvidenceReel.test.js:16:17
+     14| function expectInvalid(reel, path) {
+     15|   const error = reel.validateSync();
+     16|   expect(error).toBeDefined();
+       |                 ^
+     17|   expect(error.name).toBe('ValidationError');
+     18|   expect(
+ ❯ server/models/EvidenceReel.test.js:172:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 76 passed (77)
+   Start at  11:44:25
+   Duration  5.01s (import 79%, setup 10%, transform 6%, tests 4%)
+
+
