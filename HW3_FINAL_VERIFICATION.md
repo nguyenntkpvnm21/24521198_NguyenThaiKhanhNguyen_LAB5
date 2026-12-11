@@ -2,7 +2,7 @@
 
 Ngày **2026-12-11**, giờ báo cáo **UTC+7**. Frontend/API: **https://lab5-24521198.onrender.com/**. Repo: https://github.com/nguyenntkpvnm21/24521198_NguyenThaiKhanhNguyen_LAB5. Source commit Live khi kiểm chứng: **`3f51e2a`**, do người dùng đối chiếu Render Events. Commit bàn giao mới hơn chỉ thay docs/evidence, không thay application code.
 
-**Hoàn thành chức năng HW3 và lượt kiểm chứng với mức bằng chứng dưới đây.** PASS là Codex quan sát trực tiếp; USER CONFIRMED là người dùng xác nhận trong Chrome thường, không đổi thành agent-observed PASS. [Contract](HW3_CONTRACT.md), [WBS](TASK_DECOMPOSITION.md), [Render config](RENDER_DEPLOYMENT.md), [audit thực tế](AI_FAILURE_AUDIT.md), [mục lục ảnh](HW3_EVIDENCE_INDEX.md). Đã push annotated tag **`lab5-hw3-done`** tại `00bcb9a`; sau đó xuất [PDF nộp bài 4 trang](reports/HW3_Report_24521198.pdf), giữ nguyên mức bằng chứng. PDF được đóng gói trên main sau tag, không di chuyển tag.
+**Hoàn thành chức năng HW3 và lượt kiểm chứng với mức bằng chứng dưới đây.** PASS là Codex quan sát trực tiếp; USER CONFIRMED là người dùng xác nhận trong Chrome thường, không đổi thành agent-observed PASS. [Contract](HW3_CONTRACT.md), [WBS](TASK_DECOMPOSITION.md), [Render config](RENDER_DEPLOYMENT.md), [audit thực tế](AI_FAILURE_AUDIT.md), [mục lục ảnh](HW3_EVIDENCE_INDEX.md). Đã push annotated tag **`lab5-hw3-done`** tại `00bcb9a`; [bản PDF HW3 ban đầu](https://github.com/nguyenntkpvnm21/24521198_NguyenThaiKhanhNguyen_LAB5/blob/cb4268a/reports/HW3_Report_24521198.pdf) được giữ trong Git history. Theo yêu cầu sau đó, [tệp PDF hiện có](reports/HW3_Report_24521198.pdf) đã đổi chữ/ảnh sang **HW2**, giữ nguyên tên file, link repo và link prompt, không tạo bản mới. Không di chuyển tag hoặc thay kết quả kiểm chứng HW3.
 
 ## Kết quả
 

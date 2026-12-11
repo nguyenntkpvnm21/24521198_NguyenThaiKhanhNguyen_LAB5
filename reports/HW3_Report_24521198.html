@@ -2,7 +2,7 @@
 <html lang="vi">
 <head>
   <meta charset="utf-8">
-  <title>Báo cáo HW3 - Lab 5 - 24521198</title>
+  <title>Báo cáo HW2 - Lab 5 - 24521198</title>
   <style>
     @page { size: A4; margin: 14mm; }
     * { box-sizing: border-box; }
@@ -27,81 +27,84 @@
     .socket img { width: 182mm; max-height: 126mm; object-fit: contain; }
     .auth img { max-height: 76mm; width: auto; }
     .phones { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; }
-    .phones img { width: 100%; height: 188mm; object-fit: contain; object-position: top; }
+    .phone-frame { height: 185mm; overflow: hidden; }
+    .phones img { width: 100%; height: auto; }
     .lighthouse img { width: 182mm; max-height: 135mm; object-fit: contain; }
     footer { position: absolute; bottom: 0; left: 0; right: 0; display: flex; justify-content: space-between; font-size: 9pt; color: #555; }
   </style>
 </head>
 <body>
   <section class="page">
-    <h1>BÁO CÁO HOMEWORK 3 – LAB 5</h1>
-    <p>Multi-Room Real-Time Chat &amp; Production Deploy</p>
+    <h1>BÁO CÁO HOMEWORK 2 – LAB 5</h1>
+    <p>WebMCP: telemetry, timeline và community appeal draft</p>
     <p class="meta">MSSV: 24521198 · Ngày kiểm chứng: 11/12/2026</p>
     <section class="links" aria-label="Các liên kết nộp bài">
       <p><strong>Repo Lab 5:</strong><br><a href="https://github.com/nguyenntkpvnm21/24521198_NguyenThaiKhanhNguyen_LAB5">https://github.com/nguyenntkpvnm21/24521198_NguyenThaiKhanhNguyen_LAB5</a></p>
       <p><strong>Link prompt:</strong><br><a href="https://claude.ai/share/ff544f45-1def-458e-89ae-d3e93428c346">https://claude.ai/share/ff544f45-1def-458e-89ae-d3e93428c346</a></p>
-      <p><strong>Web đã deploy:</strong> <a href="https://lab5-24521198.onrender.com/">https://lab5-24521198.onrender.com/</a></p>
-      <p><strong>Mốc Git:</strong> <a href="https://github.com/nguyenntkpvnm21/24521198_NguyenThaiKhanhNguyen_LAB5/tree/lab5-hw3-done">lab5-hw3-done</a> · commit 00bcb9a</p>
+      <p><strong>Web hiện tại:</strong> <a href="https://lab5-24521198.onrender.com/">https://lab5-24521198.onrender.com/</a></p>
+      <p><strong>Mốc HW2:</strong> <a href="https://github.com/nguyenntkpvnm21/24521198_NguyenThaiKhanhNguyen_LAB5/tree/lab5-hw2-done">lab5-hw2-done</a> · commit 2ede888</p>
     </section>
     <ul>
-      <li>Hai phòng chat, lịch sử và realtime tách biệt khi chuyển phòng.</li>
-      <li>Tái sử dụng Firebase, MongoDB Change Stream và Pusher; frontend/API cùng origin trên Render.</li>
-      <li>Dữ liệu demo có nhãn mô phỏng; không seed hoặc reset dữ liệu khi khởi động.</li>
+      <li>Ba tool HW2: queryEvidenceTelemetry, compareBanTimeline và draftCommunityAppeal.</li>
+      <li>Hai tool đọc có readOnlyHint: true; dùng MongoDB reelId, khác ID clip phía client.</li>
+      <li>Draft cục bộ yêu cầu đăng nhập và duyệt đúng nội dung trước network/lưu draft.</li>
     </ul>
     <figure class="overview">
-      <img src="../evidence/HW3-deploy-latest-1280.png" alt="Giao diện chat trên Render với hai lựa chọn phòng và các tin mẫu mới">
-      <figcaption>Ảnh 1. Giao diện rộng trên Render. Đây là tab quan sát công khai; người dùng gửi tin từ Chrome đã đăng nhập riêng.</figcaption>
+      <img src="../evidence/L5.78-native-five-tools.png" alt="Chrome WebMCP hiển thị đủ năm tool, gồm ba tool HW2">
+      <figcaption>Ảnh 1. Native discovery đủ 5 tool: 2 tool cũ và 3 tool HW2. Log lưu riêng hai lượt gọi tool đọc qua raw CDP WebMCP.invokeTool.</figcaption>
     </figure>
-    <p class="note">Google login và HTTP 201 Created: người dùng xác nhận (USER CONFIRMED).</p>
-    <footer><span>HW3 · 24521198</span><span>1 / 4</span></footer>
+    <p class="note">Ảnh và số liệu thuộc lượt kiểm chứng HW2 trên localhost. Link Render ở trên là phiên bản web hiện tại.</p>
+    <footer><span>HW2 · 24521198</span><span>1 / 4</span></footer>
   </section>
 
   <section class="page">
-    <h2>Realtime và xác thực API</h2>
-    <p>Nhận <strong>20 tin mới, 20 ID khác nhau</strong> qua cùng connection <strong>44105.13313118</strong>; tab phòng B không nhận tin của A.</p>
-    <p class="note">Hai tab quan sát: 142 mẫu đo, mỗi tab đúng một WebSocket Pusher OPEN.</p>
+    <h2>Telemetry, timeline và quota dùng chung</h2>
+    <p>Hai API đọc thật trả HTTP 200 cho Sample reel 1. Telemetry và timeline đều có nhãn <strong>SIMULATED DATA</strong>.</p>
+    <ul>
+      <li>3 mẫu FPS cố định: min <strong>58</strong>, max <strong>60</strong>, mean <strong>59</strong>, range <strong>2</strong>.</li>
+      <li>Timeline: <strong>WITHIN_HANDCAM</strong>, deltaFromStartMs <strong>5000ms</strong>.</li>
+      <li>Scalar FPS 60, recoil 12.4°, sync offset 0ms; thống kê mẫu không phải frame-interval jitter hoặc xác thực video.</li>
+    </ul>
+    <p>Quota chung phía server: <strong>100 request/IP trong 60 giây</strong> cho hai endpoint đọc.</p>
     <figure class="socket">
-      <img src="../evidence/HW3-deploy-WS-A-20-messages.png" alt="Các frame chat-message thực tế trong Chrome DevTools Network">
-      <figcaption>Ảnh 2. Frame chat-message thực tế. Log xác nhận 20 tin cùng connection; ảnh sau đổi phòng còn socket cũ và một frame probe ngoài lượt đo.</figcaption>
+      <img src="../evidence/L5.78-final-quota-429-network.png" alt="Network thật ghi nhận request đọc thứ 101 trả HTTP 429">
+      <figcaption>Ảnh 2. 50 telemetry + 50 timeline trả 200; lượt 101 trả 429 sau quiet window 61 giây. Favicon 404 không thuộc quota.</figcaption>
     </figure>
-    <figure class="auth">
-      <img src="../evidence/HW3-deploy-HTTP-401.png" alt="Bốn request POST trả HTTP 401 trong Network">
-      <figcaption>Ảnh 3. Bốn POST thiếu/sai Bearer trả 401; MongoDB primary xác nhận count 0 → 0.</figcaption>
-    </figure>
-    <footer><span>HW3 · 24521198</span><span>2 / 4</span></footer>
+    <p class="note">Response RATE_LIMITED có retryAfterMs <strong>54474</strong>, header Retry-After <strong>55</strong>; CORS expose Retry-After. Lượt kiểm tra chỉ đọc, không endorse/gửi chat hoặc sửa dữ liệu.</p>
+    <footer><span>HW2 · 24521198</span><span>2 / 4</span></footer>
   </section>
 
   <section class="page">
-    <h2>Responsive và drawer</h2>
-    <p>Container query tại 600px. Kiểm tra thực tế 599/600/601px, keyboard/ARIA, Escape và focus đều đạt.</p>
+    <h2>Giao diện HW2 ở 375px và 320px</h2>
+    <p>Panel nạp dữ liệu API thật, hiển thị telemetry, timeline và form draft. Hai chiều rộng đều không tràn ngang hoặc cắt nút.</p>
     <section class="phones" aria-label="Giao diện ở hai chiều rộng di động">
       <figure>
-        <img src="../evidence/HW3-deploy-latest-375.png" alt="Drawer mở trên viewport 375px, lịch sử cuộn tới các tin mẫu mới">
-        <figcaption>Ảnh 4. Viewport 375px; container 311.333px; scrollWidth = 375px.</figcaption>
+        <section class="phone-frame"><img src="../evidence/L5.78-final-hw2-375.png" alt="Phần đầu panel HW2 có dữ liệu tại viewport 375px"></section>
+        <figcaption>Ảnh 3. Trích phần đầu panel 375px; scrollWidth = 375px.</figcaption>
       </figure>
       <figure>
-        <img src="../evidence/HW3-deploy-latest-320.png" alt="Chat trên viewport 320px với các tin mẫu A-19 và A-20">
-        <figcaption>Ảnh 5. Viewport 320px; container 256px; scrollWidth = 320px.</figcaption>
+        <section class="phone-frame"><img src="../evidence/L5.78-final-hw2-320.png" alt="Phần đầu panel HW2 có dữ liệu tại viewport 320px"></section>
+        <figcaption>Ảnh 4. Trích phần đầu panel 320px; scrollWidth = 320px.</figcaption>
       </figure>
     </section>
-    <p class="note">Không tràn ngang hoặc cắt nút; touch targets ≥44×44px. Contrast bubble dark/light: 15.14:1 / 17.35:1. Lịch sử trong ảnh đang cuộn dọc.</p>
-    <footer><span>HW3 · 24521198</span><span>3 / 4</span></footer>
+    <p class="note">Ảnh gốc trong repo chứa toàn bộ panel; báo cáo chỉ lấy phần đầu để dễ đọc. Phép đo dùng toàn bộ ảnh/UI gốc. Nút cao 44px; 6 bước Tab trên trang thường có focus-visible rõ.</p>
+    <footer><span>HW2 · 24521198</span><span>3 / 4</span></footer>
   </section>
 
   <section class="page">
     <h2>Accessibility và kết quả kiểm chứng</h2>
     <figure class="lighthouse">
-      <img src="../evidence/HW3-deploy-lighthouse-accessibility.png" alt="Lighthouse Accessibility 100 trên URL Render thật">
-      <figcaption>Ảnh 6. Lighthouse Accessibility 100/100 trên Render; Chrome 158, Lighthouse 13.5.0, Mobile Navigation. Không có runtime error hoặc failed audit ở lượt cuối.</figcaption>
+      <img src="../evidence/L5.78-final-lighthouse-accessibility.png" alt="Lighthouse Accessibility 100 tại mốc HW2 trên localhost">
+      <figcaption>Ảnh 5. Lighthouse Accessibility 100/100 tại mốc HW2 trên localhost; Chrome 158, Lighthouse 13.5.0, Mobile Navigation.</figcaption>
     </figure>
     <ul>
-      <li><strong>483 tests / 54 files đạt</strong>; lint và build đạt.</li>
+      <li><strong>457 tests / 51 files đạt tại mốc HW2</strong>; lint và build đạt.</li>
       <li>Kiểm tra secret/rule không có finding trong phạm vi scan đã ghi.</li>
-      <li>A → B → A khớp lịch sử API; 20 ID realtime được tìm thấy trên MongoDB primary, đúng phòng.</li>
+      <li>Native discovery và hai lượt gọi tool đọc qua raw CDP có log riêng; ảnh Console thủ công không thay bằng chứng agent gọi native.</li>
     </ul>
-    <p class="note"><strong>Nguồn bằng chứng:</strong> các screenshot và log nằm trong thư mục evidence của repo; chi tiết ở HW3_FINAL_VERIFICATION.md và HW3_EVIDENCE_INDEX.md.</p>
-    <p class="note"><strong>Phạm vi bằng chứng:</strong> socket được đo trên hai tab quan sát. Google login, HTTP 201 và commit Live 3f51e2a do người dùng xác nhận; chưa có ảnh phiên đăng nhập đó.</p>
-    <footer><span>HW3 · 24521198</span><span>4 / 4</span></footer>
+    <p class="note"><strong>Draft/consent:</strong> preview, Cancel và Confirm trên Chrome thường do người dùng xác nhận (USER CONFIRMED), chưa có ảnh/trace độc lập. Native draft sau đăng nhập và Escape/focus của consent dialog: NOT VERIFIED / DEFERRED.</p>
+    <p class="note"><strong>Nguồn:</strong> HW2_CONTRACT.md, HW2_FINAL_VERIFICATION.md, HW2_EVIDENCE_INDEX.md và các ảnh/log L5.77–L5.78 trong thư mục evidence của repo.</p>
+    <footer><span>HW2 · 24521198</span><span>4 / 4</span></footer>
   </section>
 </body>
 </html>

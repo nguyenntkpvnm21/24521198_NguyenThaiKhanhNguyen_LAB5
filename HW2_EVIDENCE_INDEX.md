@@ -1,4 +1,4 @@
-# HW2 — danh mục bằng chứng để ghép PDF sau
+# HW2 — danh mục bằng chứng và PDF nộp bài
 
 Chốt danh mục ngày 2026-12-11. [Báo cáo kết quả và giới hạn](HW2_FINAL_VERIFICATION.md), [contract](HW2_CONTRACT.md), [WBS](TASK_DECOMPOSITION.md) là tài liệu đối chiếu. Thư mục `evidence/` hiện có **49 artifact: 16 PNG và 33 file log/JSON/Markdown**. Lượt chốt mốc chỉ lập danh mục, không chụp thêm ảnh, tạo PDF, sửa code hoặc chạy lại suite.
 
@@ -83,3 +83,5 @@ Không có artifact của các hàng dưới trong repo tại mốc này. Tên n
 Nguồn USER CONFIRMED là yêu cầu chốt mốc của người dùng trong hội thoại, không phải file trace của agent. Không có nguồn đó cho dialog Escape/focus hay native draft sau đăng nhập. Google login trong Chrome điều khiển được giữ nguyên giới hạn đã biết; không mở lại để khắc phục. Không có ảnh chứng minh một Chrome DevTools MCP server riêng được cấu hình, và không tuyên bố đã kiểm chứng phương thức đó.
 
 Ưu tiên dùng ảnh API, quota, 375/320px, focus trang thường, Lighthouse và native discovery trong PDF. Khi dùng Console I/O, đặt chú thích manual-equivalent và dẫn raw-CDP JSON riêng cho bằng chứng agent khởi tạo native read. Ảnh auth lỗi/tooling warmup chỉ nên dùng trong phần giới hạn; chúng không thay ảnh consent thành công còn thiếu. Chưa tạo PDF hoặc bắt đầu HW3.
+
+Cập nhật đóng gói theo yêu cầu sau mốc HW3: sửa trực tiếp [PDF hiện có](reports/HW3_Report_24521198.pdf) sang nội dung **HW2**, không đổi tên và không tạo file mới. Bản hiện tại 4 trang, 5 screenshot HW2, giữ nguyên link repo và link prompt. [HTML](reports/HW3_Report_24521198.html) và [checks](reports/HW3_Report_24521198.checks.json) cũng cập nhật tại chỗ. Các số liệu dùng đúng mốc HW2 (457 tests/51 files, native discovery/reads, quota, responsive và Lighthouse); consent USER CONFIRMED và native draft/dialog đã hoãn không đổi thành PASS. Tag HW2/HW3 không di chuyển.
