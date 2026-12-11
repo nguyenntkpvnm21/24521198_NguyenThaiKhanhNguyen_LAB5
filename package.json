@@ -10,7 +10,8 @@
     "test": "vitest run",
     "preview": "vite preview",
     "server": "node --env-file=.env server/index.js",
-    "seed": "node --env-file=.env server/seed.js"
+    "seed": "node --env-file=.env server/seed.js",
+    "fixture:hw2": "node --env-file=.env server/applyHw2Fixture.js"
   },
   "dependencies": {
     "cors": "^2.8.6",

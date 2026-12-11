@@ -1,0 +1,69 @@
+Live dry-run captured before apply, 2026-12-11.
+Command: npm.cmd run fixture:hw2 -- --reel-id 6b0c6bf4e13bdd6437cda036 --dry-run
+
+> lab5@0.0.0 fixture:hw2
+> node --env-file=.env server/applyHw2Fixture.js --reel-id 6b0c6bf4e13bdd6437cda036 --dry-run
+
+{
+  "status": "dry-run",
+  "plan": {
+    "reelId": "6b0c6bf4e13bdd6437cda036",
+    "title": "Sample reel 1",
+    "videoUrl": "/videos/sample-1.mp4",
+    "simulated": true,
+    "simulationLabel": "SIMULATED DATA - coursework only",
+    "fields": [
+      "fpsSamples",
+      "simulatedTimeline"
+    ],
+    "before": {},
+    "after": {
+      "fpsSamples": [
+        {
+          "timestampMs": 0,
+          "fps": 60
+        },
+        {
+          "timestampMs": 500,
+          "fps": 59
+        },
+        {
+          "timestampMs": 1000,
+          "fps": 58
+        }
+      ],
+      "simulatedTimeline": {
+        "banAt": "2026-01-01T12:00:05.000Z",
+        "handcamStartAt": "2026-01-01T12:00:00.000Z",
+        "handcamEndAt": "2026-01-01T12:00:10.000Z"
+      }
+    },
+    "reviewToken": "e8d587a8c08c1b351c7816c39c6bd3111de4900099f6578cc89f458d134f7931",
+    "needsUpdate": true
+  },
+  "protectedBefore": {
+    "_id": "6b0c6bf4e13bdd6437cda036",
+    "title": "Sample reel 1",
+    "videoUrl": "/videos/sample-1.mp4",
+    "fps": 60,
+    "verticalRecoilDeg": 12.4,
+    "endorsements": 1,
+    "createdAt": "2026-11-29T18:16:20.777Z",
+    "updatedAt": "2026-11-29T18:17:29.006Z",
+    "__v": 0
+  },
+  "countersBefore": {
+    "reels": 3,
+    "signatures": 1,
+    "targetSignatures": 0,
+    "chatMessages": 12
+  },
+  "countersAfter": {
+    "reels": 3,
+    "signatures": 1,
+    "targetSignatures": 0,
+    "chatMessages": 12
+  }
+}
+
+Exit code: 0
