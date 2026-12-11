@@ -1,0 +1,61 @@
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { createQueryEvidenceTelemetryTool } from './queryEvidenceTelemetry.js';
+import { createCompareBanTimelineTool } from './compareBanTimeline.js';
+
+const id = 'abcdef0123456789abcdef01';
+const schema = {
+  type: 'object', properties: { reelId: { type: 'string', pattern: '^[0-9a-fA-F]{24}$' } },
+  required: ['reelId'], additionalProperties: false,
+};
+
+describe.each([
+  ['queryEvidenceTelemetry', createQueryEvidenceTelemetryTool, 'telemetry'],
+  ['compareBanTimeline', createCompareBanTimelineTool, 'timeline'],
+])('%s', (name, create, path) => {
+  beforeEach(() => vi.stubGlobal('fetch', vi.fn()));
+
+  it('declares the exact read schema and read-only annotation', () => {
+    expect(create()).toMatchObject({ name, inputSchema: schema, annotations: { readOnlyHint: true } });
+    expect(create().description).toContain('simulated');
+  });
+
+  it('validates every invocation, normalizes MongoDB identity and returns the API error envelope', async () => {
+    fetch.mockResolvedValue({ status: 404, json: async () => ({
+      status: 'error', error: { code: 'REEL_NOT_FOUND', message: 'Reel not found' },
+    }) });
+    const input = Object.freeze({ reelId: id.toUpperCase() });
+    expect(await create().execute(input)).toEqual({ status: 'error', error: {
+      code: 'REEL_NOT_FOUND', message: expect.any(String),
+    } });
+    expect(fetch.mock.calls[0][0]).toBe(`${import.meta.env.VITE_API_URL ?? ''}/api/v2/reels/${id}/${path}`);
+    expect(input.reelId).toBe(id.toUpperCase());
+  });
+
+  it('rejects missing, wrong, extra and client sample IDs without network activity', async () => {
+    for (const input of [undefined, null, [], {}, { reelId: 123 }, { reelId: 'clip-01' },
+      { reelId: id, approved: true }, { reelId: id, signal: new AbortController().signal },
+      { reelId: id, [Symbol('extra')]: true }]) {
+      expect(await create().execute(input)).toEqual({ status: 'error', error: {
+        code: 'INVALID_INPUT', message: expect.any(String),
+      } });
+    }
+    expect(fetch).not.toHaveBeenCalled();
+  });
+
+  it('does not start an already-aborted execution', async () => {
+    const controller = new AbortController();
+    controller.abort();
+    expect(await create().execute({ reelId: id }, { signal: controller.signal })).toEqual({ status: 'cancelled', reason: 'ABORTED' });
+    expect(fetch).not.toHaveBeenCalled();
+  });
+
+  it('passes execution cancellation to fetch and settles an ignored-abort request', async () => {
+    fetch.mockReturnValue(new Promise(() => {}));
+    const controller = new AbortController();
+    const pending = create().execute({ reelId: id }, { signal: controller.signal });
+    const signal = fetch.mock.calls[0]?.[1].signal;
+    controller.abort();
+    expect(await pending).toEqual({ status: 'cancelled', reason: 'ABORTED' });
+    expect(signal.aborted).toBe(true);
+  });
+});

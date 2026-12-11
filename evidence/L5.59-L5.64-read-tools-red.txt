@@ -1,0 +1,758 @@
+L5.59/L5.61/L5.63/L5.74 read-only integration RED evidence
+Baseline: f35e376. Captured before implementation on 2026-12-11.
+The three new exports are importable no-op skeletons. Hook still registers two old tools.
+Only fetch mocks are used; no database or external request.
+Command: npm.cmd test -- src/lib/hw2ReadApi.test.js src/agent/readReelTools.test.js src/hooks/useAgentTools.read.test.jsx src/hooks/useAgentTools.test.jsx src/App.agent.test.jsx
+
+
+> lab5@0.0.0 test
+> vitest run src/lib/hw2ReadApi.test.js src/agent/readReelTools.test.js src/hooks/useAgentTools.read.test.jsx src/hooks/useAgentTools.test.jsx src/App.agent.test.jsx
+
+
+ RUN  v5.1.1 D:/web-lab-5/lab5
+
+ ❯ src/agent/readReelTools.test.js (10 tests | 10 failed) 40ms
+   ❯ queryEvidenceTelemetry (5)
+     × declares the exact read schema and read-only annotation 19ms
+     × validates every invocation, normalizes MongoDB identity and returns the API error envelope 3ms
+     × rejects missing, wrong, extra and client sample IDs without network activity 2ms
+     × does not start an already-aborted execution 5ms
+     × passes execution cancellation to fetch and settles an ignored-abort request 2ms
+   ❯ compareBanTimeline (5)
+     × declares the exact read schema and read-only annotation 2ms
+     × validates every invocation, normalizes MongoDB identity and returns the API error envelope 1ms
+     × rejects missing, wrong, extra and client sample IDs without network activity 1ms
+     × does not start an already-aborted execution 1ms
+     × passes execution cancellation to fetch and settles an ignored-abort request 1ms
+ ❯ src/hooks/useAgentTools.test.jsx (7 tests | 1 failed) 156ms
+   ❯ useAgentTools (7)
+     × registers all four tools once on mount 98ms
+ ❯ src/hooks/useAgentTools.read.test.jsx (4 tests | 3 failed) 141ms
+   ❯ HW2 read tools through the real WebMCP adapter and hook (4)
+     × registers four tools once and keeps registration stable across messages, filter and page updates 92ms
+     × reads MongoDB IDs while signed out without consent, state writes, chat or endorse 12ms
+     × unregisters and explicitly aborts both active reads on unmount, ignoring late responses 5ms
+ ❯ src/App.agent.test.jsx (3 tests | 1 failed) 112ms
+   ❯ App agent tools (3)
+     × registers all four WebMCP tools once on mount 72ms
+ ❯ src/lib/hw2ReadApi.test.js (16 tests | 16 failed) 1112ms
+   ❯ HW2 read API client (16)
+     × reads telemetry by normalized MongoDB ID with only GET and the supplied signal 20ms
+     × reads timeline by normalized MongoDB ID with only GET and the supplied signal 13ms
+     × retains both insufficient-samples branches without fabricating metrics 2ms
+     × rejects invalid direct IDs before fetching 3ms
+     × returns a safe 400 INVALID_INPUT envelope 2ms
+     × returns a safe 404 REEL_NOT_FOUND envelope 1ms
+     × returns a safe 404 DATA_UNAVAILABLE envelope 2ms
+     × returns a safe 500 INTERNAL_ERROR envelope 6ms
+     × preserves retryAfterMs on 429 without retrying or imposing a client quota 4ms
+     × rejects corrupt telemetry rather than returning partial or unrelated fields 3ms
+     × checks timeline ISO dates, interval, delta and relation before returning 4ms
+     × rejects malformed envelopes, HTTP mismatches and invalid rate-limit details 3ms
+     × returns safe transport and JSON errors without raw exception details 1ms
+     × does not fetch with an already-aborted signal 24ms
+     × settles on abort even if fetch ignores the signal, and does not parse a late response 2ms
+     × discards JSON that completes after abort during body consumption 1018ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 31 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/App.agent.test.jsx > App agent tools > registers all four WebMCP tools once on mount
+AssertionError: expected [ 'searchEvidenceClips', …(1) ] to deeply equal [ 'searchEvidenceClips', …(3) ]
+
+- Expected
++ Received
+
+  [
+    "searchEvidenceClips",
+    "sendSupportMessage",
+-   "queryEvidenceTelemetry",
+-   "compareBanTimeline",
+  ]
+
+ ❯ src/App.agent.test.jsx:32:19
+     30|     expect(registerSpy).toHaveBeenCalledTimes(1);
+     31|     const names = registerSpy.mock.calls[0][0].map((tool) => tool.name…
+     32|     expect(names).toEqual(['searchEvidenceClips', 'sendSupportMessage'…
+       |                   ^
+     33|   });
+     34|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/27]⎯
+
+ FAIL  src/agent/readReelTools.test.js > queryEvidenceTelemetry > declares the exact read schema and read-only annotation
+AssertionError: expected { execute: [AsyncFunction execute] } to match object { Object (name, inputSchema, ...) }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "annotations": {
+-     "readOnlyHint": true,
+-   },
+-   "inputSchema": {
+-     "additionalProperties": false,
+-     "properties": {
+-       "reelId": {
+-         "pattern": "^[0-9a-fA-F]{24}$",
+-         "type": "string",
+-       },
+-     },
+-     "required": [
+-       "reelId",
+-     ],
+-     "type": "object",
+-   },
+-   "name": "queryEvidenceTelemetry",
++   "execute": [Function execute],
+  }
+
+ ❯ src/agent/readReelTools.test.js:18:22
+     16|
+     17|   it('declares the exact read schema and read-only annotation', () => {
+     18|     expect(create()).toMatchObject({ name, inputSchema: schema, annota…
+       |                      ^
+     19|     expect(create().description).toContain('simulated');
+     20|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/27]⎯
+
+ FAIL  src/agent/readReelTools.test.js > queryEvidenceTelemetry > validates every invocation, normalizes MongoDB identity and returns the API error envelope
+ FAIL  src/agent/readReelTools.test.js > compareBanTimeline > validates every invocation, normalizes MongoDB identity and returns the API error envelope
+AssertionError: expected undefined to deeply equal { status: 'error', error: { …(2) } }
+
+- Expected:
+{
+  "error": {
+    "code": "REEL_NOT_FOUND",
+    "message": Any<String>,
+  },
+  "status": "error",
+}
+
++ Received:
+undefined
+
+ ❯ src/agent/readReelTools.test.js:27:43
+     25|     }) });
+     26|     const input = Object.freeze({ reelId: id.toUpperCase() });
+     27|     expect(await create().execute(input)).toEqual({ status: 'error', e…
+       |                                           ^
+     28|       code: 'REEL_NOT_FOUND', message: expect.any(String),
+     29|     } });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/27]⎯
+
+ FAIL  src/agent/readReelTools.test.js > queryEvidenceTelemetry > rejects missing, wrong, extra and client sample IDs without network activity
+ FAIL  src/agent/readReelTools.test.js > compareBanTimeline > rejects missing, wrong, extra and client sample IDs without network activity
+AssertionError: expected undefined to deeply equal { status: 'error', error: { …(2) } }
+
+- Expected:
+{
+  "error": {
+    "code": "INVALID_INPUT",
+    "message": Any<String>,
+  },
+  "status": "error",
+}
+
++ Received:
+undefined
+
+ ❯ src/agent/readReelTools.test.js:38:45
+     36|       { reelId: id, approved: true }, { reelId: id, signal: new AbortC…
+     37|       { reelId: id, [Symbol('extra')]: true }]) {
+     38|       expect(await create().execute(input)).toEqual({ status: 'error',…
+       |                                             ^
+     39|         code: 'INVALID_INPUT', message: expect.any(String),
+     40|       } });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/27]⎯
+
+ FAIL  src/agent/readReelTools.test.js > queryEvidenceTelemetry > does not start an already-aborted execution
+ FAIL  src/agent/readReelTools.test.js > compareBanTimeline > does not start an already-aborted execution
+AssertionError: expected undefined to deeply equal { status: 'cancelled', …(1) }
+
+- Expected:
+{
+  "reason": "ABORTED",
+  "status": "cancelled",
+}
+
++ Received:
+undefined
+
+ ❯ src/agent/readReelTools.test.js:48:83
+     46|     const controller = new AbortController();
+     47|     controller.abort();
+     48|     expect(await create().execute({ reelId: id }, { signal: controller…
+       |                                                                                   ^
+     49|     expect(fetch).not.toHaveBeenCalled();
+     50|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/27]⎯
+
+ FAIL  src/agent/readReelTools.test.js > queryEvidenceTelemetry > passes execution cancellation to fetch and settles an ignored-abort request
+ FAIL  src/agent/readReelTools.test.js > compareBanTimeline > passes execution cancellation to fetch and settles an ignored-abort request
+AssertionError: expected undefined to deeply equal { status: 'cancelled', …(1) }
+
+- Expected:
+{
+  "reason": "ABORTED",
+  "status": "cancelled",
+}
+
++ Received:
+undefined
+
+ ❯ src/agent/readReelTools.test.js:58:27
+     56|     const signal = fetch.mock.calls[0]?.[1].signal;
+     57|     controller.abort();
+     58|     expect(await pending).toEqual({ status: 'cancelled', reason: 'ABOR…
+       |                           ^
+     59|     expect(signal.aborted).toBe(true);
+     60|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/27]⎯
+
+ FAIL  src/agent/readReelTools.test.js > compareBanTimeline > declares the exact read schema and read-only annotation
+AssertionError: expected { execute: [AsyncFunction execute] } to match object { name: 'compareBanTimeline', …(2) }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "annotations": {
+-     "readOnlyHint": true,
+-   },
+-   "inputSchema": {
+-     "additionalProperties": false,
+-     "properties": {
+-       "reelId": {
+-         "pattern": "^[0-9a-fA-F]{24}$",
+-         "type": "string",
+-       },
+-     },
+-     "required": [
+-       "reelId",
+-     ],
+-     "type": "object",
+-   },
+-   "name": "compareBanTimeline",
++   "execute": [Function execute],
+  }
+
+ ❯ src/agent/readReelTools.test.js:18:22
+     16|
+     17|   it('declares the exact read schema and read-only annotation', () => {
+     18|     expect(create()).toMatchObject({ name, inputSchema: schema, annota…
+       |                      ^
+     19|     expect(create().description).toContain('simulated');
+     20|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/27]⎯
+
+ FAIL  src/hooks/useAgentTools.read.test.jsx > HW2 read tools through the real WebMCP adapter and hook > registers four tools once and keeps registration stable across messages, filter and page updates
+AssertionError: expected [ 'searchEvidenceClips', …(1) ] to deeply equal [ 'searchEvidenceClips', …(3) ]
+
+- Expected
++ Received
+
+  [
+    "searchEvidenceClips",
+    "sendSupportMessage",
+-   "queryEvidenceTelemetry",
+-   "compareBanTimeline",
+  ]
+
+ ❯ src/hooks/useAgentTools.read.test.jsx:51:46
+     49|   it('registers four tools once and keeps registration stable across m…
+     50|     const view = mount();
+     51|     expect(tools().map((tool) => tool.name)).toEqual([
+       |                                              ^
+     52|       'searchEvidenceClips', 'sendSupportMessage', 'queryEvidenceTelem…
+     53|     ]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/27]⎯
+
+ FAIL  src/hooks/useAgentTools.read.test.jsx > HW2 read tools through the real WebMCP adapter and hook > reads MongoDB IDs while signed out without consent, state writes, chat or endorse
+AssertionError: expected [] to have a length of 2 but got +0
+
+- Expected
++ Received
+
+- 2
++ 0
+
+ ❯ src/hooks/useAgentTools.read.test.jsx:63:19
+     61|     const before = view.container.querySelector('output').textContent;
+     62|     const reads = tools().slice(2);
+     63|     expect(reads).toHaveLength(2);
+       |                   ^
+     64|     expect(await reads[0].execute({ reelId: id.toUpperCase() })).toEqu…
+     65|     expect(await reads[1].execute({ reelId: id })).toEqual(timeline);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/27]⎯
+
+ FAIL  src/hooks/useAgentTools.read.test.jsx > HW2 read tools through the real WebMCP adapter and hook > unregisters and explicitly aborts both active reads on unmount, ignoring late responses
+AssertionError: expected [] to have a length of 2 but got +0
+
+- Expected
++ Received
+
+- 2
++ 0
+
+ ❯ src/hooks/useAgentTools.read.test.jsx:78:19
+     76|     const view = mount();
+     77|     const reads = tools().slice(2);
+     78|     expect(reads).toHaveLength(2);
+       |                   ^
+     79|     const pending = reads.map((tool) => tool.execute({ reelId: id }));
+     80|     const executionSignals = fetch.mock.calls.map(([, options]) => opt…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/27]⎯
+
+ FAIL  src/hooks/useAgentTools.test.jsx > useAgentTools > registers all four tools once on mount
+AssertionError: expected [ 'searchEvidenceClips', …(1) ] to deeply equal [ 'searchEvidenceClips', …(3) ]
+
+- Expected
++ Received
+
+  [
+    "searchEvidenceClips",
+    "sendSupportMessage",
+-   "queryEvidenceTelemetry",
+-   "compareBanTimeline",
+  ]
+
+ ❯ src/hooks/useAgentTools.test.jsx:77:19
+     75|     expect(registerSpy).toHaveBeenCalledTimes(1);
+     76|     const names = registerSpy.mock.calls[0][0].map((tool) => tool.name…
+     77|     expect(names).toEqual(['searchEvidenceClips', 'sendSupportMessage'…
+       |                   ^
+     78|   });
+     79|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/27]⎯
+
+ FAIL  src/lib/hw2ReadApi.test.js > HW2 read API client > reads telemetry by normalized MongoDB ID with only GET and the supplied signal
+AssertionError: expected undefined to deeply equal { status: 'ok', data: { …(9) } }
+
+- Expected:
+{
+  "data": {
+    "fps": 60,
+    "fpsStatus": "NOMINAL",
+    "reelId": "abcdef0123456789abcdef01",
+    "sampleCount": 3,
+    "simulated": true,
+    "simulationLabel": "SIMULATED DATA - coursework only",
+    "stability": {
+      "available": true,
+      "maxFps": 60,
+      "meanFps": 59,
+      "minFps": 58,
+      "rangeFps": 2,
+    },
+    "syncOffsetMs": -3,
+    "verticalRecoilDeg": -2,
+  },
+  "status": "ok",
+}
+
++ Received:
+undefined
+
+ ❯ src/lib/hw2ReadApi.test.js:42:61
+     40|     const controller = new AbortController();
+     41|     fetch.mockResolvedValue(reply(output()));
+     42|     expect(await read(id.toUpperCase(), controller.signal)).toEqual(ou…
+       |                                                             ^
+     43|     expect(fetch).toHaveBeenCalledExactlyOnceWith(
+     44|       `${import.meta.env.VITE_API_URL ?? ''}/api/v2/reels/${id}/${path…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/27]⎯
+
+ FAIL  src/lib/hw2ReadApi.test.js > HW2 read API client > reads timeline by normalized MongoDB ID with only GET and the supplied signal
+AssertionError: expected undefined to deeply equal { status: 'ok', data: { …(8) } }
+
+- Expected:
+{
+  "data": {
+    "banAt": "2026-01-01T00:00:01.000Z",
+    "deltaFromStartMs": 1000,
+    "handcamEndAt": "2026-01-01T00:00:02.000Z",
+    "handcamStartAt": "2026-01-01T00:00:00.000Z",
+    "reelId": "abcdef0123456789abcdef01",
+    "relation": "WITHIN_HANDCAM",
+    "simulated": true,
+    "simulationLabel": "SIMULATED DATA - coursework only",
+  },
+  "status": "ok",
+}
+
++ Received:
+undefined
+
+ ❯ src/lib/hw2ReadApi.test.js:42:61
+     40|     const controller = new AbortController();
+     41|     fetch.mockResolvedValue(reply(output()));
+     42|     expect(await read(id.toUpperCase(), controller.signal)).toEqual(ou…
+       |                                                             ^
+     43|     expect(fetch).toHaveBeenCalledExactlyOnceWith(
+     44|       `${import.meta.env.VITE_API_URL ?? ''}/api/v2/reels/${id}/${path…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/27]⎯
+
+ FAIL  src/lib/hw2ReadApi.test.js > HW2 read API client > retains both insufficient-samples branches without fabricating metrics
+AssertionError: expected undefined to deeply equal { status: 'ok', data: { …(9) } }
+
+- Expected:
+{
+  "data": {
+    "fps": 60,
+    "fpsStatus": "NOMINAL",
+    "reelId": "abcdef0123456789abcdef01",
+    "sampleCount": 0,
+    "simulated": true,
+    "simulationLabel": "SIMULATED DATA - coursework only",
+    "stability": {
+      "available": false,
+      "reason": "INSUFFICIENT_SAMPLES",
+    },
+    "syncOffsetMs": -3,
+    "verticalRecoilDeg": -2,
+  },
+  "status": "ok",
+}
+
++ Received:
+undefined
+
+ ❯ src/lib/hw2ReadApi.test.js:55:44
+     53|       body.data.stability = { available: false, reason: 'INSUFFICIENT_…
+     54|       fetch.mockResolvedValue(reply(body));
+     55|       expect(await fetchReelTelemetry(id)).toEqual(body);
+       |                                            ^
+     56|     }
+     57|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/27]⎯
+
+ FAIL  src/lib/hw2ReadApi.test.js > HW2 read API client > rejects invalid direct IDs before fetching
+AssertionError: expected undefined to deeply equal { status: 'error', …(1) }
+
+- Expected:
+{
+  "error": ObjectContaining {
+    "code": "INVALID_INPUT",
+    "message": Any<String>,
+  },
+  "status": "error",
+}
+
++ Received:
+undefined
+
+ ❯ src/lib/hw2ReadApi.test.js:62:33
+     60|     for (const read of [fetchReelTelemetry, fetchReelTimeline]) {
+     61|       for (const bad of ['clip-01', '', null, 123, ` ${id}`]) {
+     62|         expect(await read(bad)).toEqual(errorCode('INVALID_INPUT'));
+       |                                 ^
+     63|       }
+     64|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/27]⎯
+
+ FAIL  src/lib/hw2ReadApi.test.js > HW2 read API client > returns a safe 400 INVALID_INPUT envelope
+AssertionError: expected undefined to deeply equal { status: 'error', …(1) }
+
+- Expected:
+{
+  "error": ObjectContaining {
+    "code": "INVALID_INPUT",
+    "message": Any<String>,
+  },
+  "status": "error",
+}
+
++ Received:
+undefined
+
+ ❯ src/lib/hw2ReadApi.test.js:73:20
+     71|     fetch.mockResolvedValue(reply({ status: 'error', error: { code, me…
+     72|     const result = await fetchReelTelemetry(id);
+     73|     expect(result).toEqual(errorCode(code));
+       |                    ^
+     74|     expect(JSON.stringify(result)).not.toContain('private database dia…
+     75|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/27]⎯
+
+ FAIL  src/lib/hw2ReadApi.test.js > HW2 read API client > returns a safe 404 REEL_NOT_FOUND envelope
+AssertionError: expected undefined to deeply equal { status: 'error', …(1) }
+
+- Expected:
+{
+  "error": ObjectContaining {
+    "code": "REEL_NOT_FOUND",
+    "message": Any<String>,
+  },
+  "status": "error",
+}
+
++ Received:
+undefined
+
+ ❯ src/lib/hw2ReadApi.test.js:73:20
+     71|     fetch.mockResolvedValue(reply({ status: 'error', error: { code, me…
+     72|     const result = await fetchReelTelemetry(id);
+     73|     expect(result).toEqual(errorCode(code));
+       |                    ^
+     74|     expect(JSON.stringify(result)).not.toContain('private database dia…
+     75|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/27]⎯
+
+ FAIL  src/lib/hw2ReadApi.test.js > HW2 read API client > returns a safe 404 DATA_UNAVAILABLE envelope
+AssertionError: expected undefined to deeply equal { status: 'error', …(1) }
+
+- Expected:
+{
+  "error": ObjectContaining {
+    "code": "DATA_UNAVAILABLE",
+    "message": Any<String>,
+  },
+  "status": "error",
+}
+
++ Received:
+undefined
+
+ ❯ src/lib/hw2ReadApi.test.js:73:20
+     71|     fetch.mockResolvedValue(reply({ status: 'error', error: { code, me…
+     72|     const result = await fetchReelTelemetry(id);
+     73|     expect(result).toEqual(errorCode(code));
+       |                    ^
+     74|     expect(JSON.stringify(result)).not.toContain('private database dia…
+     75|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/27]⎯
+
+ FAIL  src/lib/hw2ReadApi.test.js > HW2 read API client > returns a safe 500 INTERNAL_ERROR envelope
+AssertionError: expected undefined to deeply equal { status: 'error', …(1) }
+
+- Expected:
+{
+  "error": ObjectContaining {
+    "code": "INTERNAL_ERROR",
+    "message": Any<String>,
+  },
+  "status": "error",
+}
+
++ Received:
+undefined
+
+ ❯ src/lib/hw2ReadApi.test.js:73:20
+     71|     fetch.mockResolvedValue(reply({ status: 'error', error: { code, me…
+     72|     const result = await fetchReelTelemetry(id);
+     73|     expect(result).toEqual(errorCode(code));
+       |                    ^
+     74|     expect(JSON.stringify(result)).not.toContain('private database dia…
+     75|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/27]⎯
+
+ FAIL  src/lib/hw2ReadApi.test.js > HW2 read API client > preserves retryAfterMs on 429 without retrying or imposing a client quota
+AssertionError: expected undefined to deeply equal { status: 'error', error: { …(3) } }
+
+- Expected:
+{
+  "error": {
+    "code": "RATE_LIMITED",
+    "message": Any<String>,
+    "retryAfterMs": 1234,
+  },
+  "status": "error",
+}
+
++ Received:
+undefined
+
+ ❯ src/lib/hw2ReadApi.test.js:81:42
+     79|       code: 'RATE_LIMITED', message: 'Too many read requests', retryAf…
+     80|     } }, 429)).mockResolvedValueOnce(reply(telemetry()));
+     81|     expect(await fetchReelTelemetry(id)).toEqual({ status: 'error', er…
+       |                                          ^
+     82|       code: 'RATE_LIMITED', message: expect.any(String), retryAfterMs:…
+     83|     } });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/27]⎯
+
+ FAIL  src/lib/hw2ReadApi.test.js > HW2 read API client > rejects corrupt telemetry rather than returning partial or unrelated fields
+AssertionError: expected undefined to deeply equal { status: 'error', …(1) }
+
+- Expected:
+{
+  "error": ObjectContaining {
+    "code": "INVALID_RESPONSE",
+    "message": Any<String>,
+  },
+  "status": "error",
+}
+
++ Received:
+undefined
+
+ ❯ src/lib/hw2ReadApi.test.js:112:44
+    110|       change(body.data);
+    111|       fetch.mockResolvedValue(reply(body));
+    112|       expect(await fetchReelTelemetry(id)).toEqual(errorCode('INVALID_…
+       |                                            ^
+    113|     }
+    114|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/27]⎯
+
+ FAIL  src/lib/hw2ReadApi.test.js > HW2 read API client > checks timeline ISO dates, interval, delta and relation before returning
+AssertionError: expected undefined to deeply equal { status: 'error', …(1) }
+
+- Expected:
+{
+  "error": ObjectContaining {
+    "code": "INVALID_RESPONSE",
+    "message": Any<String>,
+  },
+  "status": "error",
+}
+
++ Received:
+undefined
+
+ ❯ src/lib/hw2ReadApi.test.js:128:43
+    126|       change(body.data);
+    127|       fetch.mockResolvedValue(reply(body));
+    128|       expect(await fetchReelTimeline(id)).toEqual(errorCode('INVALID_R…
+       |                                           ^
+    129|     }
+    130|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/27]⎯
+
+ FAIL  src/lib/hw2ReadApi.test.js > HW2 read API client > rejects malformed envelopes, HTTP mismatches and invalid rate-limit details
+AssertionError: expected undefined to deeply equal { status: 'error', …(1) }
+
+- Expected:
+{
+  "error": ObjectContaining {
+    "code": "INVALID_RESPONSE",
+    "message": Any<String>,
+  },
+  "status": "error",
+}
+
++ Received:
+undefined
+
+ ❯ src/lib/hw2ReadApi.test.js:142:44
+    140|     ]) {
+    141|       fetch.mockResolvedValue(reply(body, status));
+    142|       expect(await fetchReelTelemetry(id)).toEqual(errorCode('INVALID_…
+       |                                            ^
+    143|     }
+    144|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/27]⎯
+
+ FAIL  src/lib/hw2ReadApi.test.js > HW2 read API client > returns safe transport and JSON errors without raw exception details
+AssertionError: expected undefined to deeply equal { status: 'error', …(1) }
+
+- Expected:
+{
+  "error": ObjectContaining {
+    "code": "NETWORK_ERROR",
+    "message": Any<String>,
+  },
+  "status": "error",
+}
+
++ Received:
+undefined
+
+ ❯ src/lib/hw2ReadApi.test.js:151:21
+    149|     });
+    150|     const network = await fetchReelTelemetry(id);
+    151|     expect(network).toEqual(errorCode('NETWORK_ERROR'));
+       |                     ^
+    152|     const malformed = await fetchReelTelemetry(id);
+    153|     expect(malformed).toEqual(errorCode('INVALID_RESPONSE'));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/27]⎯
+
+ FAIL  src/lib/hw2ReadApi.test.js > HW2 read API client > does not fetch with an already-aborted signal
+AssertionError: expected undefined to deeply equal { status: 'cancelled', …(1) }
+
+- Expected:
+{
+  "reason": "ABORTED",
+  "status": "cancelled",
+}
+
++ Received:
+undefined
+
+ ❯ src/lib/hw2ReadApi.test.js:160:60
+    158|     const controller = new AbortController();
+    159|     controller.abort();
+    160|     expect(await fetchReelTimeline(id, controller.signal)).toEqual({ s…
+       |                                                            ^
+    161|     expect(fetch).not.toHaveBeenCalled();
+    162|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/27]⎯
+
+ FAIL  src/lib/hw2ReadApi.test.js > HW2 read API client > settles on abort even if fetch ignores the signal, and does not parse a late response
+AssertionError: expected undefined to deeply equal { status: 'cancelled', …(1) }
+
+- Expected:
+{
+  "reason": "ABORTED",
+  "status": "cancelled",
+}
+
++ Received:
+undefined
+
+ ❯ src/lib/hw2ReadApi.test.js:170:27
+    168|     const pending = fetchReelTelemetry(id, controller.signal);
+    169|     controller.abort();
+    170|     expect(await pending).toEqual({ status: 'cancelled', reason: 'ABOR…
+       |                           ^
+    171|     const late = reply(telemetry());
+    172|     waiting.resolve(late);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/27]⎯
+
+ FAIL  src/lib/hw2ReadApi.test.js > HW2 read API client > discards JSON that completes after abort during body consumption
+AssertionError: expected "vi.fn()" to be called at least once
+ ❯ src/lib/hw2ReadApi.test.js:183:41
+    181|     const controller = new AbortController();
+    182|     const pending = fetchReelTimeline(id, controller.signal);
+    183|     await vi.waitFor(() => expect(json).toHaveBeenCalled());
+       |                                         ^
+    184|     controller.abort();
+    185|     expect(await pending).toEqual({ status: 'cancelled', reason: 'ABOR…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/27]⎯
+
+
+ Test Files  5 failed (5)
+      Tests  31 failed | 9 passed (40)
+   Start at  12:34:50
+   Duration  3.62s (environment 64%, setup 17%, tests 12%, transform 5%, import 3%, worker 1%)
+
+
+Exit code: 1

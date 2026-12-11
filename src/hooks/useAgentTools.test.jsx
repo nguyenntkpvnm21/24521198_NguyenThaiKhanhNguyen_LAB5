@@ -70,11 +70,11 @@ describe('useAgentTools', () => {
     authState.user = { getIdToken: async () => 'token-123' };
   });
 
-  it('registers both tools once on mount', () => {
+  it('registers all four tools once on mount', () => {
     renderHarness();
     expect(registerSpy).toHaveBeenCalledTimes(1);
     const names = registerSpy.mock.calls[0][0].map((tool) => tool.name);
-    expect(names).toEqual(['searchEvidenceClips', 'sendSupportMessage']);
+    expect(names).toEqual(['searchEvidenceClips', 'sendSupportMessage', 'queryEvidenceTelemetry', 'compareBanTimeline']);
   });
 
   it('runs the cleanup on unmount', () => {
