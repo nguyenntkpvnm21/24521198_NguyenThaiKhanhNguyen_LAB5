@@ -78,3 +78,24 @@ Limits of the verification:
 - `aria-pressed` was not added to the Endorse button; the current UI does not track whether the signed-in user has already endorsed each reel.
 
 Process note (not classified as an AI failure): because of the deadline the Homework 1 contract was written after the implementation, so the "contract first" order was not followed even though every part kept the red-tests-first order.
+
+## #03: Post-cast FPS sample validation missed a sparse array
+
+- **Phase / task:** Homework 2, L5.52 model-only slice; L5.51 supplied the model validation tests. DTO/statistics and other backend work remain outside this task.
+- **Tool:** Codex in the project workspace.
+- **Prompt (opening sentence, verbatim):** "Thực hiện duy nhất sub-task mở rộng model EvidenceReel cho HW2."
+- **Failure observed:** The first model implementation checked sample containers before casting, but checked null elements and duplicate timestamps after casting. The existing sparse-array test failed with `AssertionError: expected undefined to be defined`: `validateSync()` accepted a three-position array with a hole because Mongoose had already compacted it to two valid samples. The related run reported 1 failed and 76 passed tests. This was an implementation defect; the deliberate pre-implementation red baseline (57 failed, 8 passed) was not an AI failure.
+- **Evidence captured BEFORE fixing:** [L5.52 sparse-array failure](evidence/L5.52-evidence-reel-sparse-array-failure.txt) records the failing test output and a document-only diagnostic: input length 3 with keys `["0", "2"]`, cast length 2 with keys `["0", "1"]`, and no validation error. No MongoDB connection or database write was used. The separate [L5.51 red baseline](evidence/L5.51-evidence-reel-model-red.txt) was saved before any model implementation.
+- **Root cause:** Inspecting only the cast document array cannot detect a hole that the Mongoose document-array caster removed. The raw setter initially rejected non-array containers but did not inspect their entries.
+- **Fix (added immediately after the raw-container guard, before returning to Mongoose casting):**
+
+```diff
++        // Validate raw entries before Mongoose can compact a sparse array.
++        for (const sample of value ?? []) {
++          if (sample == null || typeof sample !== 'object' || Array.isArray(sample)) {
++            throw new mongoose.Error.CastError('Embedded', sample, 'fpsSamples');
++          }
++        }
+```
+
+- **Verification:** The same sparse-array test passes without weakening assertions. All 65 EvidenceReel tests pass; the related EvidenceReel/AppealSignature/app run passes 77 tests; the full suite passes 243 tests across 38 files. Lint and build succeed, with the pre-existing render-counter lint warning unchanged. The implementation changes only the model; no route, statistics service, seed, tool, UI, package, or database-writing operation was added.
