@@ -1,0 +1,20 @@
+.draft {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space);
+  padding: var(--space);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  border-radius: var(--radius);
+  background: var(--card-bg);
+  overflow-wrap: anywhere;
+}
+
+.draft h2,
+.draft h3,
+.draft p {
+  margin: 0;
+}
+
+.text {
+  white-space: pre-wrap;
+}
